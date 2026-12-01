@@ -1,0 +1,2168 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>乘法果園｜數學 九九乘法</title>
+<style>
+:root{--u:min(4.4vw,2.7vh,23px);--ink:#2b2a33;--ink2:#5b5a66;--sky1:#b9e3ff;--sky2:#eaf8ff;--brick:#d96c4a;--brick2:#b5502f;--y:#ffd54f;--b:#4fa3ff;--r:#ff6b6b;--g:#7bd389;--card:#fff;--line:#e3e6ee;--ok:#2fb86b;--bad:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfeaff;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;font-size:var(--u);touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(#b9e3ff 0%,#eaf8ff 60%,#fff6e0 100%)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding:calc(var(--u)*.6) calc(var(--u)*.8) calc(var(--u)*.6)}
+.scr.on{display:flex}
+.cloud{position:absolute;font-size:calc(var(--u)*3);opacity:.8;animation:drift 40s linear infinite;pointer-events:none}
+@keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+/* buttons */
+.btn{background:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-weight:700;box-shadow:0 .25em 0 #c9d3e6;font-size:calc(var(--u)*1.05);min-height:calc(var(--u)*2.9)}
+.btn:active{transform:translateY(.15em);box-shadow:0 .1em 0 #c9d3e6}
+.btn.y{background:var(--y);box-shadow:0 .25em 0 #d7a91c}
+.btn.g{background:var(--g);box-shadow:0 .25em 0 #4fa95f;color:#0b3d1b}
+.btn.r{background:#ffb3b3;box-shadow:0 .25em 0 #d98080}
+.btn.b{background:#9ccbff;box-shadow:0 .25em 0 #6aa2e0}
+.btn.big{font-size:calc(var(--u)*1.5);padding:calc(var(--u)*1)}
+.bar{display:flex;gap:calc(var(--u)*.5);align-items:center;flex:none}
+.bar .btn{padding:calc(var(--u)*.4) calc(var(--u)*.8);font-size:calc(var(--u)*.95);min-height:calc(var(--u)*2.4);white-space:nowrap}
+.bar .sp{flex:1}
+.ttl{font-weight:900;font-size:calc(var(--u)*1.3);line-height:1.15}
+.sub{font-size:calc(var(--u)*.85);color:var(--ink2)}
+/* cover */
+#cover{align-items:center;justify-content:center;text-align:center;gap:calc(var(--u)*1.2);background:linear-gradient(#8fd0ff,#eaf8ff 70%,#ffe9b0)}
+#cover h1{margin:0;font-size:calc(var(--u)*2.4);line-height:1.15;text-shadow:0 .08em 0 #fff}
+#cover .big-city{font-size:calc(var(--u)*5);filter:drop-shadow(0 .1em 0 #fff8)}
+/* home */
+#home{gap:calc(var(--u)*.4)}
+#bldg{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;position:relative}
+.roof{flex:none;display:flex;align-items:flex-end;justify-content:center;height:calc(var(--u)*2.4);font-size:calc(var(--u)*2);line-height:1}
+.tower{flex:1;min-height:0;width:min(100%,calc(var(--u)*28));display:flex;flex-direction:column;gap:calc(var(--u)*.3);background:linear-gradient(90deg,var(--brick2),var(--brick) 12%,var(--brick) 88%,var(--brick2));padding:calc(var(--u)*.5);border-radius:calc(var(--u)*.6) calc(var(--u)*.6) 0 0;box-shadow:0 0 0 .2em #8f3d22 inset}
+.floor{flex:1;min-height:0;display:flex;align-items:center;gap:calc(var(--u)*.6);background:#fff4d6;border-radius:calc(var(--u)*.5);padding:0 calc(var(--u)*.7);text-align:left;box-shadow:0 .18em 0 #c99d5a;position:relative;overflow:hidden}
+.floor.done{background:#fff0a8}
+.floor.next{animation:pulse 1.4s ease-in-out infinite;outline:.22em solid #fff}
+.floor.boss{background:#ffd6e8;box-shadow:0 .18em 0 #d77aa7}
+.floor .no{font-weight:900;font-size:calc(var(--u)*1.05);width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);display:grid;place-items:center;background:var(--brick);color:#fff;border-radius:50%;flex:none}
+.floor .ic{font-size:calc(var(--u)*1.5);flex:none}
+.floor .nm{flex:1;min-width:0;font-weight:800;font-size:calc(var(--u)*1.05);line-height:1.1}
+.floor .nm small{display:block;font-weight:500;font-size:calc(var(--u)*.72);color:var(--ink2)}
+.floor .st{font-size:calc(var(--u)*.95);letter-spacing:-.1em;flex:none}
+.floor:active{transform:translateY(.12em)}
+@keyframes pulse{50%{transform:scale(1.02)}}
+.ground{flex:none;height:calc(var(--u)*.7);width:100%;background:#7bc36b;border-radius:.3em}
+.dock{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.5)}
+.dock .btn{padding:calc(var(--u)*.5) calc(var(--u)*.2);font-size:calc(var(--u)*.92);line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:.1em}
+.dock .btn span{font-size:calc(var(--u)*1.5)}
+/* level */
+.prog{display:flex;gap:calc(var(--u)*.3);flex:1;min-width:0;align-items:center}
+.prog i{flex:1;height:calc(var(--u)*.8);border-radius:99px;background:#fff;box-shadow:0 0 0 .12em #c9d3e6 inset}
+.prog i.ok{background:var(--ok)}.prog i.bad{background:#ffb347}.prog i.cur{background:var(--y);animation:pulse 1s infinite}
+#qwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*.5);margin-top:calc(var(--u)*.5)}
+.card{background:var(--card);border-radius:calc(var(--u)*1);box-shadow:0 .2em 0 #c9d3e6;padding:calc(var(--u)*.7) calc(var(--u)*.9)}
+.instr{font-size:calc(var(--u)*.8);color:#fff;background:#4a90e2;border-radius:99px;padding:.15em .8em;align-self:flex-start;font-weight:700}
+.stem{font-size:calc(var(--u)*1.35);font-weight:800;line-height:1.35;text-align:center;flex:none}
+.stem .num{font-family:"Noto Sans TC",system-ui,sans-serif;color:#d1432d;white-space:nowrap}
+.fig{flex:0 1 auto;min-height:0;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.fig svg{max-width:100%;max-height:100%}
+.fig .tbl{border-collapse:collapse;font-weight:700;font-size:calc(var(--u)*1.05)}
+.fig .tbl td,.fig .tbl th{border:.1em solid #9db3d9;padding:.15em .6em;text-align:center;background:#fff}
+.fig .tbl th{background:#e4efff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.55);flex:none;margin-top:auto}
+.opts.one{grid-template-columns:1fr}
+.opts.three{grid-template-columns:1fr 1fr 1fr}
+.opt{position:relative;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.6) calc(var(--u)*.6);font-weight:800;font-size:calc(var(--u)*1.45);min-height:calc(var(--u)*3.6);box-shadow:0 .22em 0 rgba(0,0,0,.18);color:#1d2b3a;line-height:1.2;transition:transform .12s}
+.opt.long{font-size:calc(var(--u)*1.1)}
+.opt.c0{background:#ffe27a}.opt.c1{background:#9fd0ff}.opt.c2{background:#ffb1b1}.opt.c3{background:#a8e6b2}
+.opt:active{transform:translateY(.15em)}
+.opt.hot{outline:.25em solid #fff;transform:scale(1.04);z-index:2}
+.opt.off{opacity:.35;pointer-events:none;filter:grayscale(.7)}
+.opt.ok{background:var(--ok);color:#fff;animation:pop .5s}
+.opt.no{animation:shake .4s}
+.opt .nb{position:absolute;left:.35em;top:.25em;width:1.3em;height:1.3em;border-radius:50%;background:#fff9;font-size:.6em;display:grid;place-items:center;font-weight:900}
+@keyframes pop{40%{transform:scale(1.12)}}
+@keyframes shake{20%{transform:translateX(-.3em)}60%{transform:translateX(.3em)}}
+.fb{flex:none;min-height:calc(var(--u)*2.3);text-align:center;font-weight:800;font-size:calc(var(--u)*1.05);color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.fb.ok{color:var(--ok)}.fb.bad{color:#c2410c}
+/* numpad */
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.45);flex:none;margin-top:auto}
+.pad .k{background:#fff;border-radius:calc(var(--u)*.9);font-weight:900;font-size:calc(var(--u)*1.7);min-height:calc(var(--u)*3.3);box-shadow:0 .2em 0 #b8c4dc}
+.pad .k:active{transform:translateY(.15em)}
+.pad .k.del{background:#ffd0d0;font-size:calc(var(--u)*1.1)}
+.pad .k.go{background:var(--g);font-size:calc(var(--u)*1.2)}
+.ansbox{display:flex;justify-content:center;gap:calc(var(--u)*.4);flex-wrap:wrap}
+.blank{min-width:calc(var(--u)*4.6);height:calc(var(--u)*2.6);border-radius:calc(var(--u)*.6);background:#fff;border:.15em dashed #8aa;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*1.5);padding:0 .4em}
+.blank.cur{border-color:#ff9f1c;background:#fff6dc;box-shadow:0 0 0 .2em #ffd66b;animation:pulse 1s infinite}
+.blank.fix{background:#e8f9ee;border:.15em solid var(--ok);color:#0b6b36}
+.blank.rev{background:#fff1d0;border:.15em solid #ff9f1c}
+/* chain */
+.chain{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(var(--u)*.3) calc(var(--u)*.2)}
+.chain .nd{min-width:calc(var(--u)*3.6);padding:.2em .5em;border-radius:99px;background:#eaf5ff;border:.12em solid #86b4e8;font-weight:800;font-size:calc(var(--u)*1.25);text-align:center}
+.chain .ar{color:#6a89b5;font-weight:900}
+/* cards */
+.slots{display:flex;gap:calc(var(--u)*.4);justify-content:center;flex-wrap:wrap}
+.slot{min-width:calc(var(--u)*3);height:calc(var(--u)*3.2);border-radius:calc(var(--u)*.6);background:#fff;border:.15em dashed #8aa;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*1.6);padding:0 .3em}
+.slot.f{background:#fff3c4;border-style:solid;border-color:#ffb400}
+.hand{display:flex;gap:calc(var(--u)*.5);justify-content:center;flex-wrap:wrap;margin-top:auto}
+.cardk{min-width:calc(var(--u)*3.6);height:calc(var(--u)*4.2);padding:0 .35em;border-radius:calc(var(--u)*.7);background:linear-gradient(#fff,#f0f6ff);font-weight:900;font-size:calc(var(--u)*1.8);box-shadow:0 .22em 0 #9fb3d6;border:.12em solid #bcd0ee}
+.cardk.used{opacity:.25;pointer-events:none}
+.cardk.sm{font-size:calc(var(--u)*1.2)}
+/* compare */
+.cmpbox{display:flex;gap:calc(var(--u)*.8);justify-content:center;align-items:stretch}
+.cmpbox .side{flex:1;background:#fff;border-radius:calc(var(--u)*.9);box-shadow:0 .2em 0 #c9d3e6;display:grid;place-items:center;padding:calc(var(--u)*.7);font-weight:900;font-size:calc(var(--u)*1.7);text-align:center;line-height:1.2}
+.cmpbox .side.l{background:#e6f1ff}.cmpbox .side.r{background:#ffeadf}
+.cmpbox .side small{display:block;font-size:.5em;color:var(--ink2);font-weight:700}
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.3);width:min(100%,calc(var(--u)*22));margin:0 auto}
+.board .h{background:#e3ecff;border-radius:.6em .6em 0 0;text-align:center;font-weight:800;font-size:calc(var(--u)*.95);padding:.15em 0}
+.board .d{background:#fff;text-align:center;font-weight:900;font-size:calc(var(--u)*2.4);border-radius:0 0 .6em .6em;border:.1em solid #c8d6f0;padding:.05em 0}
+.board .pm{display:flex;justify-content:center}
+.board .pm button{width:100%;margin:0;background:#9ccbff;border-radius:.6em;font-weight:900;font-size:calc(var(--u)*1.3);min-height:calc(var(--u)*2.3);box-shadow:0 .15em 0 #6aa2e0}
+.read{text-align:center;font-weight:800;color:#c2410c;font-size:calc(var(--u)*1.1);min-height:1.3em}
+/* match */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.5) calc(var(--u)*1.2)}
+.mt button{background:#fff;border-radius:calc(var(--u)*.8);font-weight:800;font-size:calc(var(--u)*1.15);min-height:calc(var(--u)*3);box-shadow:0 .18em 0 #b8c4dc;padding:.2em .4em}
+.mt button.sel{background:#fff3b0;outline:.2em solid #ffb400}
+.mt button.done{background:var(--ok);color:#fff;pointer-events:none}
+/* overlays */
+.ov{position:absolute;inset:0;background:rgba(20,40,80,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:calc(var(--u)*1)}
+.ov.on{display:flex}
+.panel{background:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.1);width:min(100%,calc(var(--u)*26));display:flex;flex-direction:column;gap:calc(var(--u)*.6);box-shadow:0 .4em 0 #0003;max-height:100%;overflow:hidden}
+.panel h2{margin:0;text-align:center;font-size:calc(var(--u)*1.5)}
+.seg{display:flex;gap:calc(var(--u)*.4)}
+.seg .btn{flex:1;padding:calc(var(--u)*.4) calc(var(--u)*.2);font-size:calc(var(--u)*.95)}
+.seg .btn.sel{background:var(--y);box-shadow:0 .25em 0 #d7a91c}
+.row{display:flex;align-items:center;gap:calc(var(--u)*.5);justify-content:space-between;font-weight:700;font-size:calc(var(--u)*1)}
+/* teaching class */
+#class .stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
+.blkarea{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.4);align-content:center;justify-content:center;overflow:hidden}
+.say{font-size:calc(var(--u)*1.25);font-weight:800;text-align:center;min-height:2.6em}
+/* group */
+.teams{display:grid;gap:calc(var(--u)*.5);flex:none}
+.team{border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.4) calc(var(--u)*.6);color:#222;font-weight:800;display:flex;align-items:flex-end;gap:calc(var(--u)*.5);min-height:calc(var(--u)*4)}
+.team.cur{outline:.25em solid #fff;box-shadow:0 0 0 .45em #ff9f1c;transform:scale(1.03)}
+.team .tw{display:flex;flex-direction:column-reverse;gap:1px;margin-left:auto;height:calc(var(--u)*3.4);justify-content:flex-start;flex-wrap:wrap-reverse;align-content:flex-start;width:50%}
+.team .tw i{width:calc(var(--u)*.9);height:calc(var(--u)*.55);background:#fff8;border-radius:2px;box-shadow:0 0 0 1px #0003}
+.team b{font-size:calc(var(--u)*1.5)}
+/* effects */
+.confe{position:fixed;top:-3em;z-index:90;pointer-events:none;font-size:calc(var(--u)*1.8);animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:95;background:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8) calc(var(--u)*1.4);font-weight:900;font-size:calc(var(--u)*2);box-shadow:0 .3em 0 #0003;animation:toast 1.4s forwards;pointer-events:none;text-align:center}
+@keyframes toast{0%{transform:translate(-50%,-30%) scale(.5);opacity:0}15%{transform:translate(-50%,-50%) scale(1.1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
+.hide{display:none!important}
+/* 名師教室：關鍵字 */
+.tkwrap{grid-column:1/-1;display:flex;flex-direction:column;gap:calc(var(--u)*.5);width:100%;height:100%;min-height:0}
+.tksay{flex:none;background:#fff;border-radius:.7em;padding:.4em .7em;font-weight:900;font-size:calc(var(--u)*1.15);line-height:1.5;color:#222;box-shadow:0 .12em 0 #c7b99a;text-align:center}
+.tkshow{flex:1;min-height:0;overflow:auto}
+.tkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.4);width:100%}
+.tkc{background:#fff;border:.12em solid #0000;border-radius:.6em;padding:.3em .1em;display:flex;flex-direction:column;align-items:center;gap:.1em;box-shadow:0 .15em 0 #c7b99a;color:#222;min-width:0;cursor:pointer;font-family:inherit}
+.tkc b{font-size:calc(var(--u)*1.15);line-height:1.2;text-align:center;word-break:break-all}
+.tkc small{font-size:calc(var(--u)*.72);font-weight:800;border-radius:99px;padding:0 .5em;color:#fff;white-space:nowrap}
+.tk-a small{background:#1864ab}.tk-s small{background:#c92a2a}.tk-t small{background:#2b8a3e}.tk-p small{background:#6741d9}.tk-o small{background:#a8590b}
+.tk-a{border-color:#a5d8ff}.tk-s{border-color:#ffc9c9}.tk-t{border-color:#b2f2bb}.tk-p{border-color:#d0bfff}.tk-o{border-color:#ffd8a8}
+.tkc.sel{background:#fff3b0;box-shadow:0 0 0 .18em #ffb400}
+.tkex{flex:none;display:flex;align-items:center;gap:calc(var(--u)*.6);background:#fff;border-radius:.7em;padding:.35em .7em;box-shadow:0 .12em 0 #c7b99a;min-height:calc(var(--u)*4.2)}
+.tkpic{flex:none;max-width:48%;font-size:calc(var(--u)*1.5);font-weight:900;color:#333;display:flex;flex-wrap:wrap;align-items:center;gap:.15em;line-height:1.2}
+.tkpic span{display:inline-block;animation:tkpop .45s both}
+@keyframes tkpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+.tktx{flex:1;font-weight:800;font-size:calc(var(--u)*1.1);line-height:1.5;color:#222}
+.tktx mark{background:#ffe066;color:#111;border-radius:.2em;padding:0 .1em}
+#clsTabs{display:flex!important;gap:calc(var(--u)*.3)}
+#clsTabs .btn{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden}
+@media (max-width:430px){.tkg{grid-template-columns:repeat(3,minmax(0,1fr))}.tkex{flex-direction:column;align-items:flex-start}.tkpic{max-width:100%}}
+@media (max-width:430px){.tkc{padding:.18em .05em}.tkc b{font-size:calc(var(--u)*1.0)}.tkc small{font-size:calc(var(--u)*.62)}.tkg{gap:calc(var(--u)*.3)}.tksay{font-size:calc(var(--u)*1.0);padding:.3em .5em}.tkex{min-height:0;padding:.25em .6em}.tkpic{font-size:calc(var(--u)*1.2)}.tktx{font-size:calc(var(--u)*.95)}}
+
+/* landscape */
+@media (min-aspect-ratio:13/10){
+ :root{--u:min(2.2vw,3.4vh)}
+ #qwrap.land{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:calc(var(--u)*1);row-gap:calc(var(--u)*.4)}
+ #qwrap.land .opts,#qwrap.land .pad,#qwrap.land .hand{grid-column:2;grid-row:1/-1;margin-top:0;align-self:center}
+ #qwrap.land>:not(.opts):not(.pad):not(.hand):not(.bdbox){grid-column:1}
+ #qwrap.land>.instr{grid-row:1}
+ #qwrap.land>.fb{min-height:0}
+}
+@media (min-aspect-ratio:13/10){
+ .tower{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,1fr)}
+ .dock .btn span{font-size:calc(var(--u)*1.2)}
+}
+
+.instr.ghost{display:none}
+@media (min-aspect-ratio:13/10){.instr.ghost{display:block;height:0;padding:0;margin:0;overflow:hidden;visibility:hidden}}
+
+/* ===== extra ===== */
+.vbtn{white-space:nowrap}
+.row2{display:flex;align-items:center;gap:calc(var(--u)*.6);flex:none;margin-top:calc(var(--u)*.4)}
+.hud{font-weight:900;font-size:calc(var(--u)*1.1);white-space:nowrap;flex:none}
+.hud .bump{display:inline-block;animation:bump .5s}
+.hud .hp{letter-spacing:-.05em;font-size:calc(var(--u)*.95)}
+@keyframes bump{40%{transform:scale(1.5)}}
+.intro{margin:auto;text-align:center;display:flex;flex-direction:column;gap:calc(var(--u)*.6);padding:calc(var(--u)*2) calc(var(--u)*1.5);width:min(100%,calc(var(--u)*24));animation:pop .6s}
+.bigic{font-size:calc(var(--u)*5);line-height:1}
+.bigic.sad{filter:grayscale(.4)}
+.floor.lock{opacity:.55;filter:grayscale(.6)}
+#cover .hint{font-weight:900;font-size:calc(var(--u)*1.6);background:#fff;border-radius:99px;padding:.4em 1.4em;box-shadow:0 .2em 0 #c9d3e6;animation:pulse 1.4s infinite}
+#cover .vb{position:absolute;top:calc(var(--u)*.6);right:calc(var(--u)*.8)}
+#result{align-items:center;gap:calc(var(--u)*.7)}
+#result .bar{align-self:stretch}
+#rbody{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);text-align:center;width:min(100%,calc(var(--u)*28))}
+#rbody .ttl{font-size:calc(var(--u)*1.9)}
+.rsub{font-weight:700;font-size:calc(var(--u)*1.15);color:var(--ink2);line-height:1.4}
+.rstars{display:flex;gap:calc(var(--u)*.4);font-size:calc(var(--u)*3.2);line-height:1}
+.rstars span{color:#d4d9e4;transform:scale(.3);opacity:0;animation:starin .5s forwards}
+.rstars span.on{color:#ffb400;text-shadow:0 .06em 0 #c98a00}
+@keyframes starin{60%{transform:scale(1.35);opacity:1}100%{transform:scale(1);opacity:1}}
+.pile{display:flex;flex-direction:column-reverse;gap:2px;width:calc(var(--u)*9);max-height:calc(var(--u)*7);overflow:hidden;align-items:stretch}
+.pile i{height:calc(var(--u)*.55);border-radius:3px;box-shadow:0 0 0 1px #0003 inset;opacity:0;animation:drop .5s forwards}
+@keyframes drop{0%{transform:translateY(-160%);opacity:0}70%{transform:translateY(8%);opacity:1}100%{transform:none;opacity:1}}
+#rbtns{flex:none;display:flex;gap:calc(var(--u)*.6);flex-wrap:wrap;justify-content:center;width:100%;padding-bottom:calc(var(--u)*.4)}
+#rbtns .btn{min-width:calc(var(--u)*8)}
+.teams .team .tw{width:45%}
+#class .stage{gap:calc(var(--u)*.4)}
+.bignum{text-align:center;font-weight:900;font-size:calc(var(--u)*3);line-height:1;color:#d1432d;flex:none}
+.cbtns{display:flex;gap:calc(var(--u)*.5);justify-content:center;flex-wrap:wrap;flex:none}
+.cbtns .btn{flex:1;min-width:calc(var(--u)*5)}
+.blkarea.flash{animation:flashb .7s}
+@keyframes flashb{30%{background:#fff3b0;box-shadow:0 0 0 .3em #ffb400}}
+#clsNl{flex:none;min-height:calc(var(--u)*6)}
+#clsStage .seg .btn{font-size:calc(var(--u)*.8)}
+#clsStage .blkarea{background:#ffffff88;border-radius:calc(var(--u)*.8)}
+#clsStage .board{width:min(100%,calc(var(--u)*20))}
+.ov .panel .btn.big{margin-top:calc(var(--u)*.2)}
+.panel{max-height:96%;overflow:auto}
+.ov .row .btn{padding:calc(var(--u)*.4) calc(var(--u)*.8)}
+.ov .sub{line-height:1.4}
+@media (min-aspect-ratio:13/10){
+ #rbody{flex-direction:column}
+ .bigic{font-size:calc(var(--u)*4)}
+ .rstars{font-size:calc(var(--u)*2.6)}
+ .pile{max-height:calc(var(--u)*4)}
+ .intro{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+}
+/* ===== layout tuning ===== */
+#qwrap>.fig{flex:1 1 auto}
+#qwrap>.ansbox,#qwrap>.chain,#qwrap>.slots{flex:1 1 auto;align-content:center;align-items:center}
+#qwrap>.cmpbox{flex:1 1 auto;max-height:calc(var(--u)*12);align-self:stretch;margin:auto 0}
+.cmpbox .side{font-size:calc(var(--u)*2)}
+.opt{padding-left:calc(var(--u)*1.6);padding-right:calc(var(--u)*1.6)}
+.opt .nb{left:.45em;top:50%;transform:translateY(-50%);width:1.5em;height:1.5em;font-size:.62em}
+.chain .nd{font-size:calc(var(--u)*1.5);min-width:calc(var(--u)*4.2)}
+.chain .ar{font-size:calc(var(--u)*1.3)}
+.ansbox.many .blank,.chain.many .blank{min-width:calc(var(--u)*3.6);height:calc(var(--u)*2.4);font-size:calc(var(--u)*1.3)}
+.ansbox.many{gap:calc(var(--u)*.3)}
+.ansbox.many>span:not(.blank){font-size:calc(var(--u)*.95)!important}
+.stem{font-size:calc(var(--u)*1.45)}
+
+.cl-a,.cl-b{display:contents}
+#clsStage .blkarea{flex:1 1 0}
+@media (min-aspect-ratio:13/10){
+ #clsStage{display:grid!important;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.8);align-items:stretch}
+ .cl-a,.cl-b{display:flex;flex-direction:column;gap:calc(var(--u)*.5);min-height:0;justify-content:center}
+ .cl-b .blkarea,.cl-b .fig{flex:1 1 0}
+ .bignum{font-size:calc(var(--u)*2.4)}
+ #clsStage .say{min-height:0;font-size:calc(var(--u)*1.05)}
+ .cbtns .btn{padding:calc(var(--u)*.3) calc(var(--u)*.4);min-height:calc(var(--u)*2.3)}
+}
+
+.teams.compact .tw{display:none}
+.teams.compact .team{min-height:calc(var(--u)*2.6);justify-content:center;align-items:center}
+.teams.compact .team b{font-size:calc(var(--u)*1.3)}
+@media (min-aspect-ratio:13/10){
+ .teams .team{min-height:calc(var(--u)*2.6);padding:calc(var(--u)*.2) calc(var(--u)*.5)}
+ .teams .team .tw{height:calc(var(--u)*2)}
+ .team b{font-size:calc(var(--u)*1.2)}
+}
+
+#qwrap.tight .money .mn-b{width:calc(var(--u)*3.1)}
+#qwrap.tight .money .mn-c{width:calc(var(--u)*1.6)}
+#qwrap.tight .money .mg.mb{max-width:calc(var(--u)*10)}
+#qwrap.tight .money .mg.mc{max-width:calc(var(--u)*7)}
+#qwrap.tight .blocks{--bs:calc(var(--u)*1.7)}
+#qwrap.tight .blocks.xs{--bs:calc(var(--u)*1.2)}
+#qwrap.tight .stem{font-size:calc(var(--u)*1.25)}
+
+#qwrap{max-width:calc(var(--u)*30);margin-left:auto;margin-right:auto;width:100%}
+@media (min-aspect-ratio:13/10){#qwrap{max-width:none}}
+#qwrap.tight .money .mn-b{width:calc(var(--u)*2.7)}
+#qwrap.tight .money .mn-c{width:calc(var(--u)*1.4)}
+
+#qwrap .fig.fitfig{flex:1 1 0;min-height:0}
+
+.bdbox{display:contents}
+@media (min-aspect-ratio:13/10){
+ #qwrap.land>.bdbox{display:flex;flex-direction:column;gap:calc(var(--u)*.4);grid-column:2;grid-row:1/-1;align-self:center;justify-content:center}
+ #qwrap.land>.bdbox .btn.big{margin-top:calc(var(--u)*.3)!important;font-size:calc(var(--u)*1.3);padding:calc(var(--u)*.5)}
+}
+#qwrap>.fig~.ansbox,#qwrap>.fig~.chain,#qwrap>.fig~.slots{flex:none}
+
+/* ===== 開場教學 ===== */
+.les{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*.45);width:100%}
+.les-dots{display:flex;gap:calc(var(--u)*.35);justify-content:center;flex:none}
+.les-dots i{width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:50%;background:#fff8;display:block}
+.les-dots i.ok{background:var(--ok)}.les-dots i.cur{background:var(--y);animation:pulse 1s infinite}
+.les-say{flex:none;font-size:calc(var(--u)*1.3);font-weight:800;text-align:center;line-height:1.35;min-height:2.7em;display:flex;align-items:center;justify-content:center}
+.les-stage{flex:1 1 0;min-height:calc(var(--u)*8);display:flex;align-items:center;justify-content:center;background:#ffffff88;border-radius:calc(var(--u)*.8);overflow:hidden;position:relative}
+.les-eq{flex:none;font-size:calc(var(--u)*1.35);font-weight:800;text-align:center;min-height:calc(var(--u)*2.4);color:#1d2b3a;line-height:1.3}
+.les-eq b{color:#d6453d}
+.les-eq .addl{font-size:calc(var(--u)*1.05);font-weight:700;word-break:keep-all}
+.les-eq .mulq{font-size:calc(var(--u)*1.9);animation:pop .5s}
+.les-q{flex:none}
+.les-q .opts{margin-top:0}
+.les-btns{flex:none;display:flex;gap:calc(var(--u)*.6)}
+.les-btns .btn{flex:1}.les-btns .btn.big{flex:2}
+.les-btns .btn:disabled{opacity:.45;filter:grayscale(.6)}
+.les-btns .btn.pulse{animation:pulse 1s ease-in-out infinite}
+.cubes{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*.3)}
+.cubes.wrap{flex-wrap:wrap;align-content:center;gap:calc(var(--u)*.3)}
+.cubes.col{flex-direction:column;flex-wrap:nowrap;gap:0;align-items:center}
+.cu{display:block;flex:none;position:relative;cursor:pointer;transition:filter 1s}
+.cu .bk{width:100%;height:100%;display:block}
+.cu.cnt{filter:drop-shadow(0 0 .35em #fff) brightness(1.08)}
+.cu.cnt::after{content:attr(data-n);position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-weight:900;font-size:.62em;font-size:calc(var(--u)*1.1);color:#0b3d1b;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.cubes.col .cu{margin:0}
+.cubes.red .cu{filter:hue-rotate(220deg) saturate(1.3)}
+.rod,.flatb{display:block;flex:none;box-sizing:border-box;border:2px solid #c23b3b;border-radius:3px;background:repeating-linear-gradient(to bottom,#ff6b6b 0 calc(10% - 1px),#c23b3b calc(10% - 1px) 10%);transition:filter 1s}
+.rod.hl{filter:brightness(1.25) drop-shadow(0 0 .3em #fff);transform:translateY(-.3em)}
+.rodrow{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*.35)}
+.rodrow.tight{gap:0}
+.rodrow.blue .rod{filter:hue-rotate(220deg)}
+.rods{display:flex;gap:calc(var(--u)*.6);align-items:flex-end;justify-content:center}
+.rw{display:flex;flex-direction:column;align-items:center;gap:.2em}
+.rw em{font-style:normal;font-weight:900;font-size:calc(var(--u)*1.1);background:#fff;border-radius:99px;padding:0 .5em}
+.flatb{border-color:#2f6fc0;background:linear-gradient(to bottom,transparent calc(10% - 1px),#2f6fc055 0) 0 0/100% 10%,linear-gradient(to right,transparent calc(10% - 1px),#2f6fc055 0) 0 0/10% 100%,#6aa8f0}
+.flatb.mini{background:#6aa8f0;border-radius:3px}
+.popin{animation:popin .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popin{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.grow{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+.flats{display:flex;flex-direction:column;gap:3px;transition:gap 1s,filter 1s}
+.flats.go{gap:0;filter:hue-rotate(185deg)}
+.grow .arr{font-size:calc(var(--u)*2);font-weight:900}
+.big1k .bk{width:100%;height:100%}
+.sumb{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.6);width:100%;padding:calc(var(--u)*.5)}
+.sbi{display:flex;flex-direction:column;align-items:center;gap:.1em;background:#fffc;border-radius:calc(var(--u)*.7);padding:.3em}
+.sbi b{font-size:calc(var(--u)*1.5)}.sbi small{font-size:calc(var(--u)*.95);font-weight:700}
+#clsStage .les{grid-column:1/-1}
+@media (min-aspect-ratio:13/10){
+ .les{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr auto auto;column-gap:calc(var(--u)*.8);row-gap:calc(var(--u)*.4)}
+ .les>.les-dots{grid-column:1;grid-row:1}
+ .les>.les-stage{grid-column:1;grid-row:2/4}
+ .les>.les-eq{grid-column:1;grid-row:4}
+ .les>.les-say{grid-column:2;grid-row:1/3;min-height:0;align-self:end}
+ .les>.les-q{grid-column:2;grid-row:3;align-self:center}
+ .les>.les-btns{grid-column:2;grid-row:4}
+}
+.sumb.w4{grid-template-columns:repeat(4,1fr)}
+
+.slabs{position:relative;width:var(--sw);height:calc(var(--sh)*5.5);transition:height 1s}
+.slabs.stk{height:calc(var(--sh)*3.45)}
+.slabs .sl{display:block;position:absolute;left:0;width:var(--sw);height:var(--sh);bottom:calc(var(--i)*var(--sh)*.5);z-index:var(--i);transition:bottom 1s,filter 1s}
+.slabs.stk .sl{bottom:calc(var(--i)*var(--sh)*.27)}
+.slabs .sl svg{width:100%;height:100%;display:block}
+.slabs .sl.hl{filter:drop-shadow(0 0 .35em #fff) brightness(1.25)}
+.slabs.gold .sl{filter:hue-rotate(185deg) saturate(1.2)}
+
+.axw{position:relative;padding-top:calc(var(--lf)*1.7);display:flex;align-items:flex-end;justify-content:center}
+.lab .rod{position:relative}
+.lab .rod::before{content:attr(data-n);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:.15em;font-weight:900;font-size:var(--lf);color:#1d2b3a;line-height:1.1}
+.lab .rod.hl::before{color:#d6453d;font-size:calc(var(--lf)*1.25)}
+.rods.lab .rw{position:relative}
+.ruler{position:absolute;right:100%;bottom:0;margin-right:.35em;display:flex;flex-direction:column}
+.ruler i,.topr i{font-style:normal;font-weight:900;font-size:var(--lf);color:#1d2b3a;display:flex;align-items:center;justify-content:center}
+.ruler i{height:var(--cs);min-width:1.4em;justify-content:flex-end}
+.topr{position:absolute;left:0;top:0;display:flex;height:calc(var(--lf)*1.7);align-items:flex-end}
+.topr i{width:var(--cs);padding-bottom:.15em}
+.rw .ruler{top:0;bottom:auto}
+
+.rods.lab .rod::before,.axw.lab:not(.rodrow) .rod::before{content:attr(data-t)}
+.rw em{white-space:nowrap}
+.lab .rod::before{white-space:nowrap}
+
+.ruler i{min-width:2.6em}
+.rodrow.lab span.rod:last-of-type::before{content:attr(data-n) "條"}
+.topr i:last-child::after{content:"條"}
+.topr i:last-child{width:var(--cs);position:relative}
+.topr i:last-child::after{position:absolute;left:100%;margin-left:.1em;white-space:nowrap}
+
+/* ===== 直式加減小黑板 ===== */
+.fig.hasv{flex-direction:column;gap:calc(var(--u)*.3)}
+.fig.vfig{overflow:visible}
+.vp{flex:none;background:#fff;border-radius:calc(var(--u)*.8);box-shadow:0 .2em 0 #c9d3e6;padding:calc(var(--u)*.4) calc(var(--u)*.7);width:calc(var(--u)*17);max-width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*.2)}
+.vp-top{display:flex;align-items:center;justify-content:space-between}
+.vp-ttl{font-weight:900;font-size:calc(var(--u)*.95);color:#2f6fc0}
+.vp-btn{padding:calc(var(--u)*.15) calc(var(--u)*.7)!important;min-height:calc(var(--u)*1.9)!important;font-size:calc(var(--u)*.85)!important}
+.vgrid{display:flex;flex-direction:column;align-items:center}
+.vr{display:grid;grid-template-columns:calc(var(--u)*1.6) repeat(4,calc(var(--u)*2.2));align-items:center}
+.vr .sg{font-style:normal;font-weight:900;font-size:calc(var(--u)*1.5);text-align:center;color:#d6453d}
+.vcl{font-style:normal;font-weight:900;font-size:calc(var(--u)*1.55);text-align:center;line-height:1.25;border-radius:.2em;position:relative;transition:background .3s,color .3s}
+.vr.vh .vcl{font-size:calc(var(--u)*.8);color:#6b7a90;font-weight:700}
+.vr.vk .vcl{font-size:calc(var(--u)*.85);color:#d6453d;line-height:1.1;min-height:1.1em}
+.vr.v0 .vcl{color:#1d2b3a}
+.vr.v1{opacity:0;transition:opacity .4s}.vr.v1.show{opacity:1}
+.vr.v1 .vcl{color:#2f6fc0}
+.vr.v1 .sg{color:#2f6fc0}
+.vr.v1.show .vcl.fly{animation:vfly 1s ease-out both}
+@keyframes vfly{0%{transform:translateX(9em);opacity:0}100%{transform:none;opacity:1}}
+.vline{height:.18em;background:#1d2b3a;width:calc(var(--u)*(1.6 + 8.8));border-radius:9px;opacity:0;transition:opacity .4s;margin:.1em 0}
+.vline.show{opacity:1}
+.vr.v2 .vcl.q{color:#b8c2d3}
+.vr.v2 .vcl{color:#d6453d}
+.vcl.hl{background:#fff1a8}
+.vcl.pop{animation:pop .5s}
+.vr.v2 .vcl.done{background:#cdf3d6}
+.vcl.gh::after{content:attr(data-g);}
+.vr.v0 .vcl.gh{color:#d6453d;animation:vaway 1.1s ease-in both}
+@keyframes vaway{0%{transform:none;opacity:1}40%{transform:translateY(-.2em) scale(1.25);color:#d6453d}100%{transform:translateX(5em);opacity:.0}}
+.vr.v0 .vcl.gh{animation-fill-mode:none}
+.vcap{font-size:calc(var(--u)*.8);font-weight:700;color:#1d2b3a;min-height:2.7em;line-height:1.35;text-align:center;display:flex;align-items:center;justify-content:center}
+.fig.vfig{flex:none;overflow:visible}
+@media (max-height:700px){
+ .vp{padding:calc(var(--u)*.25) calc(var(--u)*.6);gap:calc(var(--u)*.1)}
+ .vp-ttl{font-size:calc(var(--u)*.8)}
+ .vp-btn{min-height:calc(var(--u)*1.5)!important;font-size:calc(var(--u)*.75)!important}
+ .vcl{font-size:calc(var(--u)*1.2)}
+ .vr .sg{font-size:calc(var(--u)*1.2)}
+ .vr{grid-template-columns:calc(var(--u)*1.3) repeat(4,calc(var(--u)*1.9))}
+ .vr.vh .vcl,.vr.vk .vcl{font-size:calc(var(--u)*.65);min-height:1em}
+ .vline{width:calc(var(--u)*8.9)}
+ .vcap{font-size:calc(var(--u)*.7);min-height:2.3em}
+}
+#qwrap>.fig.vfig{flex:none;overflow:visible}
+
+.vp.sm{padding:calc(var(--u)*.2) calc(var(--u)*.6);gap:0}
+.vp.sm .vcl{font-size:calc(var(--u)*1.1)}
+.vp.sm .vr .sg{font-size:calc(var(--u)*1.1)}
+.vp.sm .vr{grid-template-columns:calc(var(--u)*1.2) repeat(4,calc(var(--u)*1.7))}
+.vp.sm .vr.vh .vcl,.vp.sm .vr.vk .vcl{font-size:calc(var(--u)*.6);min-height:.9em}
+.vp.sm .vline{width:calc(var(--u)*8)}
+.vp.sm .vcap{font-size:calc(var(--u)*.68);min-height:2em}
+.vp.sm .vp-btn{min-height:calc(var(--u)*1.4)!important}
+.vp.sm .vr.vk{height:0;overflow:visible}
+.vp.sm .vr.vk .vcl{min-height:0;transform:translateY(-1.05em)}
+
+/* 數列接龍說明 */
+.chain.sexp{row-gap:calc(var(--u)*1.2);padding-top:calc(var(--u)*.9)}
+.chain.sexp .ar{position:relative;display:inline-block;min-width:calc(var(--u)*2.2);text-align:center}
+.chain.sexp .dl{position:absolute;bottom:92%;left:50%;transform:translateX(-50%);font-size:.62em;color:#d9480f;white-space:nowrap;opacity:0;transition:opacity .3s}
+.chain.sexp.go .dl{opacity:1}
+.chain.sexp .nd{background:#fff;border-color:#c9d6ea;color:#9aa8bd;transition:all .25s}
+.chain.sexp .nd.shown{background:#eaf5ff;border-color:#86b4e8;color:inherit}
+.chain.sexp .nd.qn.shown{background:#fff3b0;border-color:#ff9f1c}
+.chain.sexp .nd.hot{transform:scale(1.18);box-shadow:0 0 0 .18em #ffd166}
+.chain.sexp .sg{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:calc(var(--u)*.1)}
+.chain.sexp .nd{min-width:calc(var(--u)*3.4);font-size:calc(var(--u)*1.3);padding:.15em .35em}
+.chain.sexp .ar{min-width:calc(var(--u)*1.7);font-size:calc(var(--u)*1.1)}
+.btn.nextb{background:#2fb344;color:#fff;border-color:#238636;box-shadow:0 .18em 0 #1e7a31}
+
+/* ===== 點數與角色 ===== */
+.av{position:relative;display:inline-flex;align-items:flex-end;line-height:1}
+.av-c{font-size:1.5em}.av-w{font-size:.85em;margin-left:-.35em;margin-bottom:-.1em}
+.av.big{font-size:calc(var(--u)*2.2)}
+.av.jump{animation:avj .6s}
+@keyframes avj{30%{transform:translateY(-.5em) scale(1.2)}60%{transform:translateY(0) scale(.95)}}
+.ptchip{display:flex;align-items:center;gap:.3em;padding:calc(var(--u)*.25) calc(var(--u)*.6)!important;font-size:calc(var(--u)*.95)!important;background:#fff8d6!important;box-shadow:0 .25em 0 #e2c04d!important}
+.ptchip .pc-p{color:#c27c00;font-weight:900}
+.ptchip .pc-n{max-width:4.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:430px){.ptchip .pc-n{display:none}}
+#avBox{position:relative;display:flex;align-items:center;gap:.25em;flex:none;font-size:calc(var(--u)*.85);background:#fff;border-radius:99px;padding:.05em .55em .05em .35em;box-shadow:0 .15em 0 #0002}
+#avBox b{color:#c27c00;font-size:calc(var(--u)*.95)}
+.ptfly{position:absolute;left:50%;top:-.2em;transform:translateX(-50%);font-weight:900;color:#e8590c;font-size:calc(var(--u)*1.2);white-space:nowrap;pointer-events:none;animation:ptfly 1.3s ease-out forwards;text-shadow:0 0 4px #fff,0 0 4px #fff;z-index:20}
+@keyframes ptfly{0%{opacity:0;transform:translate(-50%,.6em)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-2.6em)}}
+.ptgain{display:flex;align-items:center;gap:calc(var(--u)*.7);background:#fff8d6;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.4) calc(var(--u)*1);box-shadow:0 .2em 0 #e2c04d}
+.pg-t{font-size:calc(var(--u)*.9);font-weight:700;color:#7a5a00}.pg-n{font-size:calc(var(--u)*1.7);font-weight:900;color:#c27c00}.pg-s{font-size:calc(var(--u)*.8);color:#7a5a00}
+.ptpanel{width:min(100%,calc(var(--u)*28));gap:calc(var(--u)*.5)}
+.ptabs{display:flex;gap:calc(var(--u)*.4)}.ptabs .btn{flex:1;padding:calc(var(--u)*.4) calc(var(--u)*.2);font-size:calc(var(--u)*.95)}.ptabs .btn.sel{background:var(--y);box-shadow:0 .25em 0 #d7a91c}
+.ptbody{overflow:auto;min-height:0;flex:1 1 auto}
+.chgrid,.shopg{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.4)}
+.chb,.shb{background:#f4f6fb;border-radius:calc(var(--u)*.7);padding:calc(var(--u)*.3) 0;display:flex;flex-direction:column;align-items:center;box-shadow:0 .15em 0 #c9d3e6;font-weight:800}
+.chb span,.shb span{font-size:calc(var(--u)*2)}.chb small,.shb small{font-size:calc(var(--u)*.75)}.shb em{font-style:normal;font-size:calc(var(--u)*.75);color:#c27c00}
+.chb.sel,.shb.sel{background:#fff3b0;outline:.2em solid #ffb400}
+.shb.own{background:#e6f7d9}.shb.own em{color:#2f9e44}
+.shb.no{animation:shake .4s}
+.nmrow input{font:inherit;font-weight:700;border:.12em solid #c9d3e6;border-radius:.5em;padding:.2em .5em;width:7em;user-select:text;-webkit-user-select:text}
+.ptnow{display:flex;align-items:center;justify-content:center;gap:.6em;font-size:calc(var(--u)*1.2);margin-bottom:.4em;color:#c27c00}
+.ptempty{text-align:center;font-weight:700;color:var(--ink2);padding:1.5em .5em;line-height:1.6}
+@media (max-height:520px){.chb span,.shb span{font-size:calc(var(--u)*1.4)}.chgrid,.shopg{grid-template-columns:repeat(6,1fr)}}
+/* ===== 面積圖 ===== */
+#qwrap>.fig.agfig{flex:1 1 0;min-height:calc(var(--u)*7)}
+.fig.agfig>svg.ag{width:100%;height:100%}
+.agrow{display:flex;gap:calc(var(--u)*.5);width:100%;height:100%;align-items:stretch;justify-content:center;min-height:0}
+.agi{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:.15em;background:#ffffffaa;border-radius:.6em;padding:.2em;transition:box-shadow .3s,background .3s}
+.agi.big{flex:2.4 1 0}.agi.sm{flex:.8 1 0;justify-content:center}
+.agi b{font-size:calc(var(--u)*.95);flex:none;line-height:1.2}
+.agi svg.ag{flex:1 1 0;min-height:0;width:100%}
+.agi.sm svg.ag{flex:0 1 auto;max-height:calc(var(--u)*3.6)}
+.arrw{align-self:center;font-size:calc(var(--u)*1.3);flex:none}
+.tcur{box-shadow:0 0 0 .2em #ff9f1c!important;background:#fff3b0!important}
+.opt svg.ag{height:calc(var(--u)*5.6);width:100%;display:block}
+.cmpbox .side svg.ag{width:100%;height:calc(var(--u)*9)}
+.cmpbox .side{padding:calc(var(--u)*.3)}
+#qwrap>.cmpbox{max-height:calc(var(--u)*13)}
+.mt button svg.ag{height:calc(var(--u)*4);width:100%;display:block}
+.mt button .mtl{display:block;font-size:.8em}
+.bigsym{font-size:calc(var(--u)*4.2);font-weight:900;color:#1864ab;text-align:center;background:#fff;border-radius:.3em;padding:0 .6em;box-shadow:0 .15em 0 #c9d3e6}
+.stem .tchb{display:block;margin:.35em auto 0;font-size:calc(var(--u)*.92);padding:.25em 1em;border-radius:99px;background:#e7f5ff;box-shadow:0 .15em 0 #74c0fc;font-weight:900;color:#1864ab;font-family:inherit}
+.stem .tchb:active{transform:translateY(.1em)}
+b.big{font-size:1.35em}
+.fb b,.les-eq b,.teq b{color:#d6453d}
+/* 教我怎麼算 */
+.tpanel{width:min(100%,calc(var(--u)*34));height:96%;max-height:96%;overflow:hidden!important;gap:calc(var(--u)*.45)!important;padding:calc(var(--u)*.7)!important}
+.tq{flex:none;background:#fff9db;border-radius:.6em;padding:.35em .6em;font-weight:800;font-size:calc(var(--u)*1.02);line-height:1.35;box-shadow:0 .12em 0 #f2d16b}
+.tq .num{color:#d1432d}
+.tqt{display:inline-block;background:#f08c00;color:#fff;border-radius:99px;padding:0 .5em;margin-right:.4em;font-size:.8em}
+.tfig{flex:1 1 0;min-height:calc(var(--u)*6);display:flex;align-items:center;justify-content:center}
+.tfig>svg.ag{width:100%;height:100%}
+.tsay{flex:none;font-weight:900;font-size:calc(var(--u)*1.12);text-align:center;min-height:2.8em;line-height:1.35;display:flex;align-items:center;justify-content:center;color:#1d2b3a;background:#f1f3f5;border-radius:.6em;padding:.1em .5em}
+.teq{flex:none;text-align:center;font-weight:800;font-size:calc(var(--u)*1.1);min-height:1.4em;color:#1864ab;line-height:1.3}
+.tbtns{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:calc(var(--u)*.4)}
+.tbtns .btn{padding:calc(var(--u)*.3) calc(var(--u)*.2)!important;font-size:calc(var(--u)*.92)!important;min-height:calc(var(--u)*2.6)}
+.btn.pulse{animation:pulse 1s ease-in-out infinite}
+@media (min-aspect-ratio:13/10){.tpanel{width:min(100%,calc(var(--u)*50))}}
+/* 開場教學 */
+.pos2{position:relative;width:min(92%,calc(var(--u)*22));height:86%}
+.poster{position:absolute;border-radius:.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 .2em .4em #0003;transition:left 1.3s,top 1.3s}
+.poster span{font-size:calc(var(--u)*2.6)}.poster small{font-size:calc(var(--u)*.95)}
+.pa{left:2%;top:4%;width:56%;height:88%;background:#ffe8a3;border:.2em solid #e8a800}
+.pb{left:62%;top:22%;width:36%;height:50%;background:#c5f6fa;border:.2em solid #1098ad;z-index:2}
+.pos2.stack .pb{left:2%;top:4%}
+.unitbig{height:100%;width:100%;display:flex;align-items:center;justify-content:center}.unitbig svg{height:95%;width:95%}
+.cutsq{width:95%;height:95%}
+#clsStage .fig .cutsq{max-height:calc(var(--u)*8)}
+.cutsq .tA,.cutsq .tB{transition:transform 1s}
+.cutsq.cut .tA{transform:translate(-24px,-8px)}.cutsq.cut .tB{transform:translate(24px,8px)}
+.cutsq .cutl{transition:opacity .5s}.cutsq.cut .cutl{opacity:0}
+.sumb3{display:flex;flex-direction:column;gap:calc(var(--u)*.45);font-size:calc(var(--u)*1.2);font-weight:800;padding:calc(var(--u)*.5);width:100%}
+.sumb3 div{background:#fff;border-radius:.6em;padding:.3em .7em;box-shadow:0 .15em 0 #c9d3e6}
+.sumb3 span{margin-right:.4em}
+.sumb3 b{color:#d6453d}
+.les-stage>svg.ag{width:96%;height:96%}
+.les-stage>.agrow{height:96%;padding:.3em}
+/* 名師教室 */
+#clsStage .fig{flex:1 1 0;min-height:calc(var(--u)*7)}
+#clsStage .fig>svg{width:100%;height:100%}
+#clsStage .bignum{font-size:calc(var(--u)*2.2)}
+#clsStage .say{min-height:2.6em;font-size:calc(var(--u)*1.1)}
+#clsStage .say b{color:#d6453d}
+.rcbox{display:flex;flex-direction:column;gap:calc(var(--u)*.4);align-items:center;flex:none}
+.rcbox>div{display:flex;align-items:center;gap:calc(var(--u)*.4);font-weight:900;font-size:calc(var(--u)*1.15)}
+.rcbox b{min-width:1.6em;text-align:center;font-size:calc(var(--u)*1.8);color:#d6453d}
+.rcbox .btn{min-height:calc(var(--u)*2.3);padding:calc(var(--u)*.2) calc(var(--u)*.8)}
+.paint .hit{cursor:pointer}
+/* 版面修正 */
+.les-stage>svg.ag,.les-stage>.agrow,.les-stage>.unitbig,.les-stage>svg.cutsq{position:absolute;left:3%;top:3%;width:94%;height:94%}
+.les-stage>.agrow{padding:0}
+@media (min-aspect-ratio:13/10){
+ #qwrap.land>.mt{grid-column:2!important;grid-row:1/-1!important;align-self:center}
+ #qwrap.land>.slots{grid-column:2!important;grid-row:1/3!important;align-self:end!important;margin-bottom:calc(var(--u)*.6)}
+ #qwrap.land>.hand{grid-row:3/-1!important;align-self:start!important}
+ .floor .nm small{display:none}
+ .floor .nm{font-size:calc(var(--u)*.98)}
+}
+.say2{flex:none;min-height:2.6em;text-align:center;font-weight:900;font-size:calc(var(--u)*1.05);line-height:1.35;color:#1d2b3a;background:#fff;border-radius:.6em;padding:.15em .5em;display:flex;align-items:center;justify-content:center}
+svg.why .tile{opacity:0;transform:translateY(-14px);transform-box:fill-box;transition:opacity .45s,transform .45s}
+svg.why .tile.on{opacity:1;transform:none}
+svg.why .rsT,svg.why .rsL{transition:opacity .4s}
+#clsStage .cbtns .btn{white-space:nowrap}
+#qwrap>.fig.agfig:has(svg.why){min-height:calc(var(--u)*8)}
+@media (max-height:700px) and (max-aspect-ratio:13/10){
+ .pad .k{min-height:calc(var(--u)*2.5)}
+ .pad{gap:calc(var(--u)*.3)}
+ .stem{font-size:calc(var(--u)*1.2)}
+ .stem .tchb{margin-top:.2em;padding:.15em .9em}
+ #qwrap>.fig.agfig,#qwrap>.fig.agfig:has(svg.why){min-height:calc(var(--u)*5.5)}
+ .fb{min-height:calc(var(--u)*1.7)}
+ #qwrap{gap:calc(var(--u)*.35)}
+}
+/* 認識面積：教學畫面 */
+.les-stage>svg.edg,.les-stage>svg.stk,.les-stage>svg.unt,.les-stage>svg.rul,.les-stage>svg.gdr,.les-stage>.sumb3,.les-stage>.pos2{position:absolute;left:3%;top:3%;width:94%;height:94%}
+.les-stage>.pos2{left:50%;top:7%;width:min(92%,calc(var(--u)*22));height:86%;transform:translateX(-50%)}
+.les-stage>.sumb3{justify-content:center}
+svg.edg .fillr{transform:scaleX(0);transform-box:fill-box;transform-origin:left center;transition:transform 2.6s ease-in-out}
+svg.edg .fillr.go{transform:scaleX(1)}
+svg.edg .bd{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 3s linear}
+svg.edg .bd.go{stroke-dashoffset:0}
+svg.gdr .hitT,svg.gdr .hitL{cursor:pointer}
+svg.gdr .mkT,svg.gdr .mkL{transition:fill .3s,opacity .3s}
+svg.gdr .vl,svg.gdr .hl{transition:opacity .5s}
+#clsStage .lesbox{flex:1 1 0;min-height:0;display:flex;flex-direction:column;grid-column:1/-1}
+#clsStage .lesseg{flex:none;display:flex;gap:calc(var(--u)*.4);grid-column:1/-1}
+#clsStage .lesseg .btn{flex:1;padding:calc(var(--u)*.35) calc(var(--u)*.2);font-size:calc(var(--u)*.92);min-height:calc(var(--u)*2.4)}
+#clsStage .lesseg .btn.sel{background:var(--y);box-shadow:0 .25em 0 #d7a91c}
+@media (min-aspect-ratio:13/10){#clsStage:has(.lesbox){display:flex!important;flex-direction:column}}
+/* 教學時一直有東西在動：說話中的喇叭、卡片跳出來、漢堡搖一搖 */
+.les-say.talk::before{content:'🔊';display:inline-block;margin-right:.35em;animation:spk .9s ease-in-out infinite;flex:none}
+@keyframes spk{50%{transform:scale(1.35)}}
+svg.edg .cardg{transform-box:fill-box;transform-origin:center;animation:cardin .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cardin{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+svg.edg .burg{transform-box:fill-box;transform-origin:center bottom;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-3px)}}
+/* ===== 甜點蛋糕工坊：主題 ===== */
+#app{background:linear-gradient(#fff0f6 0%,#ffe3ec 55%,#fcc2d7 100%)}
+#cover{background:linear-gradient(#ffdeeb 0%,#fff0f6 45%,#ffe8cc 75%,#f3c99b 100%)}
+.tower{background:repeating-linear-gradient(#f8d7a8 0 calc(var(--u)*.35),#fff 0 calc(var(--u)*.5));box-shadow:0 0 0 .2em #8a5a2b inset}
+.floor{background:#fff9f0}
+.floor.done{background:#ffc9de}
+.floor .no{background:#c2255c}
+.floor.boss{background:#ffe066}
+.pyr-top{flex:none;width:calc(var(--u)*15);height:calc(var(--u)*1.5);background:#fff;border-radius:calc(var(--u)*1) calc(var(--u)*1) calc(var(--u)*.3) calc(var(--u)*.3);box-shadow:0 .2em 0 #f3a6c0,0 0 0 .15em #8a5a2b inset}
+.ground{background:#e6b98a}
+.les-stage>svg.ovl,.les-stage>svg.ang{position:absolute;left:3%;top:3%;width:94%;height:94%}
+#clsStage .lesseg.six{display:grid;grid-template-columns:repeat(3,1fr)}
+#clsStage.free{display:flex!important;flex-direction:column}
+.crow{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
+.crow>.fig{flex:1 1 0;min-height:calc(var(--u)*9);display:flex;align-items:center;justify-content:center}
+.crow>.fig>svg{width:100%;height:100%}
+.cside{flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*.45)}
+.cside .say{font-weight:900;font-size:calc(var(--u)*1.05);text-align:center;min-height:2.6em;line-height:1.35;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:.6em;padding:.2em .5em}
+.cside .say b{color:#d6453d}
+.cbtns{display:flex;gap:calc(var(--u)*.4)}
+.cbtns>.btn{flex:1;min-height:calc(var(--u)*2.5);font-size:calc(var(--u)*.98)}
+.cbtns.two{display:grid;grid-template-columns:1fr 1fr}
+.bignum{text-align:center;font-weight:900;font-size:calc(var(--u)*2.3)}
+.bignum.k-a{color:#2f9e44}.bignum.k-r{color:#1c7ed6}.bignum.k-o{color:#e8590c}
+.kbox{display:flex;flex-direction:column;gap:.2em;font-size:calc(var(--u)*1.15);font-weight:800;background:#fff9db;border-radius:.6em;padding:.3em .7em}
+.kbox b{color:#c2255c}
+#caR{width:100%;height:calc(var(--u)*2);accent-color:#e8590c}
+@media (min-aspect-ratio:13/10){.crow{flex-direction:row}.crow>.fig{flex:1.5 1 0}.cside{flex:1 1 0;justify-content:center}}
+@media (max-aspect-ratio:13/10){
+ .agrow.r3{flex-direction:column;gap:calc(var(--u)*.3)}
+ .agrow.r3>.agi{flex-direction:row;align-items:center}
+ .agrow.r3>.agi>b{width:2.2em;text-align:center;font-size:calc(var(--u)*1.1)}
+ .agrow.r3>.agi>svg.ag{height:100%;flex:1 1 0;min-width:0}
+}
+
+/* ===== 分數 ===== */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-size:.86em;font-weight:900}
+.fr i{font-style:normal;padding:0 .18em;display:block;text-align:center}
+.fr i:first-child{border-bottom:.1em solid currentColor}
+.mx{display:inline-flex;align-items:center;white-space:nowrap;gap:.04em}
+.stem .fr{color:#c2255c}
+.opt .fr{font-size:.95em}
+.frin{display:inline-flex;align-items:center;gap:calc(var(--u)*.25);vertical-align:middle}
+.frs{display:inline-flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.12)}
+.frl{display:block;width:100%;height:calc(var(--u)*.16);background:#2b2a33;border-radius:9px;min-width:calc(var(--u)*2.6)}
+.frin .blank{min-width:calc(var(--u)*2.8)!important;height:calc(var(--u)*2.05)!important;font-size:calc(var(--u)*1.3)!important;padding:0 .3em}
+.frin .fw.blank{height:calc(var(--u)*2.6)!important;font-size:calc(var(--u)*1.5)!important}
+.frin .frfix{font-weight:900;font-size:calc(var(--u)*1.35)!important;line-height:1.1}
+.ansbox>span{font-size:calc(var(--u)*1.2)}
+.ansbox .fr{font-size:calc(var(--u)*1.25)}
+.fb .fr,.teq .fr,.les-eq .fr,.tsay .fr,.les-say .fr{font-size:.92em}
+.mlt{font-size:.9em;line-height:1.35}
+.mlt b{background:#ffe066;border-radius:.3em;padding:0 .2em}
+svg.bar .pc{transition:fill .4s,stroke .3s}
+svg.bar .pn,svg.bar .spn{transition:opacity .3s;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+svg.line.glow{filter:drop-shadow(0 0 4px #ffd43b)}
+.coinbox{position:absolute;inset:4%;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8);align-items:center}
+.crw{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.3);align-items:center;justify-content:center;min-height:calc(var(--u)*2.4)}
+.cn{width:calc(var(--u)*2.1);height:calc(var(--u)*2.1);border-radius:50%;background:radial-gradient(#ffe066,#f0a800);box-shadow:0 0 0 .14em #b77b00 inset;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*.85);animation:pop .5s both}
+.cn.big{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);font-size:calc(var(--u)*1.3);background:radial-gradient(#e9ecef,#adb5bd);box-shadow:0 0 0 .16em #6c757d inset}
+.pl{font-weight:900;font-size:calc(var(--u)*1.6)}
+.kwbox{position:absolute;inset:3%;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.5)}
+.kwc{border-radius:.7em;padding:.4em;display:flex;flex-direction:column;gap:.3em;align-items:center;font-weight:900;font-size:calc(var(--u)*1.05)}
+.kwc b{font-size:1.3em}
+.kwc span{background:#fff;border-radius:99px;padding:.1em .7em;animation:pop .5s both}
+.kwc.add{background:#d3f9d8}.kwc.sub{background:#ffe3e3}
+.les-stage>svg.bar,.les-stage>svg.line,.les-stage>svg.rect{position:absolute;left:3%;top:3%;width:94%;height:94%}
+#clsStage .lesseg.eight{display:grid;grid-template-columns:repeat(4,1fr)}
+#clsStage .lesseg.eight .btn{font-size:calc(var(--u)*.85);padding:calc(var(--u)*.25) calc(var(--u)*.1);min-height:calc(var(--u)*2.2)}
+.rcbox>div{font-size:calc(var(--u)*.98)!important}
+#caQ{font-size:calc(var(--u)*1.4);text-align:center;align-items:center}
+.cside .teq{min-height:2.4em}
+.tkpic span{display:inline-block}
+.les-stage>.sumb3{font-size:calc(var(--u)*1.02);gap:calc(var(--u)*.3);padding:calc(var(--u)*.3)}
+.les-stage>.sumb3 div{padding:.2em .55em;line-height:1.3}
+
+svg.pie .cutl{stroke-dasharray:100;stroke-dashoffset:100;animation:cutdraw .35s linear forwards}
+@keyframes cutdraw{to{stroke-dashoffset:0}}
+svg.pie .knife{pointer-events:none}
+.les-stage>svg.pie,.les-stage>svg.nl{position:absolute;left:3%;top:3%;width:94%;height:94%}
+.les-stage>.stk2{position:absolute;inset:2%;display:flex;flex-direction:column;gap:2%}
+.stk2>svg{flex:1 1 0;min-height:0;width:100%}
+.stk2>svg.nl{flex:.7 1 0}
+.spbar2 .spl{flex:0 0 auto;width:2.3em;font-size:calc(var(--u)*.78);line-height:1.1;align-self:center;text-align:center;font-weight:900}
+.tbtns{grid-template-columns:1fr 1fr!important}
+.tbtns .clsbar2{grid-column:1/-1;display:flex}
+.cside .clsbar2,.tkwrap .clsbar2{display:flex;flex:none}
+.spbar2 .spl{flex:0 0 2.5em!important;width:2.5em;white-space:normal;word-break:break-all;font-size:calc(var(--u)*.72)!important}
+.spbar2 .spd2{white-space:nowrap;padding-left:.15em!important;padding-right:.15em!important;font-size:calc(var(--u)*.82)!important}
+.spbar2 .spl{word-break:normal!important;flex:0 0 2.3em!important}
+svg.pie .knife text{font-size:32px}
+/* 名師教室：教學畫面不重疊 */
+#clsStage .les-stage{min-height:calc(var(--u)*6)}
+.les>.les-say{overflow:hidden}
+@media (min-aspect-ratio:13/10){
+ #clsStage .lesseg.eight{grid-template-columns:repeat(8,1fr)}
+ #clsStage .lesseg.eight .btn{font-size:calc(var(--u)*.8);min-height:calc(var(--u)*2.2);padding:calc(var(--u)*.2) calc(var(--u)*.1);line-height:1.15}
+ .les{grid-template-rows:auto minmax(0,1fr) auto auto!important}
+ .les>.les-say{align-self:stretch!important;min-height:0!important;font-size:calc(var(--u)*1.15)}
+ .les>.les-q .opt{min-height:calc(var(--u)*2.6)}
+}
+#clsStage .les-q .opt{min-height:calc(var(--u)*2.7)!important;padding-top:calc(var(--u)*.2)!important;padding-bottom:calc(var(--u)*.2)!important}
+#clsStage .les-q .opts{gap:calc(var(--u)*.4)}
+#clsStage .les-btns{flex-wrap:wrap;row-gap:calc(var(--u)*.35)}
+#clsStage .les-btns>.btn{min-height:calc(var(--u)*2.5)!important;padding-top:calc(var(--u)*.2)!important;padding-bottom:calc(var(--u)*.2)!important}
+@media (max-aspect-ratio:13/10){
+ #clsStage .lesseg.eight .btn{min-height:calc(var(--u)*1.9);font-size:calc(var(--u)*.8);padding:calc(var(--u)*.15) calc(var(--u)*.1);line-height:1.15}
+ #clsStage .lesseg.eight{gap:calc(var(--u)*.3)}
+ #clsStage .les{gap:calc(var(--u)*.35)}
+ #clsStage .les-say{font-size:calc(var(--u)*1.15);min-height:2.6em}
+ #clsStage .les-eq{min-height:calc(var(--u)*1.8);font-size:calc(var(--u)*1.2)}
+}
+.keyp{display:inline-block;background:#fff3bf;border:.12em solid #f08c00;color:#a8400c;border-radius:99px;padding:.1em .7em;margin:.1em .2em;font-weight:900;animation:pop .5s both}
+.gapblink{animation:gapb 1s ease-in-out infinite}
+@keyframes gapb{50%{fill-opacity:.15}}
+.glowr{animation:gapb 1s ease-in-out infinite}
+.les-stage>svg.candy{position:absolute;left:3%;top:3%;width:94%;height:94%}
+.eqar{display:inline-block;padding:0 .3em;font-weight:900}
+.eqar.up{color:#2b8a3e}.eqar.dn{color:#e03131}
+#clsStage .lesseg.nine{display:grid;grid-template-columns:repeat(3,1fr)}
+#clsStage .lesseg.nine .btn{font-size:calc(var(--u)*.85);padding:calc(var(--u)*.2) calc(var(--u)*.1);min-height:calc(var(--u)*2)}
+@media (max-aspect-ratio:13/10){#clsStage .lesseg.nine .btn{min-height:calc(var(--u)*1.8);font-size:calc(var(--u)*.8);line-height:1.15}#clsStage .lesseg.nine{gap:calc(var(--u)*.3)}}
+@media (min-aspect-ratio:13/10){#clsStage .lesseg.nine{grid-template-columns:repeat(9,1fr)}#clsStage .lesseg.nine .btn{font-size:calc(var(--u)*.74);min-height:calc(var(--u)*2.2);line-height:1.15}}
+.les-stage>.sumb3.six{font-size:calc(var(--u)*.95)}
+.les-stage>.sumb3.six div{padding:.12em .5em}
+.les-stage>svg.nline{position:absolute;left:3%;top:3%;width:94%;height:94%}
+#clsStage .figw{width:100%;height:100%;display:flex;align-items:center;justify-content:center}#clsStage .figw svg{max-width:100%;max-height:100%}
+.les-chap{flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*.3);padding:0 calc(var(--u)*.2)}
+.les-chap select{font:inherit;font-weight:900;font-size:calc(var(--u)*1);padding:calc(var(--u)*.3) calc(var(--u)*.6);border-radius:calc(var(--u)*.8);border:2px solid #f0c040;background:#fff8db;color:#1d2b3a;max-width:100%}
+.les-prog{height:calc(var(--u)*.45);background:#ffe3ec;border-radius:9px;overflow:hidden}
+.les-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fab,#ffd43b);transition:width .6s}
+.chapcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*1.5);min-height:calc(var(--u)*10)}
+.chapcard small{font-size:calc(var(--u)*1.3);font-weight:900;color:#c2255c}
+.chapcard b{font-size:calc(var(--u)*2.4);font-weight:900;color:#1d2b3a;text-align:center}
+.eqx{color:#d6453d;padding:0 .15em}
+.mtab{border-collapse:collapse;margin:0 auto;font-size:.82em}
+.mtab td{border:2px solid #f0c040;padding:.12em .45em;text-align:center;background:#fff}
+.mtab tr:first-child td{background:#fff3bf;font-weight:900}
+.mtab td:first-child{text-align:left;font-weight:700}
+.mtab td.hi{background:#ffd43b;font-weight:900;color:#c92a2a;box-shadow:inset 0 0 0 3px #e03131;border-radius:50%}
+.sp-paused svg *,.sp-paused .les *{animation-play-state:paused!important}
+.lesver{align-self:flex-end;font-size:calc(var(--u)*.6);color:#adb5bd;line-height:1;margin-top:-.2em}
+.spbar2 .spdv{flex:0 0 auto;min-width:calc(var(--u)*3.2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:#fff;border-radius:calc(var(--u)*.6);border:.12em solid #f0c040;padding:0 .3em}
+.spbar2 .spdv b{font-size:calc(var(--u)*1.15);color:#c2255c}
+.spbar2 .spdv small{font-size:calc(var(--u)*.68);font-weight:800;color:#495057}
+.spbar2 .spd2:disabled{opacity:.4}
+.les-scrub{position:relative;height:calc(var(--u)*2);display:flex;align-items:center;margin:0 calc(var(--u)*.5)}
+.scr-track{position:absolute;left:0;right:0;top:50%;height:calc(var(--u)*.5);transform:translateY(-50%);background:#ffe3ec;border-radius:9px}
+.scr-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ff8fab,#ffd43b);border-radius:9px;transition:width .4s}
+.scr-tick{position:absolute;top:50%;width:3px;height:calc(var(--u)*1.1);margin-left:-1.5px;transform:translateY(-50%);background:#c2255c;border-radius:2px}
+.scr-tick span{position:absolute;top:calc(var(--u)*-1.25);left:50%;transform:translateX(-50%);font-size:calc(var(--u)*.62);font-weight:900;color:#c2255c;line-height:1}
+#lsScrub{position:relative;width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;height:calc(var(--u)*2);cursor:pointer;touch-action:none}
+#lsScrub::-webkit-slider-runnable-track{background:transparent;height:calc(var(--u)*2)}
+#lsScrub::-moz-range-track{background:transparent}
+#lsScrub::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);margin-top:calc(var(--u)*.25);border-radius:50%;background:#fff;border:calc(var(--u)*.22) solid #e64980;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#lsScrub::-moz-range-thumb{width:calc(var(--u)*1.2);height:calc(var(--u)*1.2);border-radius:50%;background:#fff;border:calc(var(--u)*.22) solid #e64980}
+#lsScrub:focus-visible::-webkit-slider-thumb{outline:3px solid #1c7ed6}
+.scr-tip{position:absolute;bottom:calc(100% + 4px);z-index:5;background:#1d2b3a;color:#fff;border-radius:calc(var(--u)*.5);padding:.25em .6em;font-size:calc(var(--u)*.78);line-height:1.3;white-space:nowrap;display:flex;flex-direction:column;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.scr-tip b{color:#ffd43b}
+.scr-now{font-size:calc(var(--u)*.78);font-weight:800;color:#868e96;padding:0 calc(var(--u)*.4);line-height:1.2}
+.scr-tip[hidden]{display:none!important}.les-scrub{margin-top:calc(var(--u)*.85)}
+/* 進度條移到圖的下方（橫放時在左下方） */
+.les-scrubbox{flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*.15);padding:calc(var(--u)*.2) calc(var(--u)*.3);background:rgba(255,255,255,.65);border-radius:calc(var(--u)*.8)}
+.scr-row{display:flex;align-items:center;gap:calc(var(--u)*.4)}
+.scr-row .les-scrub{flex:1;min-width:0;margin-top:calc(var(--u)*.9)}
+.scr-arr{flex:none;min-width:calc(var(--u)*2.3);min-height:calc(var(--u)*2.1)!important;padding:0!important;font-size:calc(var(--u)*1)!important;background:#fff}
+.scr-help{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 calc(var(--u)*.6);align-items:baseline}
+.scr-how{font-size:calc(var(--u)*.72);color:#c2255c;font-weight:800}
+@media (min-aspect-ratio:13/10){
+ .les{grid-template-rows:auto minmax(0,1fr) auto auto auto!important}
+ .les>.les-scrubbox{grid-column:1;grid-row:5}
+ .les>.les-btns{grid-row:4/6!important;align-self:end}
+}
+@media (max-width:560px){.spbar2 .spt{display:none}.spbar2 .spd2{min-width:calc(var(--u)*2.4)}}
+.tbtns .spbar2 .spt{display:none}
+.spbar2 .spd2{max-width:calc(var(--u)*7)}.spbar2{justify-content:center}
+.les-stage .lprob{flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:wrap;background:#fff8db;border:2px solid #f0c040;border-radius:calc(var(--u)*.6);padding:.15em .6em;font-weight:900;font-size:calc(var(--u)*1.05);color:#1d2b3a;margin-bottom:.3em}
+.les-stage .lprob .lpt{background:#f08c00;color:#fff;border-radius:.4em;padding:0 .4em;font-size:.8em}
+.les-stage{flex-direction:column}.les-stage>svg,.les-stage>.stk2{flex:1 1 auto;min-height:0;max-width:100%}
+.les-stage>.lprob{position:absolute;top:2%;left:3%;right:3%;z-index:2;margin:0}
+.les-stage:has(>.lprob)>svg,.les-stage:has(>.lprob)>.stk2,.les-stage:has(>.lprob)>div:not(.lprob){position:absolute!important;top:calc(var(--u)*3)!important;height:calc(97% - var(--u)*3)!important;left:3%;width:94%}
+.wk{display:flex;flex-direction:column;gap:2%;width:100%;height:100%}
+.wkf{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}
+.wkf>svg{width:100%;height:100%;max-height:100%}
+.wkb{flex:none;margin:0;padding:.25em .5em;list-style:none;background:#fff;border-radius:.6em;border:2px dashed #f0c040;font-size:calc(var(--u)*.9);display:flex;flex-direction:column;gap:.05em;font-weight:800}
+.wkb li{display:flex;align-items:center;flex-wrap:wrap;gap:0 .6em;visibility:hidden;color:#868e96;padding:0 .3em;border-radius:.4em}
+.wkb li.on{visibility:visible}
+.wkb li.cur{color:#1d2b3a;background:#fff3bf}
+.wkn{font-size:.72em;color:#c2255c;font-weight:800}
+.wkb li:not(.cur) .wkn{color:#c9a3b4}
+@media (min-aspect-ratio:13/10){.wk{flex-direction:row;align-items:center}.wkf{flex:1.15 1 0;height:100%}.wkb{flex:1 1 0;justify-content:center}}
+.wkb{overflow-y:auto;min-height:0;scroll-behavior:smooth;position:relative}
+.wkm{white-space:nowrap}
+@media (min-aspect-ratio:13/10){.wk{align-items:stretch}.wkb{justify-content:flex-start;max-height:100%;font-size:calc(var(--u)*.78)}.wkf{height:auto}}
+@media (min-aspect-ratio:13/10){.wkf{flex:1 1 0}.wkb{flex:1.3 1 0;font-size:calc(var(--u)*.74);gap:0}.wkb li{flex-wrap:nowrap}.wkb li:not(.cur) .wkn{display:none}.wkn{white-space:nowrap}}
+@media (min-aspect-ratio:13/10){.wk .wkf{flex:1.35 1 0}}
+.wkb li{display:none}.wkb li.on{display:flex}
+.wkf{min-height:45%}
+.wkb{max-height:52%}
+@media (min-aspect-ratio:13/10){.wkf{min-height:0}.wkb{max-height:100%}}
+/* 算式紀錄 */
+.les-eq.eqlog,.teq.eqlog{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;gap:.1em;scroll-behavior:smooth}
+.les-eq.eqlog{max-height:calc(var(--u)*6.2)}
+.teq.eqlog{max-height:calc(var(--u)*6)}
+.eqlog>.eql{color:#adb5bd;font-size:.78em;line-height:1.25}
+.eqlog>.eql.cur{color:inherit;font-size:1em}
+.eqlog>.eql:not(.cur) b{color:#e6a3a3}
+.wkb li.wkx .wkm{font-size:.85em}
+.wkb li.wkx:not(.cur){color:#adb5bd}
+
+/* 暫停、速度按鈕：圖示旁邊一定有文字 */
+.psbtn,.spdbtn{white-space:nowrap}
+.spdbtn .sl,.psbtn .sl{display:block;font-size:.72em;line-height:1.05;font-weight:800;opacity:.85}
+.spdbtn .sv,.psbtn .sv{display:block;line-height:1.1}
+.bar .psbtn,.bar .spdbtn{line-height:1.1}
+/* 舊版（四年級）解說視窗也加上暫停、速度 */
+.les-btns{flex-wrap:wrap}
+.spbar2{flex:1 1 100%;display:flex;gap:calc(var(--u)*.4);align-items:stretch}
+.spbar2 .btn{flex:1;min-height:calc(var(--u)*2.1)!important;padding:calc(var(--u)*.2) calc(var(--u)*.3)!important;font-size:calc(var(--u)*.9)!important}
+.spbar2 .psbtn{flex:0 0 auto!important;min-width:calc(var(--u)*5.2)}
+.spbar2 .spd2{background:#f1f3f5}
+.spbar2 .spd2.sel{background:var(--y,#ffd54f);outline:.15em solid #e8a800}
+.spbar2 .spl{align-self:center;font-weight:900;font-size:calc(var(--u)*.85);color:#495057;white-space:nowrap}
+.psbtn.y{background:var(--y,#ffd54f)}
+.exspd{white-space:nowrap;display:flex!important;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+/* 第五、六冊的解說視窗：圖固定在上面（橫放時在左邊），文字自己捲動，圖不會被捲走 */
+.genC .exbody{overflow:hidden!important}
+.genC .exbody>.exfig{flex:0 0 auto;max-height:34vh;min-height:0;overflow:hidden;align-items:center;justify-content:center}
+.genC .exbody>.exl{flex:1 1 auto;min-height:0;overflow:auto;padding-left:2.2em;padding-right:.3em}
+@media (min-aspect-ratio:13/10){
+ .genC .exbody{grid-template-rows:minmax(0,1fr);align-items:stretch!important}
+ .genC .exbody>.exfig{max-height:none;height:100%}
+ .genC .exbody>.exl{max-height:100%;align-self:stretch;justify-content:flex-start}
+}
+@media (max-width:560px){#class .bar{gap:calc(var(--u)*.3)}#class .bar .btn{padding:calc(var(--u)*.3) calc(var(--u)*.45)!important;font-size:calc(var(--u)*.82)!important}}
+/* 帶分數：整數和分數之間留一點空隙，不會看成 11/2 */
+.mxw{margin-right:.14em}
+.frac+.frac{margin-left:.1em}
+/* ===== 乘法果園：主題 ===== */
+#app{background:linear-gradient(#ebfbee 0%,#fff 50%,#fff4e6 100%)}
+#cover{background:linear-gradient(#a5d8ff 0%,#e7f5ff 40%,#b2f2bb 70%,#69db7c 100%)}
+.tower{background:repeating-linear-gradient(0deg,#2f9e44 0 calc(var(--u)*1),#b2f2bb 0 calc(var(--u)*2));box-shadow:0 0 0 .2em #2b8a3e inset}
+.floor{background:#fffdf5}.floor.done{background:#fff3bf}.floor .no{background:#099268}.floor.boss{background:#ffd8a8}
+.pyr-top{flex:none;width:calc(var(--u)*15);height:calc(var(--u)*1.5);background:#fff;border-radius:calc(var(--u)*1) calc(var(--u)*1) calc(var(--u)*.3) calc(var(--u)*.3);box-shadow:0 .2em 0 #66d9e8,0 0 0 .15em #2b8a3e inset}
+.ground{background:#a9744f}
+.les-prog i,.scr-fill{background:linear-gradient(90deg,#66d9e8,#ffd43b)}
+.chapcard small{color:#0c8599}.kbox b{color:#0c8599}
+/* ===== 圖 ===== */
+.swap{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;min-width:0}
+.swap>*{flex:none}
+.swap>svg,.vq>svg{width:100%;height:100%;max-height:100%;flex:1 1 auto}
+.vq{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.tfig>.swap{width:100%;height:100%}
+.les-stage>.swap{position:absolute;left:3%;top:3%;width:94%;height:94%}
+.crow>.fig>.swap{width:100%;height:100%}
+.fig.qfig>.vq,.fig.qfig>.swap{width:100%;height:100%}
+#qwrap:not(.land)>.fig.qfig{min-height:calc(var(--u)*9)}
+.opt.pic svg.rs{height:calc(var(--u)*6);width:100%}
+.stem .num.circ,.tq .num.circ,.lprob .num.circ{border-radius:50%;box-shadow:0 0 0 .13em #e8590c;padding:0 .15em;animation:pop .5s}
+.kw{border-radius:.2em;transition:background .3s,box-shadow .3s}.kw.on{background:#ffe066;box-shadow:0 .12em 0 #e8590c}
+.cpop{animation:popin .55s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+.drawln{stroke-dasharray:100;animation:drawln .6s .1s both}
+@keyframes drawln{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.sld{animation:sldk .8s ease-out both}@keyframes sldk{from{transform:translateY(-26px);opacity:0}}
+.slr{animation:slrk 1.1s ease-out both}@keyframes slrk{from{transform:translateX(70px);opacity:0}}
+.cutfall{animation:cutk 1.4s ease-in both}@keyframes cutk{0%{transform:none}30%{transform:translateY(-6px)}100%{transform:translate(20px,40px) rotate(18deg);opacity:0}}
+.gone{opacity:0}
+.unfold{animation:unfk 1.6s ease-in-out both;transform-box:view-box}@keyframes unfk{from{transform:scaleX(-1)}to{transform:scaleX(1)}}
+.drop{animation:dropk 1.1s cubic-bezier(.3,1.3,.5,1) both}@keyframes dropk{from{transform:translateY(-90px);opacity:0}}
+svg.tapr .tk{cursor:pointer}svg.tapr .tk:hover{fill:#ffe06633}
+.ccards{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*6.5),1fr));gap:calc(var(--u)*.5);width:100%}
+.ccard{background:#fff;border-radius:.7em;padding:.4em;display:flex;flex-direction:column;align-items:center;gap:.1em;box-shadow:0 .15em 0 #c9d3e6;transition:background .3s,transform .3s}
+.ccard .cic{font-size:calc(var(--u)*2.6)}.ccard b{font-size:calc(var(--u)*1.3)}.ccard small{font-size:calc(var(--u)*.85);color:#495057;font-weight:700;text-align:center}
+.ccard.on{background:#fff3bf;box-shadow:0 0 0 .2em #fab005;transform:scale(1.04)}
+.ways{display:grid;grid-template-columns:1fr;gap:calc(var(--u)*.3);width:100%}
+.way{display:grid;grid-template-columns:3.2em 1fr 7em;align-items:center;background:#fff;border-radius:.6em;padding:.1em .4em;font-weight:900}
+.way svg{height:calc(var(--u)*4);width:100%}.way small{color:#868e96;font-size:calc(var(--u)*.8);opacity:0;transition:opacity .4s}
+.way.on small{opacity:1;color:#c2255c}.way.on{box-shadow:0 0 0 .15em #fab005}
+.gbtns{flex:none;display:flex;gap:calc(var(--u)*.5);margin-top:auto}.gbtns .btn{flex:1}.gbtns .btn.big{flex:2}
+.dsub{flex:none;text-align:center;font-weight:900;font-size:calc(var(--u)*1.15);background:#fff3bf;border-radius:.6em;padding:.25em .6em;color:#1d2b3a}
+.opts.pics{grid-template-columns:1fr}
+.opt.pic{padding:calc(var(--u)*.2) calc(var(--u)*.4) calc(var(--u)*.2) calc(var(--u)*1.6);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--u)*4)}
+.opt.pic .cap{font-size:calc(var(--u)*.9);line-height:1.1}
+@media (min-aspect-ratio:13/10){.opts.pics{grid-template-columns:1fr 1fr}}
+
+svg.gfig,svg.ovf{width:100%;height:100%;max-height:100%}
+.ovmv{animation:ovk 1.2s ease-in-out both}@keyframes ovk{from{transform:translate(var(--dx),0)}}
+.ocards{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.5);width:100%}
+.ocard{background:#fff;border-radius:.6em;padding:.3em .6em;display:flex;flex-direction:column;align-items:center;box-shadow:0 .15em 0 #c9d3e6;transition:background .3s,transform .3s;min-width:calc(var(--u)*6)}
+.ocard span{font-size:calc(var(--u)*2.2)}.ocard b{font-size:calc(var(--u)*1)}
+.ocard.on{background:#fff3bf;box-shadow:0 0 0 .2em #fab005;transform:scale(1.06)}.ocard.bad{background:#ffe3e3}
+.bigq{font-size:calc(var(--u)*2.2);font-weight:900;color:#1864ab;background:#fff;border-radius:.5em;padding:.3em .8em;box-shadow:0 .15em 0 #c9d3e6}
+.conv{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.4);justify-content:center;font-size:calc(var(--u)*2);font-weight:900}
+.conv span{background:#fff;border-radius:.4em;padding:.1em .4em}
+.sweep2{display:flex;gap:calc(var(--u)*1);align-items:flex-end;justify-content:center;width:100%}
+.sweep2>div{position:relative;background:#fff;border-radius:.6em;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 .15em 0 #c9d3e6;overflow:hidden}
+.sweep2 .sw1{width:calc(var(--u)*9);height:calc(var(--u)*7)}.sweep2 .sw2{width:calc(var(--u)*17);height:calc(var(--u)*11)}
+.sweep2 span{font-size:calc(var(--u)*3)}.sweep2 b{font-size:calc(var(--u)*1.1)}.sweep2 .on{background:#fff3bf}
+.hand{position:absolute;font-style:normal;font-size:calc(var(--u)*2.4);top:10%;left:0;animation:handk 1.6s ease-in-out infinite alternate}
+@keyframes handk{0%{left:0;top:5%}50%{left:60%;top:30%}100%{left:5%;top:60%}}
+svg.tapr .pc{cursor:pointer}svg.tapr .pc:hover{fill:#d0ebff}
+
+svg.bfig,svg.mfig,svg.pvf,svg.chf,svg.gpf{width:100%;height:100%;max-height:100%}
+.hchart{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-weight:900;font-size:calc(var(--u)*1.5)}
+.hchart span{background:#e7f5ff;border:2px solid #74c0fc;border-radius:.3em;padding:.15em .5em;text-align:center}.hchart span.q{background:#fff;color:#e03131;border-style:dashed}
+.bk2{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4);width:100%;height:100%}
+.bk2>svg.bfig{flex:1 1 0;min-height:0}.bk2>svg.pvf{flex:none;height:calc(var(--u)*5.5);width:auto}
+.cbtns.three{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.4)}
+.cnt2{display:flex;flex-direction:column;align-items:center;width:100%;height:100%}.cnt2>svg{flex:1 1 0;min-height:0}.cnt2>b{flex:none;font-size:calc(var(--u)*1.1)}
+svg.sumf{width:100%;height:100%;max-height:100%}
+.bfig .cpop,.mfig .cpop,.gpf .cpop,.sumf .cpop{animation-duration:.8s}
+.mrgO{animation:mrgOk 1.8s ease-in-out both;transform-box:fill-box;transform-origin:0 0}@keyframes mrgOk{to{transform:translate(var(--dx),var(--dy)) scale(var(--sx),var(--sy))}}
+.mrgT{animation:mrgTk 2s ease-in-out both;transform-box:fill-box;transform-origin:0 0}@keyframes mrgTk{to{transform:translate(var(--dx),0) scaleX(var(--sx))}}
+.mhi rect,.mhi circle{stroke:#e03131!important;stroke-width:3.5!important}
+
+svg.bk,svg.cvt,svg.vcs,svg.lmb{width:100%;height:100%;max-height:100%}
+.fillup{animation:fillk 2.2s ease-in-out both;transform-box:fill-box;transform-origin:50% 100%}@keyframes fillk{from{transform:scaleY(var(--s0))}}
+.cups{display:flex;flex-wrap:nowrap;gap:calc(var(--u)*.6);justify-content:center;align-items:flex-end;width:100%;height:100%}
+.cup{display:flex;flex-direction:column;align-items:center;height:92%;flex:1 1 0;min-width:0;max-width:calc(var(--u)*10)}.cup>svg{flex:1 1 0;min-height:0;width:auto;max-width:100%}.cup b{font-size:calc(var(--u)*1)}
+.cup{font-size:calc(var(--u)*3)}
+.two{display:flex;flex-direction:column;gap:calc(var(--u)*.6);width:100%;height:100%;align-items:center}.two>svg{flex:1 1 0;min-height:0;width:100%}
+.ocard small{font-size:calc(var(--u)*.85);color:#c2255c;font-weight:800}
+svg.bk.tapr .tk{cursor:pointer}svg.bk.tapr .tk:hover{fill:#ffe06633}
+
+svg.pvb,svg.b1k,svg.nl{width:100%;height:100%;max-height:100%}
+
+svg.ff{width:100%;height:100%;max-height:100%}
+.ff .cpop{animation-duration:.8s}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em;font-size:.86em;font-weight:900}
+.fr .fn{border-bottom:.1em solid currentColor;padding:0 .18em}.fr .fd{padding:0 .18em}
+.frw{font-weight:900}
+.frb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.12em;vertical-align:middle}
+.frb .frl{display:block;width:100%;min-width:2.2em;height:.14em;background:#1d2b3a;border-radius:.1em}
+.frb .frv{font-weight:900;line-height:1.1;text-align:center}
+.ansbox.hasfr .blank{min-height:1.25em;padding-top:0;padding-bottom:0}
+.ansbox.hasfr{align-items:center}
+.opt .fr{font-size:.8em}
+
+.frow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3em;width:100%;height:100%}.frow>div{flex:1 1 22%;min-width:0;max-width:25%;height:100%;display:flex;align-items:center}.frow svg{width:100%;height:auto;max-height:100%}
+
+/* 題目框不蓋住圖：題目在上，圖在下 */
+.les .les-stage:has(>.lprob){flex-direction:column;justify-content:flex-start;align-items:stretch;padding:2% 3%;gap:2%}
+.les .les-stage>.lprob{position:relative!important;top:auto!important;left:auto!important;right:auto!important;flex:none;font-size:calc(var(--u)*.95)}
+.les .les-stage:has(>.lprob)>svg,.les .les-stage:has(>.lprob)>.stk2,.les .les-stage:has(>.lprob)>div:not(.lprob){position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:auto!important;flex:1 1 0!important;min-height:0!important;transform:none!important}
+.les .les-stage:has(>.lprob)>.swap svg{max-height:100%}
+
+.spdv.bump{animation:pop .45s}
+
+.pad.dec{grid-template-columns:repeat(4,1fr)}.pad.dec .k.go{grid-column:1/-1;min-height:calc(var(--u)*2.6)}.pad.dec .k[data-k="."]{background:#fff3bf;font-size:calc(var(--u)*2.2)}
+
+</style>
+</head>
+<body>
+<div id="app">
+ <section class="scr on" id="cover">
+  <button class="btn vbtn vb"></button>
+  <div class="cloud" style="top:6%">☁️</div><div class="cloud" style="top:22%;animation-delay:-18s">🌳</div>
+  <div class="big-city">🍎🌳🍓</div>
+  <h1>乘法<br>果園</h1>
+  <div class="sub">九九乘法　一步一步學會</div>
+  <div class="hint">點一下開始</div>
+ </section>
+ <section class="scr" id="home">
+  <div class="bar"><div><div class="ttl">🍎 乘法果園</div><div class="sub" id="homeSub">一棵一棵種果樹</div></div><span class="sp"></span><button class="btn vbtn"></button></div>
+  <div id="bldg"><div class="roof" id="roof">🌳</div><div class="tower" id="tower"></div><div class="ground"></div></div>
+  <div class="dock">
+   <button class="btn" id="dkClass"><span>👩‍🏫</span>名師教室</button>
+   <button class="btn" id="dkGroup"><span>👥</span>小組競賽</button>
+   <button class="btn" id="dkDaily"><span>📅</span>今日挑戰</button>
+   <button class="btn" id="dkSet"><span>⚙️</span>設定</button>
+  </div>
+ </section>
+ <section class="scr" id="level">
+  <div class="bar"><button class="btn" id="lvHome">回首頁</button><span class="sp"></span><button class="btn" id="lvPause">暫停</button><button class="btn" id="lvListen">聽一聽</button><button class="btn vbtn"></button></div>
+  <div class="row2"><div class="prog" id="prog"></div><div class="hud" id="hud"></div></div>
+  <div class="teams hide" id="teams"></div>
+  <div id="qwrap"></div>
+ </section>
+ <section class="scr" id="class">
+  <div class="bar"><button class="btn" id="clsHome">回首頁</button><span class="sp"></span><button class="btn vbtn"></button></div>
+  <div class="seg" id="clsTabs" style="margin-top:calc(var(--u)*.5)"><button class="btn sel">完整課程</button><button class="btn">乘法小幫手</button><button class="btn">九九表</button><button class="btn">關鍵字</button></div>
+  <div class="stage" id="clsStage" style="margin-top:calc(var(--u)*.4)"></div>
+ </section>
+ <section class="scr" id="result">
+  <div class="bar"><span class="sp"></span><button class="btn vbtn"></button></div>
+  <div id="rbody"></div>
+  <div id="rbtns"></div>
+ </section>
+ <div class="ov" id="ovPause"><div class="panel" id="pauseBody"></div></div>
+ <div class="ov" id="ovExit"><div class="panel" id="exitBody"></div></div>
+ <div class="ov" id="ovSet"><div class="panel" id="setBody"></div></div>
+ <div class="ov" id="ovGroup"><div class="panel" id="gsetBody"></div></div>
+ <div class="ov" id="ovTeach"></div>
+</div>
+<script>
+
+'use strict';
+/* ================= 基本工具 ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seedRand(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function withSeed(seed,fn){const old=Math.random;Math.random=seedRand(seed);try{return fn()}finally{Math.random=old}}
+
+/* ===== 數字讀法（國語）===== */
+const DG=['零','一','二','三','四','五','六','七','八','九'];
+function zh(n){n=+n;if(n>=10000&&n<100000){const w=Math.floor(n/10000),r=n%10000;return zh(w)+'萬'+(r?(r<1000?'零':'')+zh(r):'')}if(n===0)return '零';if(n<10)return DG[n];if(n<20)return '十'+(n%10?DG[n%10]:'');
+  const th=Math.floor(n/1000)%10,h=Math.floor(n/100)%10,t=Math.floor(n/10)%10,u=n%10;let s='';if(th)s+=(th===2?'兩':DG[th])+'千';if(h)s+=(h===2&&!th?'兩':DG[h])+'百';else if(th&&(t||u))s+='零';
+  if(t)s+=DG[t]+'十';else if(u&&(th||h)&&!s.endsWith('零'))s+='零';if(u)s+=DG[u];return s}
+/* 把畫面上的文字，換成語音要唸的樣子（含破音字處理） */
+function spoken(s){
+  s=String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+  s=s.replace(/[\[\]]/g,'').replace(/☆/g,'星星').replace(/♥/g,'愛心').replace(/\*/g,'').replace(/\{([A-Z])([A-Z])\}/g,'$1到$2這一段').replace(/\{([^}]+)\}/g,'$1');
+  // 破音字：量（ㄌㄧㄤˊ，量長度）、數（ㄕㄨˇ，數一數）
+  s=s.replace(/(數|重|容|份|力|測|水|用|液|食|飯|酒|雨|油|糖|熱|含)?量(販)?/g,(m,p,q)=>q?m:p?(p==='測'?'測梁':m):'梁');
+  s=s.replace(/(校|班|家|組|隊|市|縣|部|院|局|社|首|成|生|里|站|店|園|鄉|鎮|村)長|長(大|輩|官|老|子)/g,m=>m.replace('長','掌')).replace(/長/g,'常');
+  s=s.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/一(個|隻|條|格|片|張|塊|圈|顆)一\1數/g,'一$1一$1鼠').replace(/(\d+)(個|條|顆|元|張)(、?)\1\2數/g,'$1$2$3$1$2鼠').replace(/數(錯|漏|起|清|完|好)/g,'鼠$1').replace(/怎麼數/g,'怎麼鼠').replace(/(來|往上|往下|一起|慢慢)數/g,'$1鼠').replace(/唱數/g,'唱鼠').replace(/(個一|個十|5個一|10個一)數/g,'$1鼠').replace(/(\d)\s*mL/g,'$1毫升').replace(/(\d)\s*L(?![a-zA-Z])/g,'$1公升').replace(/被/g,'背').replace(/當作/g,'噹作').replace(/當單位/g,'噹單位').replace(/(?<!一(格|片|張|個)一)(格|片|張|個)數(?!一)/g,'$2樹');s=s.replace(/露出/g,'漏出').replace(/重疊/g,'蟲疊').replace(/空隙/g,'控隙').replace(/(還|只|就)差/g,'$1岔').replace(/扠/g,'眨').replace(/釘入/g,'定入').replace(/釘進/g,'定進').replace(/釘在/g,'定在');
+  s=s.replace(/數一數/g,'鼠一鼠').replace(/數數看/g,'鼠鼠看').replace(/數格子/g,'鼠格子').replace(/數出/g,'鼠出').replace(/數到/g,'鼠到').replace(/來數/g,'來鼠').replace(/再數/g,'再鼠').replace(/數一下/g,'鼠一下').replace(/一格一格數/g,'一格一格鼠');
+  s=s.replace(/重疊/g,'疊在一起');
+  s=s.replace(/公分[（(]cm[）)]/g,'公分').replace(/≈/g,'大約').replace(/∠/g,'角').replace(/°/g,'度').replace(/cm²/g,'平方公分').replace(/cm/g,'公分');
+  s=s.replace(/×/g,'乘以').replace(/÷/g,'除以').replace(/[＋+]/g,'加').replace(/[－−]/g,'減').replace(/[＝=]/g,'等於').replace(/＞/g,'大於').replace(/＜/g,'小於');
+  s=s.replace(/[（(][\s　]*[）)]/g,'空格').replace(/□/g,'空格').replace(/？(?=\s*(公分|度|條|格|平方))/g,'多少');
+  s=s.replace(/(^|[^\d第.])2(?=(條|個|塊|格|段|種|次|倍|邊|張|片|隻|半|組|排|行|隊|題|層|步|本|顆|元|朵|頁|輛|歲|枝|支|瓶|盒|包|位|根|把|罐|雙|扠|大格|樣|公升|L|杯|週|堆|袋|人|公分|公斤|公尺|段|打|瓶))/g,'$1兩');
+  s=s.replace(/(\d+)\s*〔([^〔〕\/]*)\/([^〔〕]*)〕/g,(m,w,x,y)=>w+'又'+(y.trim()||'空格')+'分之'+(x.trim()||'空格')).replace(/〔([^〔〕\/]*)\/([^〔〕]*)〕/g,(m,x,y)=>(y.trim()||'空格')+'分之'+(x.trim()||'空格'));
+  s=s.replace(/(\d)\s*°/g,'$1度').replace(/°/g,'度').replace(/∠/g,'角').replace(/[★☆]/g,'星星').replace(/△/g,'三角形').replace(/重疊/g,'蟲疊').replace(/(\d)\s*cm/g,'$1公分').replace(/([？！?!])\s*[。．]/g,'$1').replace(/內角和/g,'內角合').replace(/和差積商/g,'合差積商').replace(/和不變/g,'合不變').replace(/米行/g,'米航').replace(/(要|都|不|來|再|樹|旁|在|一側|兩側|可以)種(?![類])/g,'$1眾').replace(/種(樹|植|一|花|菜|了|幾|在|上)/g,'眾$1').replace(/([的之])和/g,'$1合').replace(/扇形/g,'善形').replace(/扇子/g,'善子').replace(/量角器/g,'梁角器').replace(/⌒/g,'');
+  s=s.replace(/假分數/g,'甲分數').replace(/(?<![適恰相妥])當(?=作|做|成|分子|分母|一份|單位|共同)/g,'噹');
+  s=s.replace(/重複/g,'蟲複').replace(/重新/g,'蟲新').replace(/奇數/g,'機數').replace(/([0-9一二兩三四五六七八九十幾每]|張一)行/g,'$1航').replace(/[～~]/g,'到').replace(/(\d+(?:個|顆|張|根|片|粒|隻|人)?)一數/g,'$1一鼠').replace(/水果行/g,'水果航').replace(/●/g,'黑點').replace(/(\d)\s*…\s*(\d)/g,'$1餘$2').replace(/(\d)\s*…\s*(?=空格)/g,'$1餘').replace(/空格…/g,'空格餘').replace(/…+/g,'，');
+  s=s.replace(/(個|著)數(?![字線學量目])/g,'$1鼠').replace(/數(?=[\d一二三四五六七八九十]+次)/g,'鼠');
+  s=s.replace(/茶行/g,'茶航').replace(/車行(?!駛)/g,'車航');
+  s=s.replace(/(概|小|整|位|分|倍|次|人|格|片|讀|個|因|除|偶|奇|公|某|甲|乙|丙|這|餘|樹)鼠/g,'$1數');
+  s=s.replace(/(\d+)\.(\d+)/g,(m,a,b)=>zh(+a)+'點'+b.split('').map(c=>DG[+c]).join(''));
+  s=s.replace(/\d+/g,m=>{const n=+m;return n<100000?zh(n):m.split('').map(c=>DG[+c]).join('')});
+  s=s.replace(/([A-Z])(?=[A-Z])/g,'$1 ');
+  s=s.replace(/[（）()]/g,'，').replace(/\n/g,'，').replace(/→/g,'，').replace(/[✔✓✕✗✘○]/g,'').replace(/\s+/g,' ');
+  return s;
+}
+
+/* ===== 排程（可暫停）===== */
+const CLK={paused:false,pend:[],timers:new Set()};
+function later(fn,ms){
+  const t=setTimeout(()=>{CLK.timers.delete(t);if(CLK.paused)CLK.pend.push(fn);else fn()},ms);
+  CLK.timers.add(t);return t;
+}
+function clearLater(){CLK.timers.forEach(clearTimeout);CLK.timers.clear();CLK.pend=[]}
+function animPause(p){try{document.getAnimations().forEach(a=>{if(p){if(a.playState==='running')a.pause()}else if(a.playState==='paused')a.play()})}catch(e){}}
+function setPaused(p){
+  CLK.paused=p;animPause(p);
+  if(p){TTS.stop()}
+  else{const q=CLK.pend;CLK.pend=[];q.forEach(f=>f())}
+}
+let _lastTap=0;
+function guard(ms){const n=Date.now();if(n-_lastTap<ms)return false;_lastTap=n;return true}
+
+/* ===== 設定 / 狀態 ===== */
+const S={voice:true,rate:0.6,count:6,sfx:true,done:{},stars:{},instrSeen:{},unlockAll:true,lesSeen:{}};
+let _store=null;try{_store=window.localStorage}catch(e){}
+try{const r=_store&&+_store.getItem('m99-rate');if(r>=0.4&&r<=1)S.rate=r}catch(e){}
+const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+function dailyDone(){try{return _store&&_store.getItem('m99-daily-v1')==String(dayKey())}catch(e){return false}}
+function setDailyDone(){try{_store&&_store.setItem('m99-daily-v1',String(dayKey()))}catch(e){}}
+
+/* ===== 語音 ===== */
+function gapMul(){return Math.max(.35,Math.min(1.7,0.6/(S.rate||0.6)))}
+const TTS={saf:/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Edg|Android/.test(navigator.userAgent),needVo:false,ok:'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined',gen:0,mult:1,vo:null,
+  stop(){this.gen++;this.seq++;try{this.ok&&speechSynthesis.cancel()}catch(e){}},
+  est(t){return Math.max(500,String(t).length*(S.rate<0.7?330:S.rate<0.9?270:210))/(TTS.mult||1)},
+  pickVoice(){try{const vs=speechSynthesis.getVoices();this.vo=vs.find(v=>/zh[-_]TW/i.test(v.lang)&&v.localService)||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/zh[-_]Hant/i.test(v.lang))||null}catch(e){}},
+  seq:0,
+  one(text,gen,done){
+    /* Safari 的 rate 常常只在第一句有效：把句子在標點處切小段，段和段之間依速度停頓，讓「慢一點／快一點」一定聽得出來 */
+    if(!this.saf)return this.one1(text,gen,done);
+    const my=++this.seq,parts=String(text).split(/(?<=[，、。：；？！,;:?!])/).map(x=>x.trim()).filter(x=>/[\p{L}\p{N}]/u.test(x));
+    if(parts.length<2&&S.rate>=0.75)return this.one1(text,gen,done);
+    const pause=Math.max(40,Math.round(150+1100*(0.8-S.rate)));let k=0;
+    const step=()=>{if(my!==TTS.seq||gen!==TTS.gen||SP.paused){done&&done();return}
+      if(k>=parts.length){done&&done();return}
+      const p=parts[k++];TTS.one1(p,gen,()=>{if(k>=parts.length||my!==TTS.seq||gen!==TTS.gen||SP.paused){step();return}setTimeout(step,pause)})};
+    step()},
+  one1(text,gen,done){
+    if(gen!==this.gen) return;
+    let fin=false;const f=()=>{if(fin)return;fin=true;clearTimeout(tm);done&&done()};
+    const tm=setTimeout(f,this.est(text)*1.7+900);
+    try{
+      const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';if(this.vo&&!(TTS.saf&&!TTS.needVo))u.voice=this.vo;u.rate=S.rate*(TTS.mult||1);u.pitch=1.05;
+      let st0=false;u.onstart=()=>{st0=true};u.onend=f;u.onerror=f;try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u);
+      setTimeout(()=>{if(!st0&&!fin&&gen===TTS.gen){if(TTS.saf)TTS.needVo=true;clearTimeout(tm);setTimeout(f,Math.max(400,TTS.est(text)*0.8))}},2200);
+    }catch(e){clearTimeout(tm);setTimeout(f,this.est(text))}
+  }
+};
+if(TTS.ok){TTS.pickVoice();try{speechSynthesis.onvoiceschanged=()=>TTS.pickVoice()}catch(e){}}
+
+/* ===== 說話：可以暫停、可以調速度 ===== */
+const SPD=Array.from({length:13},(_,i)=>Math.round((0.4+i*0.05)*100)/100).concat([1.1,1.2,1.3,1.4,1.5,1.6,1.8]);
+const spdName=v=>v<0.55?'很慢':v<0.75?'慢':v<0.9?'普通':v<1.15?'快':v<1.45?'很快':'超快';
+const SP={paused:false,cur:null};
+// items: [string | {t,on,gap}]；依序唸出，每段開始前呼叫 on
+function speakSeq(items,onAll,gap){
+  TTS.stop();const gen=TTS.gen;gap=gap==null?300:gap;
+  const st={items,i:0,onAll,gap,gen,called:-1,waiting:false,ep:0};SP.cur=st;spSync();
+  const next=()=>{
+    if(gen!==TTS.gen)return;
+    if(SP.paused){st.waiting=true;return}
+    if(st.i>=items.length){if(SP.cur===st){SP.cur=null;spSync()}onAll&&onAll();return}
+    const it=items[st.i],t=typeof it==='string'?it:it.t,on=typeof it==='string'?null:it.on,g=(typeof it!=='string'&&it&&it.gap!=null)?it.gap:gap;
+    if(st.called<st.i){st.called=st.i;try{on&&on()}catch(e){console.error(e)}}
+    const txt=spoken(t||''),ep=st.ep;
+    const done=()=>{if(gen!==TTS.gen||ep!==st.ep)return;if(SP.paused){st.waiting=true;return}st.i++;later(()=>{if(gen===TTS.gen&&ep===st.ep)next()},g*gapMul())};
+    if(!S.voice||!TTS.ok||!txt.trim()){later(done,txt.trim()?(S.voice?TTS.est(txt)*0.5:Math.max(500,TTS.est(txt)*0.45)):150);return}
+    TTS.one(txt,gen,done);
+  };
+  st.next=next;if(CLK.paused&&!SP.frz){CLK.pend.push(()=>{if(gen===TTS.gen)next()});return}next();
+}
+function say(t,cb){speakSeq([t],cb)}
+function spIdx(){let k=0,d=9;SPD.forEach((x,i)=>{const dd=Math.abs(x-S.rate);if(dd<d){d=dd;k=i}});return k}
+function spHush(){TTS.seq++;try{if(TTS.ok){speechSynthesis.pause();speechSynthesis.cancel()}}catch(e){}}
+function spPause(btn){const c=SP.cur;SP.paused=true;animPause(true);SP.btn=btn||null;document.body.classList.add('sp-paused');if(!CLK.paused){CLK.paused=true;SP.frz=true}spHush();clearInterval(SP.iv);
+  SP.iv=setInterval(()=>{if(!SP.paused){clearInterval(SP.iv);return}spHush();const b=SP.btn;if(b&&(!b.isConnected||!b.getClientRects().length))spResume()},300);
+  if(c){c.ep++;c.waiting=true}spSync()}
+function spResume(){SP.paused=false;animPause(false);clearInterval(SP.iv);document.body.classList.remove('sp-paused');spSync();
+  if(SP.frz){SP.frz=false;CLK.paused=false;const q=CLK.pend;CLK.pend=[];setTimeout(()=>q.forEach(f=>f()),200)}
+  const c=SP.cur;if(c&&c.waiting&&c.gen===TTS.gen){c.waiting=false;try{TTS.ok&&speechSynthesis.resume()}catch(e){}setTimeout(()=>{if(SP.cur===c&&!SP.paused&&c.gen===TTS.gen)c.next()},180)}}
+function spUnfreeze(){animPause(false);document.body.classList.remove('sp-paused');if(SP.paused){SP.paused=false;clearInterval(SP.iv)}if(SP.frz){SP.frz=false;CLK.paused=false;CLK.pend=[]}spSync()}
+function spSet(k){S.rate=SPD[k];TTS.seq++;setTimeout(()=>$$('.spdv').forEach(v=>{v.classList.remove('bump');void v.offsetWidth;v.classList.add('bump')}),0);try{_store&&_store.setItem('m99-rate',S.rate)}catch(e){}spSync();try{SFX.tap()}catch(e){}
+  const c=SP.cur;
+  if(c&&!SP.paused&&c.gen===TTS.gen){c.ep++;try{TTS.ok&&speechSynthesis.cancel()}catch(e){}setTimeout(()=>{if(SP.cur===c&&!SP.paused)c.next()},TTS.saf?450:150)}
+  else if(!c&&!SP.paused)speakSeq(['這樣唸，是第'+(k+1)+'級的速度。']);
+  $$('#spSeg .btn').forEach(b=>b.classList.toggle('sel',Math.abs(+b.dataset.v-S.rate)<.01));
+}
+function spSync(){
+  $$('.psbtn').forEach(b=>{const w=SP.paused?'▶ 繼續':'✋ 暫停';if(b.textContent!==w)b.textContent=w;b.classList.toggle('y',SP.paused)});
+  const k=spIdx();
+  $$('.spdv').forEach(v=>{const w=`<b>${k+1}</b><small>${spdName(SPD[k])}</small>`;if(v.innerHTML!==w)v.innerHTML=w});
+  $$('.spdm').forEach(b=>{b.disabled=k===0});$$('.spdp').forEach(b=>{b.disabled=k===SPD.length-1});
+}
+const BAR2='<div class="spbar2"><button class="btn psbtn">✋ 暫停</button><span class="spl">說話<br>速度</span><button class="btn spd2 spdm" data-d="-1">－<span class="spt"> 慢一點</span></button><span class="spdv"></span><button class="btn spd2 spdp" data-d="1">＋<span class="spt"> 快一點</span></button></div>';
+(function(){
+  const onTap=e=>{let t=e.target;if(t&&t.nodeType!==1)t=t.parentNode;const b=t&&t.closest&&t.closest('.psbtn,.spd2');if(!b)return;e.stopPropagation();if(e.cancelable&&e.type!=='click')e.preventDefault();
+    const n=Date.now(),dt=n-(SP.lt||0);if(e.type===SP.lty?dt<150:dt<700)return;SP.lt=n;SP.lty=e.type;
+    if(b.classList.contains('psbtn')){if(SP.paused)spResume();else spPause(b)}
+    else spSet(Math.max(0,Math.min(SPD.length-1,spIdx()+(+b.dataset.d||0))))};
+  document.addEventListener('click',onTap,true);document.addEventListener('mousedown',e=>{if(e.button===0)onTap(e)},true);
+  try{document.addEventListener('touchend',onTap,{capture:true,passive:false})}catch(e){document.addEventListener('touchend',onTap,true)}
+  const inject=()=>{$$('.clsbar2').forEach(x=>{if(!x.querySelector('.spbar2'))x.insertAdjacentHTML('afterbegin',BAR2)});$$('.les-btns').forEach(x=>{if(!x.querySelector('.spbar2'))x.insertAdjacentHTML('afterbegin',BAR2)});spSync()};
+  let iq=0;const mo=()=>{try{new MutationObserver(()=>{if(!iq)iq=requestAnimationFrame(()=>{iq=0;inject()})}).observe(document.getElementById('app'),{childList:true,subtree:true})}catch(e){}inject()};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mo);else setTimeout(mo,0);
+})();
+
+/* ===== 音效 ===== */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')try{AC.resume()}catch(e){}return AC}
+function tone(f,t0,d,type,vol,slide){
+  const c=ac();if(!c||!S.sfx)return;
+  const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,c.currentTime+t0);
+  if(slide)o.frequency.exponentialRampToValueAtTime(slide,c.currentTime+t0+d);
+  g.gain.setValueAtTime(0.0001,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol||0.15,c.currentTime+t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+d);
+  o.connect(g);g.connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d+0.05);
+}
+function noise(t0,d,vol,hp){
+  const c=ac();if(!c||!S.sfx)return;
+  const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),da=b.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=(Math.random()*2-1)*(1-i/da.length);
+  const s=c.createBufferSource();s.buffer=b;const g=c.createGain();g.gain.value=vol||0.2;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||800;
+  s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t0);
+}
+const SFX={
+  ok(){const base=pick([523,587,659]);tone(base,0,.12,'triangle',.18);tone(base*1.25,.1,.12,'triangle',.18);tone(base*1.5,.2,.22,'triangle',.18)},
+  bad(){tone(200,0,.22,'sine',.12,120)},
+  tap(){tone(660,0,.05,'square',.05)},
+  place(){tone(180,0,.09,'square',.12,90);noise(0,.06,.08,2000)},
+  fold(){tone(300,0,.35,'sine',.08,700);noise(0,.3,.05,3000)},
+  floor(){for(let i=0;i<3;i++){tone(330+i*110,i*.16,.12,'triangle',.14)}tone(784,.55,.18,'triangle',.18);tone(1047,.7,.3,'triangle',.18)},
+  clap(){for(let i=0;i<22;i++)noise(i*.07+Math.random()*.03,.05,.1+Math.random()*.1,1200+Math.random()*1500)},
+  fire(){tone(500,0,.5,'sine',.1,1800);noise(.5,.5,.18,300);for(let i=0;i<8;i++)noise(.55+i*.06,.1,.08,3000)},
+  fanfare(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.25,'triangle',.2))},
+  swap(){tone(400,0,.08,'sine',.12,800);tone(800,.08,.1,'sine',.12,1200)}
+};
+
+/* ===== 畫面特效 ===== */
+function confetti(n,em){
+  n=n||22;em=em||['🍎','🍓','⭐','✨','🍊','🌳','🌟'];
+  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='confe';s.textContent=pick(em);s.style.left=Math.random()*96+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.animationDuration=1.8+Math.random()*1.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
+
+/* ===== 文字顯示：{AB} 畫上橫線，*字* 變粗 ===== */
+function FRH(s){return String(s).replace(/(\d*)〔([^〔〕\/]*)\/([^〔〕]*)〕/g,(m,w,a,b)=>`${w?`<span class="frw">${w}</span>`:''}<span class="fr"><span class="fn">${a.trim()||'&nbsp;'}</span><span class="fd">${b.trim()||'&nbsp;'}</span></span>`)}
+function tokH(s){return FRH(esc(String(s==null?'':s))).replace(/\[([^\]]+)\]/g,'<span class="kw">$1</span>').replace(/\{([^}]+)\}/g,'<span class="sgm">$1</span>').replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function stemHtml(s){return FRH(esc(String(s))).replace(/(\d+(?:\.\d+)?)/g,'<span class="num">$1</span>').replace(/\[([^\]]+)\]/g,'<span class="kw">$1</span>').replace(/\{([^}]+)\}/g,'<span class="sgm">$1</span>').replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+const vlen=t=>String(t).replace(/<[^>]+>/g,'').replace(/[{}*]/g,'').length;
+/* 算式紀錄：說到哪裡，式子就列到哪裡（前面的留著，變淡） */
+const eqPlain=x=>String(x).replace(/<[^>]+>/g,'').replace(/\s/g,'');
+function eqLog(box,h){
+  if(!box)return;if(h==null){box.innerHTML='';return}if(h==='')return;
+  box.classList.add('eqlog');const ls=box.querySelectorAll(':scope>.eql'),last=ls[ls.length-1];
+  if(last&&eqPlain(h)===eqPlain(last.innerHTML))return;
+  ls.forEach(e=>e.classList.remove('cur'));
+  box.insertAdjacentHTML('beforeend',`<div class="eql cur">${FRH(h)}</div>`);
+  box.scrollTop=box.scrollHeight;
+}
+/* ================= 尺、物品、單位、積木 ================= */
+const f1=n=>Math.round(n*10)/10;
+const T=(x,y,t,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.fs||16}" font-weight="900" text-anchor="${o.anc||'middle'}" dominant-baseline="central" fill="${o.col||'#1d2b3a'}" paint-order="stroke" stroke="#fff" stroke-width="${o.sw==null?4:o.sw}"${o.cls?` class="${o.cls}"`:''}${o.st?` style="${o.st}"`:''}>${esc(t)}</text>`;
+const cl=o=>JSON.parse(JSON.stringify(o));
+const OC=op=>op==='+'?'＋':'－';
+const calc=(a,b,op)=>op==='+'?a+b:a-b;
+const DL=d=>d==null?'':` style="animation-delay:${d}s"`;
+const SW=h=>`<div class="swap">${h}</div>`;
+const vHost=r=>r?(r.querySelector('.swap')||r):null;
+const swapTo=(r,h)=>{const x=vHost(r);if(x)x.innerHTML=h};
+function hiNums(r){const box=(r&&r.closest&&r.closest('.tpanel,.les'))||document;box.querySelectorAll('.tq .num,.lprob .num').forEach(e=>e.classList.add('circ'))}
+function hiKw(r){const box=(r&&r.closest&&r.closest('.tpanel,.les'))||document;box.querySelectorAll('.tq .kw,.lprob .kw').forEach(e=>e.classList.add('on'))}
+const fillT=(s,v)=>String(s||'').replace(/\{(\w)\}/g,(m,k)=>v[k]!=null?v[k]:m);
+
+/* ================= 因數與公因數：工具和圖 ================= */
+const facs=n=>{n=+n;const a=[],b=[];for(let i=1;i*i<=n;i++)if(n%i===0){a.push(i);if(i*i!==n)b.unshift(n/i)}return a.concat(b)};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const cfs=(...ns)=>facs(ns.reduce(gcd));
+const JN=(L,u,w)=>{u=u||'';w=w||'或';return L.length<2?L.map(x=>x+u).join(''):L.slice(0,-1).map(x=>x+u).join('、')+w+L[L.length-1]+u};
+const LJ=L=>L.join('、');
+const SVG=(w,h,body,cls)=>`<svg class="${cls||'ff'}" viewBox="0 0 ${f1(w)} ${f1(h)}" preserveAspectRatio="xMidYMid meet">${body}</svg>`;
+const PAL=['#ff8787','#ffa94d','#ffd43b','#69db7c','#4dabf7','#9775fa','#f783ac','#38d9a9','#a9e34b','#748ffc','#e599f7','#63e6be'];
+/* 平分：n個分成d份，一份一排 */
+function rowsFig(n,d,o={}){const q=Math.floor(n/d),r=n%d,cs=Math.min(26,520/Math.max(q,r,1)),rh=Math.min(30,300/(d+(r?1:0)+.5)),lw=74,rw=70,W=lw+Math.max(q,r,1)*cs+rw;let s='';const u=o.u||'個',lab=o.lab||'份';
+  for(let i=0;i<d;i++){const y=6+i*rh;s+=`<rect x="2" y="${f1(y)}" width="${f1(W-4)}" height="${f1(rh-3)}" rx="6" fill="${i%2?'#f8f9fa':'#e7f5ff'}"/>`+T(lw/2,y+rh/2-1,`第${i+1}${lab}`,{fs:Math.min(14,rh*.5),sw:0,col:'#1864ab'});
+    for(let j=0;j<q;j++)s+=`<circle class="cpop" cx="${f1(lw+j*cs+cs/2)}" cy="${f1(y+rh/2-1)}" r="${f1(Math.min(cs,rh)*.36)}" fill="${o.col||'#ffa94d'}" stroke="#495057" stroke-width="1.2"${DL(o.anim?(j*d+i)*.06:null)}/>`;
+    s+=T(W-rw/2,y+rh/2-1,`${q}${u}`,{fs:Math.min(15,rh*.55),col:'#c2255c',sw:0})}
+  if(r){const y=6+d*rh;s+=`<rect x="2" y="${f1(y)}" width="${f1(W-4)}" height="${f1(rh-3)}" rx="6" fill="#ffe3e3"/>`+T(lw/2,y+rh/2-1,'剩下',{fs:Math.min(14,rh*.5),sw:0,col:'#e03131'});
+    for(let j=0;j<r;j++)s+=`<circle class="cpop" cx="${f1(lw+j*cs+cs/2)}" cy="${f1(y+rh/2-1)}" r="${f1(Math.min(cs,rh)*.36)}" fill="#fa5252" stroke="#495057" stroke-width="1.2"${DL(o.anim?(q*d+j)*.06:null)}/>`;
+    s+=T(W-rw/2,y+rh/2-1,`${r}${u}`,{fs:Math.min(15,rh*.55),col:'#e03131',sw:0})}
+  return SVG(W,8+(d+(r?1:0))*rh,s)}
+/* 兩種東西平分成g份 */
+function bagsFig(a,b,g,ua,ub){const x=a/g,y=b/g,cs=Math.min(22,300/(x+y+1)),rh=Math.min(30,300/(g+.5)),lw=74,rw=120,W=lw+(x+y+1)*cs+rw;let s='';
+  for(let i=0;i<g;i++){const Y=6+i*rh;s+=`<rect x="2" y="${f1(Y)}" width="${f1(W-4)}" height="${f1(rh-3)}" rx="6" fill="${i%2?'#f8f9fa':'#e7f5ff'}"/>`+T(lw/2,Y+rh/2-1,`第${i+1}份`,{fs:Math.min(14,rh*.5),sw:0,col:'#1864ab'});
+    for(let j=0;j<x;j++)s+=`<circle class="cpop" cx="${f1(lw+j*cs+cs/2)}" cy="${f1(Y+rh/2-1)}" r="${f1(Math.min(cs,rh)*.36)}" fill="#ffa94d" stroke="#495057"${DL(i*.08)}/>`;
+    for(let j=0;j<y;j++)s+=`<rect class="cpop" x="${f1(lw+(x+1+j)*cs+cs*.15)}" y="${f1(Y+rh/2-1-Math.min(cs,rh)*.35)}" width="${f1(Math.min(cs,rh)*.7)}" height="${f1(Math.min(cs,rh)*.7)}" fill="#74c0fc" stroke="#495057"${DL(i*.08)}/>`;
+    s+=T(W-rw/2,Y+rh/2-1,`${x}${ua}、${y}${ub}`,{fs:Math.min(14,rh*.5),col:'#c2255c',sw:0})}
+  return SVG(W,8+g*rh,s)}
+/* 排成長方形：r排、每排c個 */
+function rectFig(r,c,o={}){const s0=Math.min(34,440/c,230/r),W=Math.max(c*s0+120,260),x0=(W-c*s0)/2,y0=34;let s='';
+  for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<rect class="cpop" x="${f1(x0+j*s0)}" y="${f1(y0+i*s0)}" width="${f1(s0)}" height="${f1(s0)}" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5"${DL(o.anim?(i*c+j)*.05:null)}/>`;
+  s+=T(W/2,16,`每排${c}張`,{fs:15,col:'#c2255c'})+T(x0-8,y0+r*s0/2,`${r}排`,{fs:15,anc:'end',col:'#c2255c'});
+  s+=T(W/2,y0+r*s0+20,`${r}×${c}＝${r*c}`,{fs:17,col:'#1d2b3a'});return SVG(W,y0+r*s0+34,s)}
+/* 因數配對：圓圈和弧線 */
+function pairFig(n,o={}){const F=facs(n),L=F.length,cw=Math.max(46,Math.min(60,560/L)),W=L*cw+20,cy=140,H=280;const k=o.k==null?99:o.k;let s='';
+  const X=i=>10+i*cw+cw/2;const half=Math.ceil(L/2);
+  for(let i=0;i<half;i++){if(i>=k)break;const j=L-1-i,x1=X(i),x2=X(j),up=i%2===0,dep=Math.max(26,Math.min(104,28+(half-1-i)*20)),yy=up?cy-20:cy+20,ty=up?yy-dep:yy+dep;const hi=o.hi===i;
+    if(i!==j)s+=`<path class="drawln" pathLength="100" d="M${f1(x1)} ${yy} Q ${f1((x1+x2)/2)} ${f1(up?yy-dep*2+12:yy+dep*2-12)} ${f1(x2)} ${yy}" fill="none" stroke="${hi?'#e03131':PAL[i%PAL.length]}" stroke-width="${hi?4:3}"/>`;
+    s+=T((x1+x2)/2,up?ty+2:ty-2,`${F[i]}×${F[j]}＝${n}`,{fs:13,col:hi?'#e03131':'#1d2b3a'})}
+  F.forEach((v,i)=>{const sh=i<k||L-1-i<k;s+=`<circle cx="${f1(X(i))}" cy="${cy}" r="${f1(Math.min(19,cw*.42))}" fill="${sh?(o.hi===i||o.hi===L-1-i?'#ffe066':'#fff'):'#f1f3f5'}" stroke="${sh?'#1864ab':'#ced4da'}" stroke-width="2.5"${sh&&o.pop===i?' class="cpop"':''}/>`+(sh?T(X(i),cy,v,{fs:v>99?13:16,sw:0}):'')});
+  return SVG(W,H,s)}
+/* 剛好裝完表 */
+function tableFig(n,m,k){const lw=104,cw=Math.min(36,520/m),W=lw+m*cw+4;let s='';const rows=[`幾個一包`,'剛好裝完'];
+  rows.forEach((t,ri)=>{s+=`<rect x="2" y="${4+ri*40}" width="${lw}" height="40" fill="#e7f5ff" stroke="#495057"/>`+T(lw/2+2,24+ri*40,t,{fs:14,sw:0})});
+  for(let i=1;i<=m;i++){const x=lw+2+(i-1)*cw,ok=n%i===0;s+=`<rect x="${f1(x)}" y="4" width="${f1(cw)}" height="40" fill="#fff" stroke="#495057"/>`+T(x+cw/2,24,i,{fs:14,sw:0})+`<rect x="${f1(x)}" y="44" width="${f1(cw)}" height="40" fill="${i<=k?(ok?'#d3f9d8':'#ffe3e3'):'#fff'}" stroke="#495057"/>`;
+    if(i<=k)s+=T(x+cw/2,64,ok?'✓':'✕',{fs:18,col:ok?'#2b8a3e':'#e03131',sw:0,cls:i===k?'cpop':''})}
+  return SVG(W,88,s)}
+/* 紙條和積木 */
+function stripFig(a,b,L,o={}){const M=Math.max(a,b),sc=470/M,x0=10;let s='';
+  [[a,'#ffc9c9',22],[b,'#b2f2bb',96]].forEach(([v,c,y])=>{s+=`<rect x="${x0}" y="${y}" width="${f1(v*sc)}" height="30" rx="3" fill="${c}" stroke="#495057"/>`+T(x0+v*sc+8,y+15,`${v}公分`,{fs:15,anc:'start',col:'#1d2b3a'});
+    if(L){const k=Math.floor(v/L),ok=v%L===0;for(let i=0;i<k;i++)s+=`<rect class="cpop" x="${f1(x0+i*L*sc+1)}" y="${y+34}" width="${f1(L*sc-2)}" height="16" rx="3" fill="#74c0fc" stroke="#1864ab"${DL(i*.12)}/>`;
+      if(!ok)s+=`<rect class="cpop" x="${f1(x0+k*L*sc+1)}" y="${y+34}" width="${f1(L*sc-2)}" height="16" rx="3" fill="none" stroke="#e03131" stroke-dasharray="4 3"${DL(k*.12)}/>`;
+      s+=T(x0+M*sc+80,y+42,ok?'✓ 剛好':'✕ 不剛好',{fs:14,col:ok?'#2b8a3e':'#e03131',sw:0,anc:'end'})}});
+  if(L)s+=T(x0,170,`積木：每塊${L}公分`,{fs:15,anc:'start',col:'#1864ab'});
+  return SVG(M*sc+100,L?182:140,s)}
+/* 因數列表：rows=[a,b,(c)]，step：1列出a,2列出b,3標公因數,4圈最大 */
+function listFig(rows,o={}){rows=[].concat(rows);const F=rows.map(facs),C=rows.length>1?cfs(...rows):[],g=C[C.length-1],step=o.step==null?9:o.step,cw=Math.max(32,Math.min(44,560/Math.max(...F.map(f=>f.length)))),lw=96,W=lw+Math.max(...F.map(f=>f.length))*cw+10,rh=50;let s='';
+  rows.forEach((n,ri)=>{if(ri>=step&&rows.length>1)return;const y=8+ri*rh;s+=T(lw-6,y+20,`${n}的因數`,{fs:15,anc:'end',col:'#1864ab'});
+    F[ri].forEach((v,j)=>{const x=lw+j*cw,isC=step>=rows.length+1&&C.includes(v),isG=step>=rows.length+2&&v===g,isH=o.hi&&[].concat(o.hi).includes(v);
+      s+=`<rect class="${o.anim===ri?'cpop':''}" x="${f1(x+2)}" y="${y+4}" width="${f1(cw-4)}" height="32" rx="8" fill="${isG?'#ffa94d':isC||isH?'#ffe066':'#fff'}" stroke="${isG?'#e8590c':'#868e96'}" stroke-width="${isG?3:1.5}"${o.anim===ri?DL(j*.12):''}/>`+T(x+cw/2,y+20,v,{fs:v>99?12:15,sw:0})})});
+  const hh=8+rows.length*rh;if(step>=rows.length+1&&rows.length>1)s+=T(W/2,hh+12,`公因數：${LJ(C)}`,{fs:15,col:'#c2255c',cls:'cpop'});
+  if(step>=rows.length+2&&rows.length>1)s+=T(W/2,hh+38,`最大公因數：${g}`,{fs:16,col:'#e8590c',cls:'cpop'});
+  return SVG(W,hh+(rows.length>1?50:4),s)}
+/* 兩個圈圈 */
+function vennFig(a,b){const A=facs(a),B=facs(b),C=A.filter(x=>B.includes(x)),oa=A.filter(x=>!C.includes(x)),ob=B.filter(x=>!C.includes(x)),g=C[C.length-1];let s='';
+  s+=`<circle cx="215" cy="160" r="140" fill="#ffc9c955" stroke="#e03131" stroke-width="2.5"/><circle cx="385" cy="160" r="140" fill="#a5d8ff55" stroke="#1864ab" stroke-width="2.5"/>`;
+  s+=T(160,10,`${a}的因數`,{fs:19,col:'#c92a2a'})+T(440,10,`${b}的因數`,{fs:19,col:'#1864ab'});
+  const put=(L,cx,cols,w)=>{const rows=Math.ceil(L.length/cols),dy=Math.min(34,200/Math.max(rows,1));L.forEach((v,i)=>{const r=Math.floor(i/cols),c=i%cols,nc=Math.min(cols,L.length-r*cols);s+=T(cx+(c-(nc-1)/2)*w,160+(r-(rows-1)/2)*dy,v,{fs:v>99?17:21,cls:'cpop',st:`animation-delay:${(i*.08).toFixed(2)}s`,col:v===g&&L===C?'#e8590c':'#1d2b3a'})})};
+  put(oa,150,oa.length>6?3:2,44);put(ob,450,ob.length>6?3:2,44);put(C,300,C.length>5?2:1,42);
+  s+=T(300,322,`公因數（中間）：${LJ(C)}`,{fs:18,col:'#c2255c'});return SVG(600,334,s)}
+/* 長方形剪成正方形 */
+function cutFig(W,H,sd,o={}){const sc=Math.min(420/W,240/H),w=W*sc,h=H*sc,x0=60,y0=30;let s=`<rect x="${x0}" y="${y0}" width="${f1(w)}" height="${f1(h)}" fill="#fff3bf" stroke="#495057" stroke-width="2"/>`;
+  if(sd){const m=W/sd,n=H/sd;for(let i=1;i<m;i++)s+=`<line class="drawln" pathLength="100" x1="${f1(x0+i*sd*sc)}" y1="${y0}" x2="${f1(x0+i*sd*sc)}" y2="${f1(y0+h)}" stroke="#1c7ed6" stroke-width="${m>30?.8:1.5}"/>`;
+    for(let j=1;j<n;j++)s+=`<line class="drawln" pathLength="100" x1="${x0}" y1="${f1(y0+j*sd*sc)}" x2="${f1(x0+w)}" y2="${f1(y0+j*sd*sc)}" stroke="#1c7ed6" stroke-width="${n>30?.8:1.5}"/>`;
+    s+=`<rect class="cpop" x="${x0}" y="${y0}" width="${f1(sd*sc)}" height="${f1(sd*sc)}" fill="#ffa94d88" stroke="#e8590c" stroke-width="2.5"/>`}
+  s+=T(x0+w/2,y0-14,`${W}公分`,{fs:15,col:'#1864ab'})+T(x0-8,y0+h/2,`${H}公分`,{fs:15,anc:'end',col:'#1864ab'});
+  if(sd&&o.cnt)s+=T(x0+w/2,y0+h+20,`${W}÷${sd}＝${W/sd}，${H}÷${sd}＝${H/sd}，${W/sd}×${H/sd}＝${W*H/sd/sd}`,{fs:14,col:'#c2255c'});
+  return SVG(x0+w+20,y0+h+(sd&&o.cnt?36:12),s)}
+/* 直式除法 */
+function divSteps(n,d){const N=String(n),out=[];let cur=0,started=false;for(let j=0;j<N.length;j++){cur=cur*10+(+N[j]);if(!started&&cur<d&&j<N.length-1)continue;started=true;const qd=Math.floor(cur/d),p=qd*d;out.push({j,cur,qd,p,r:cur-p});cur-=p}return out}
+function divSVG(n,d,o={}){const N=String(n),D=String(d),cw=20,rh=28,ST=divSteps(n,d),k=o.k==null?99:o.k,x0=24+D.length*cw+14,W=x0+N.length*cw+40;let s='';const X=j=>x0+j*cw+cw/2;
+  const num=(v,jEnd,y,col)=>{let r='';const t=String(v);[...t].forEach((c,i)=>r+=T(X(jEnd-(t.length-1-i)),y,c,{fs:19,sw:0,col:col||'#1d2b3a'}));return r};
+  [...D].forEach((c,i)=>s+=T(x0-24-(D.length-1-i)*cw,62,c,{fs:19,sw:0,col:'#1864ab'}));
+  s+=`<path d="M${x0-12} 78 Q ${x0-1} 62 ${x0-12} 46 H ${x0+N.length*cw+6}" fill="none" stroke="#495057" stroke-width="2"/>`+num(N,N.length-1,62);let y=62;
+  ST.forEach((st,i)=>{if(i>=k)return;s+=T(X(st.j),28,st.qd,{fs:19,sw:0,col:'#e03131',cls:i===k-1?'cpop':''});if(st.qd===0&&i>0&&i<ST.length-1)return;
+    y+=rh;s+=num(st.p,st.j,y,'#495057')+`<line x1="${f1(X(st.j)-String(st.p).length*cw+cw/2-3)}" y1="${y+14}" x2="${f1(X(st.j)+cw/2+3)}" y2="${y+14}" stroke="#495057" stroke-width="1.6"/>`;y+=rh;
+    let m=i+1;while(m<ST.length-1&&ST[m].qd===0)m++;const last=m>=ST.length;
+    if(last||st.r>0)s+=num(st.r,st.j,y,last?(st.r?'#e03131':'#2b8a3e'):'#1d2b3a');
+    if(!last){if(k<=i+1)return;for(let j=st.j+1;j<=ST[m].j;j++)if(!(st.r===0&&j<ST[m].j&&N[j]==='0'&&false))s+=T(X(j),y,N[j],{fs:19,sw:0,col:'#2b8a3e'})}});
+  return SVG(W,Math.max(y+22,90),s)}
+const divRes=(n,d)=>({q:Math.floor(n/d),r:n%d});
+
+/* ================= 分數：工具和圖 ================= */
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const mults=(n,k)=>Array.from({length:k},(_,i)=>n*(i+1));
+const FR=(a,b)=>`〔${a}/${b}〕`;
+const MX=(w,a,b)=>`${w}〔${a}/${b}〕`;
+/* 假分數→帶分數字串 */
+const FM=(a,b)=>{if(a%b===0)return String(a/b);const w=Math.floor(a/b),r=a%b;return w?MX(w,r,b):FR(r,b)};
+const red=(a,b)=>{const g=gcd(a,b);return [a/g,b/g]};
+const fv=(a,b)=>a/b;
+/* SVG裡的直式分數 */
+function fT(x,y,a,b,o={}){const fs=o.fs||16,w=Math.max(String(a).length,String(b).length)*fs*.62+6,col=o.col||'#1d2b3a',wh=o.w!=null?String(o.w):'';const wx=wh?x-w/2-wh.length*fs*.34:x;
+  return (wh?T(wx-2,y,wh,{fs:fs*1.1,col,anc:'end',sw:0}):'')+T(x,y-fs*.62,a,{fs,col,sw:0})+`<line x1="${f1(x-w/2)}" y1="${f1(y)}" x2="${f1(x+w/2)}" y2="${f1(y)}" stroke="${col}" stroke-width="1.8"/>`+T(x,y+fs*.66,b,{fs,col,sw:0})}
+/* 長條：a/b，可以超過1（畫多條） */
+function barFig(a,b,o={}){const n=Math.max(1,Math.ceil(a/b)),W=520,bh=o.h||46,gap=14,col=o.col||'#ffa94d';let s='';
+  for(let k=0;k<n;k++){const y=10+k*(bh+gap);for(let i=0;i<b;i++){const idx=k*b+i,sh=idx<a;s+=`<rect class="${sh&&o.anim?'cpop':''}" x="${f1(40+i*W/b)}" y="${y}" width="${f1(W/b)}" height="${bh}" fill="${sh?col:'#fff'}" stroke="#495057" stroke-width="1.5"${sh&&o.anim?DL(idx*.08):''}/>`}
+    s+=`<rect x="40" y="${y}" width="${W}" height="${bh}" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>`+T(20,y+bh/2,'1',{fs:15,sw:0,col:'#868e96'})}
+  if(o.lab)s+=T(40+W/2,10+n*(bh+gap)+6,o.lab,{fs:18,col:'#c2255c'});return SVG(W+60,10+n*(bh+gap)+(o.lab?20:0),s)}
+/* 兩條一樣長的長條比一比（擴分、約分、通分） */
+function pairBars(rows,o={}){const W=480,bh=40,gap=34;let s='';rows.forEach(([a,b,col,lab],r)=>{const y=14+r*(bh+gap),n=Math.max(1,Math.ceil(a/b));for(let k=0;k<Math.min(n,1);k++){}
+   for(let i=0;i<b;i++){const sh=i<a;s+=`<rect class="${sh&&o.anim===r?'cpop':''}" x="${f1(110+i*W/b)}" y="${y}" width="${f1(W/b)}" height="${bh}" fill="${sh?(col||'#ffa94d'):'#fff'}" stroke="#495057" stroke-width="${b>30?.6:1.4}"${sh&&o.anim===r?DL(i*.05):''}/>`}
+   s+=`<rect x="110" y="${y}" width="${W}" height="${bh}" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>`+(lab?T(100,y+bh/2,lab,{fs:17,anc:'end',col:'#1d2b3a'}):fT(78,y+bh/2,a,b,{fs:16}))});
+  if(o.line!=null)s+=`<line x1="${f1(110+W*o.line)}" y1="6" x2="${f1(110+W*o.line)}" y2="${14+rows.length*(bh+gap)-gap+8}" stroke="#e03131" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  return SVG(W+130,14+rows.length*(bh+gap)-gap+14,s)}
+/* 披薩：a/b，多個圓 */
+function pizzaFig(a,b,o={}){const n=Math.max(1,Math.ceil(a/b)),R=60,W=n*(2*R+24)+10;let s='';
+  for(let k=0;k<n;k++){const cx=10+R+k*(2*R+24),cy=R+10;s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#495057" stroke-width="2"/>`;
+    for(let i=0;i<b;i++){const idx=k*b+i,a0=-Math.PI/2+i*2*Math.PI/b,a1=a0+2*Math.PI/b,sh=idx<a;const p=`M${cx} ${cy} L${f1(cx+R*Math.cos(a0))} ${f1(cy+R*Math.sin(a0))} A${R} ${R} 0 ${b===1?1:0} 1 ${f1(cx+R*Math.cos(a1))} ${f1(cy+R*Math.sin(a1))}Z`;
+      s+=b===1?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${sh?'#ffd43b':'#fff'}" stroke="#495057" stroke-width="2"/>`:`<path class="${sh&&o.anim?'cpop':''}" d="${p}" fill="${sh?'#ffd43b':'#fff'}" stroke="#495057" stroke-width="1.5"${sh&&o.anim?DL(idx*.1):''}/>`}}
+  return SVG(W,2*R+20,s)}
+/* 數線上的分數 */
+function fLineFig(L,o={}){const mx=o.max||Math.max(1,Math.ceil(Math.max(...L.map(x=>x[0]/x[1])))),W=560,x0=30,y=70,sc=W/mx;let s=`<line x1="${x0}" y1="${y}" x2="${x0+W}" y2="${y}" stroke="#495057" stroke-width="2"/>`;
+  for(let i=0;i<=mx;i++)s+=`<line x1="${f1(x0+i*sc)}" y1="${y-8}" x2="${f1(x0+i*sc)}" y2="${y+8}" stroke="#495057" stroke-width="2"/>`+T(x0+i*sc,y+24,i,{fs:15,sw:0});
+  L.forEach(([a,b,lab],k)=>{const x=x0+a/b*sc,up=k%2===0;s+=`<circle class="cpop" cx="${f1(x)}" cy="${y}" r="7" fill="${PAL[k%PAL.length]}" stroke="#1d2b3a"/>`+fT(x,up?y-30:y+46,a,b,{fs:13})});
+  return SVG(W+60,140,s)}
+/* 大餅平分：n個餅平分給m人 */
+function shareFig(n,m,o={}){const R=34,cols=Math.min(n,6),rows=Math.ceil(n/cols),W=cols*(2*R+16)+20;let s='';
+  for(let k=0;k<n;k++){const cx=20+R+(k%cols)*(2*R+16),cy=10+R+Math.floor(k/cols)*(2*R+16);
+    for(let i=0;i<m;i++){const a0=-Math.PI/2+i*2*Math.PI/m,a1=a0+2*Math.PI/m,hi=o.cut&&i===0;s+=m===1?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${hi?'#ff8787':'#ffe8cc'}" stroke="#495057" stroke-width="2"/>`:`<path d="M${cx} ${cy} L${f1(cx+R*Math.cos(a0))} ${f1(cy+R*Math.sin(a0))} A${R} ${R} 0 0 1 ${f1(cx+R*Math.cos(a1))} ${f1(cy+R*Math.sin(a1))}Z" fill="${hi?'#ff8787':'#ffe8cc'}" stroke="${o.cut?'#495057':'#ffe8cc'}" stroke-width="1.5"/>`}
+    if(!o.cut&&m>1)s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#495057" stroke-width="2"/>`}
+  if(o.cut)s+=T(W/2,10+rows*(2*R+16)+8,`紅色是1人分到的：${n}個〔1/${m}〕`.replace(/〔1\/(\d+)〕/,'$1分之1'),{fs:15,col:'#c92a2a'});
+  return SVG(W,10+rows*(2*R+16)+(o.cut?22:0),s)}
+/* 擴分：同一張紙，每一份再切成k小份。st:0原來 1畫細線 2數小格 */
+function splitFig(a,b,k,st,o={}){const W=500,H=Math.min(170,60+k*22),x0=40,y0=30,cw=W/b,rh=H/k;let s='';
+  for(let i=0;i<b;i++){const sh=i<a;s+=`<rect x="${f1(x0+i*cw)}" y="${y0}" width="${f1(cw)}" height="${H}" fill="${sh?'#ffd8a8':'#fff'}" stroke="#495057" stroke-width="2.5"/>`}
+  if(st>=1)for(let j=1;j<k;j++)s+=`<line class="sld" x1="${x0}" y1="${f1(y0+j*rh)}" x2="${x0+W}" y2="${f1(y0+j*rh)}" stroke="#1c7ed6" stroke-width="2" stroke-dasharray="7 5" style="animation-delay:${(j*.4).toFixed(1)}s"/>`;
+  if(st>=2&&a*k<=40){let n=0;for(let i=0;i<a;i++)for(let j=0;j<k;j++){n++;s+=T(x0+(i+.5)*cw,y0+(j+.5)*rh,n,{fs:Math.min(16,rh*.55),sw:0,col:'#c2255c',cls:'cpop',st:`animation-delay:${(n*.12).toFixed(2)}s`})}}
+  s+=`<rect x="${x0}" y="${y0-4}" width="${f1(a*cw)}" height="${H+8}" fill="none" stroke="#e03131" stroke-width="4" rx="4"/>`;
+  s+=T(x0+a*cw/2,y0-16,'塗色的部分',{fs:14,col:'#e03131'});
+  const lab=st>=1?`全部${b*k}小份，塗色${a*k}小份`:`全部${b}份，塗色${a}份`;s+=T(x0+W/2,y0+H+22,lab,{fs:17,col:'#1864ab'});
+  return SVG(W+80,y0+H+36,s)}
+/* 約分：一條有B小格，每d格圈成一份 */
+function groupFig(A,B,d,st,o={}){const W=520,x0=30,y0=34,h=56,cw=W/B;let s='';
+  for(let i=0;i<B;i++){s+=`<rect x="${f1(x0+i*cw)}" y="${y0}" width="${f1(cw)}" height="${h}" fill="${i<A?'#d3f9d8':'#fff'}" stroke="#868e96" stroke-width="${B>30?.6:1.2}"/>`;
+    if(B<=40)s+=T(x0+(i+.5)*cw,y0+h/2,i+1,{fs:Math.min(15,cw*.55),sw:0,col:i<A?'#2b8a3e':'#868e96'})}
+  if(st>=1)for(let g=0;g<=B/d;g++)s+=`<line class="cpop" x1="${f1(x0+g*d*cw)}" y1="${y0-8}" x2="${f1(x0+g*d*cw)}" y2="${y0+h+8}" stroke="#e03131" stroke-width="3.5" style="animation-delay:${(g*.15).toFixed(2)}s"/>`;
+  s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${h}" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>`;
+  if(st>=1&&B/d<=20)for(let g=0;g<B/d;g++)s+=T(x0+(g+.5)*d*cw,y0+h+24,`第${g+1}份`,{fs:Math.min(17,d*cw*.3),sw:0,col:g<A/d?'#c92a2a':'#868e96'});
+  s+=T(x0+W/2,16,st>=1?`每${d}小格當作一份：全部${B/d}份，塗色${A/d}份`:`全部${B}小格，塗色${A}小格`,{fs:16,col:'#1864ab'});
+  return SVG(W+60,y0+h+(st>=1?38:14),s)}
+
+/* ================= 九九乘法：圖 ================= */
+const FRUIT=[['🍎','蘋果','顆'],['🍓','草莓','顆'],['🍊','橘子','顆'],['🍌','香蕉','根'],['🍐','梨子','顆'],['🥚','雞蛋','顆'],['🍪','餅乾','片'],['🌸','花','朵']];
+const GCOL=['#ffc9c9','#ffe8cc','#fff3bf','#d3f9d8','#d0ebff','#e5dbff','#ffdeeb','#c3fae8','#f1f3f5','#ffd8a8'];
+/* b盤，每盤a個 */
+function groupFig(a,b,o={}){const fr=o.fr||FRUIT[0],k=o.k==null?b:o.k,W=600,cols=b<=5?b:Math.ceil(b/2),rows=Math.ceil(b/cols),pw=Math.min(118,(W-20)/cols-10),ph=a<=4?78:a<=6?100:124,H=rows*(ph+34)+34;let s='';
+  const per=a<=4?2:3,es=Math.min(28,(pw-14)/per);
+  for(let g=0;g<b;g++){const c=g%cols,r=Math.floor(g/cols),x=10+c*(pw+10)+(W-20-cols*(pw+10))/2,y=8+r*(ph+34),on=g<k;
+    s+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(pw)}" height="${ph}" rx="16" fill="${on?GCOL[g%10]:'#f8f9fa'}" stroke="${on?'#868e96':'#dee2e6'}" stroke-width="2"${on&&o.pop?` class="cpop" style="animation-delay:${(g*.25).toFixed(2)}s"`:''}/>`;
+    if(on)for(let i=0;i<a;i++){const cx=x+pw/2+((i%per)-(per-1)/2)*es,cy=y+18+Math.floor(i/per)*(es+2);s+=`<text x="${f1(cx)}" y="${f1(cy+4)}" font-size="${f1(es*.9)}" text-anchor="middle" dominant-baseline="central">${fr[0]}</text>`}
+    s+=T(x+pw/2,y+ph+16,o.sum?`${a*(g+1)}`:`第${g+1}${o.unit||'盤'}`,{fs:14,col:on?(o.sum?'#c2255c':'#495057'):'#adb5bd',sw:0})}
+  s+=T(W/2,H-10,o.lab!=null?o.lab:`${b}${o.unit||'盤'}，每${o.unit||'盤'}${a}${fr[2]}${fr[1]}`,{fs:16,col:'#1864ab'});
+  return SVG(W,H+6,s)}
+/* 排排站（陣列）：rows排，每排cols個；split：在第幾個後面切開 */
+function arrFig(cols,rows,o={}){const W=600,mx=Math.max(cols,rows,1),cs=Math.min(40,(W-160)/Math.max(cols,1),(o.h||300)/Math.max(rows,1)),x0=(W-cols*cs)/2+20,y0=34;let s='';
+  const sp=o.split||0,cross=o.cross||0,k=o.k==null?rows:o.k;
+  for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){const a=c<sp?'#ff922b':'#4dabf7',x=x0+c*cs+cs/2+(sp&&c>=sp?10:0),y=y0+r*cs+cs/2,on=r<k;
+    s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(cs*.38)}" fill="${on?(cross&&c>=cols-cross?'#dee2e6':(sp?a:o.col||'#ff922b')):'#f1f3f5'}" stroke="${on?'#495057':'#dee2e6'}" stroke-width="1.2"${on&&o.pop?` class="cpop" style="animation-delay:${(r*.2).toFixed(2)}s"`:''}/>`;
+    if(on&&cross&&c>=cols-cross)s+=`<path d="M${f1(x-cs*.3)} ${f1(y-cs*.3)}L${f1(x+cs*.3)} ${f1(y+cs*.3)}M${f1(x+cs*.3)} ${f1(y-cs*.3)}L${f1(x-cs*.3)} ${f1(y+cs*.3)}" stroke="#e03131" stroke-width="3"/>`}
+    if(r<k&&o.rowNum)s+=T(x0-22,y0+r*cs+cs/2,o.sum?cols*(r+1):r+1,{fs:13,col:o.sum?'#c2255c':'#868e96',sw:0})}
+  const xr=x0+cols*cs+(sp?10:0);
+  s+=T((x0+xr)/2,16,o.top||`每排${cols}個`,{fs:15,col:'#1864ab'});
+  if(o.side!==false)s+=T(xr+14,y0+rows*cs/2,o.side||`${rows}排`,{fs:15,col:'#1864ab',anc:'start'});
+  if(sp){s+=T(x0+sp*cs/2,y0+rows*cs+18,o.l1||`${sp}個`,{fs:14,col:'#e8590c'})+T(x0+sp*cs+10+(cols-sp)*cs/2,y0+rows*cs+18,o.l2||`${cols-sp}個`,{fs:14,col:'#1c7ed6'})}
+  return SVG(W,y0+rows*cs+(sp?34:14),s)}
+/* 數線跳：每次跳a，跳b次 */
+function hopFig(a,b,o={}){const W=600,x0=24,x1=W-24,n=a*Math.max(b,o.max||b),sc=(x1-x0)/n,y=92,k=o.k==null?b:o.k;let s=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#495057" stroke-width="3"/>`;
+  const tk=n<=30?1:n<=60?2:5;for(let t=0;t<=n;t+=tk)s+=`<line x1="${f1(x0+t*sc)}" y1="${y-(t%a===0?8:4)}" x2="${f1(x0+t*sc)}" y2="${y+(t%a===0?8:4)}" stroke="#868e96" stroke-width="${t%a===0?2:1}"/>`;
+  for(let i=0;i<=Math.max(b,o.max||b);i++){const t=i*a;s+=T(x0+t*sc,y+22,t,{fs:13,col:i<=k&&i>0?'#c2255c':'#495057',sw:0})}
+  const hh=Math.min(56,a*sc*.75+12);
+  for(let i=0;i<Math.min(k,b);i++){const xa=x0+i*a*sc,xb=x0+(i+1)*a*sc;s+=`<path class="cpop" style="animation-delay:${(i*.3).toFixed(2)}s" d="M${f1(xa)} ${y}Q${f1((xa+xb)/2)} ${f1(y-hh)} ${f1(xb)} ${y}" fill="none" stroke="${i%2?'#1c7ed6':'#e8590c'}" stroke-width="2.6"/>`+T((xa+xb)/2,y-hh/2-12,`+${a}`,{fs:12,col:'#e8590c',sw:0})}
+  s+=T(W/2,16,o.lab||`每次跳${a}，跳了${Math.min(k,b)}次`,{fs:16,col:'#1864ab'});return SVG(W,y+34,s)}
+/* 九九表 */
+function tableFig(o={}){const n=9,cs=34,x0=60,y0=44,W=x0+n*cs+20,H=y0+n*cs+12;let s='';
+  const known=o.known||(()=>true),hl=o.hl||(()=>0);
+  for(let i=1;i<=n;i++){s+=T(x0+(i-.5)*cs,y0-14,i,{fs:15,col:'#1864ab'})+T(x0-16,y0+(i-.5)*cs,i,{fs:15,col:'#e8590c'})}
+  s+=T(x0-16,y0-14,'×',{fs:16});
+  for(let a=1;a<=n;a++)for(let b=1;b<=n;b++){const x=x0+(b-1)*cs,y=y0+(a-1)*cs,h=hl(a,b),k=known(a,b);
+    s+=`<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="5" fill="${h===2?'#ffd43b':h===1?'#ffe8cc':k?'#e7f5ff':'#fff'}" stroke="#ced4da"/>`;
+    if(k||h)s+=T(x+cs/2-1,y+cs/2-1,a*b,{fs:13,col:h?'#c2255c':'#495057',sw:0})}
+  return SVG(W,H,s)}
+
+/* ---- 算式板：一行一行寫下全部的計算過程 ---- */
+const WK=(fig,lines)=>`<div class="wk"><div class="wkf">${fig}</div><ol class="wkb">${lines.map(([m,n],i)=>`<li data-i="${i}"><span class="wkm">${tokH(m)}</span>${n?`<span class="wkn">${tokH(n)}</span>`:''}</li>`).join('')}</ol></div>`;
+function wkShow(r,i){r.querySelectorAll('.wkb li[data-i]').forEach(li=>{const k=+li.dataset.i;li.classList.toggle('on',k<=i);li.classList.toggle('cur',k===i)});const bd=r.querySelector('.wkb');if(bd)setTimeout(()=>{bd.scrollTop=bd.scrollHeight},30);try{SFX.tap()}catch(e){}}
+const INSTR={mc:'點一點，選出正確的答案。',tf:'對的點「對」，不對的點「不對」。',num:'用數字鍵打出答案，再按「確定」。',match:'先點左邊，再點右邊，把一樣的連起來。',grid:'點一點方格，把格子塗上顏色，再按「確定」。',dot:'點一點，找出對稱點在哪一個點上。',lines:'點一點虛線，選出所有的對稱軸，再按「確定」。'};
+const NB=['①','②','③','④'];
+const optSay=o=>o.say||o.t;
+function buildShell(q,host,ctx){
+  const seen=S.instrSeen[q.type]||0,showI=seen<2&&!q.noInstr;
+  host.innerHTML='';host.classList.toggle('land',true);
+  const el=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;host.appendChild(d);return d};
+  if(showI)el('instr',esc(INSTR[q.type]||INSTR.mc));else el('instr ghost','');
+  const stEl=el('stem card',stemHtml(q.stem));
+  if(q.teach&&!q.noTeach){const tb=document.createElement('button');tb.className='tchb';tb.textContent='📖 教我想一想';tb.onclick=e=>{e.stopPropagation();if(!guard(300)||ctx.dead()||QM.pendingAdv)return;openTeach(q)};stEl.appendChild(tb)}
+  if(q.fig)el('fig qfig',q.fig);
+  ctx.speakHead=[];if(showI)ctx.speakHead.push(INSTR[q.type]);ctx.speakHead.push(q.say||q.stem);
+  S.instrSeen[q.type]=seen+1;
+}
+function fbEl(host){let f=$('.fb',host);if(!f){f=document.createElement('div');f.className='fb';host.appendChild(f)}return f}
+function setFb(host,t,c){const f=fbEl(host);f.className='fb '+(c||'');f.innerHTML=tokH(t||'')}
+
+/* ---- 選擇 / 是非 ---- */
+function rMC(q,host,ctx){
+  buildShell(q,host,ctx);
+  const opts=q.opts.map(o=>typeof o==='string'?{t:o}:o),n=opts.length;
+  const hasH=opts.some(o=>o.html),long=opts.some(o=>vlen(o.t||'')>9),mid=!hasH&&opts.some(o=>vlen(o.t||'')>5);
+  const box=document.createElement('div');box.className='opts '+(mid?'one':n===3&&!hasH?'three':'')+(hasH?' pics':'');
+  opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt c'+(i%4)+(long?' long':'')+(o.html?' pic':'');b.dataset.i=i;
+    b.innerHTML=(q.type==='tf'?'':`<span class="nb">${NB[i]||i+1}</span>`)+(o.html?o.html+(o.cap?`<span class="cap">${tokH(o.cap)}</span>`:''):tokH(o.t));box.appendChild(b)});
+  host.appendChild(box);fbEl(host);
+  const bs=$$('.opt',box);let tries=0,locked=false;
+  const pick1=i=>{
+    if(locked||ctx.dead())return;if(!guard(260))return;TTS.stop();
+    if(i===q.ans){locked=true;bs[i].classList.add('ok');bs.forEach((b,j)=>j!==i&&b.classList.add('off'));ctx.finish(tries===0,q)}
+    else{tries++;bs[i].classList.add('no','off');SFX.bad();
+      if(tries>=ctx.maxTries){locked=true;bs[q.ans].classList.add('ok');bs.forEach((b,j)=>j!==q.ans&&b.classList.add('off'));ctx.finish(false,q,true)}
+      else ctx.hint(q)}
+  };
+  bs.forEach((b,i)=>b.onclick=()=>pick1(i));
+  ctx.auto=()=>pick1(q.ans);
+  ctx.autoWrong=()=>{const j=bs.findIndex((b,i)=>i!==q.ans&&!b.classList.contains('off'));if(j>=0){_lastTap=0;pick1(j);return true}return false};
+  ctx.speakTail=q.type==='tf'||q.noOptSay?[]:[{t:'選項是：'}].concat(opts.map((o,i)=>({t:(NB[i]?'第'+zh(i+1)+'個，':'')+(optSay(o)||''),on:()=>{bs.forEach(x=>x.classList.remove('hot'));bs[i].classList.add('hot')}})));
+  ctx.speakEnd=()=>bs.forEach(x=>x.classList.remove('hot'));
+}
+
+/* ---- 數字鍵盤 ---- */
+function rNum(q,host,ctx){
+  buildShell(q,host,ctx);
+  const tpl=q.tpl||[{b:0}];
+  const area=document.createElement('div');area.className='ansbox'+((tpl.filter(p=>typeof p!=='string').length>=3)?' many':'')+(tpl.some(p=>p&&p.fr)?' hasfr':'');
+  tpl.forEach(p=>{const s=document.createElement('span');if(typeof p==='string'){s.style.cssText='font-weight:800;align-self:center';s.innerHTML=tokH(p)}else if(p.fr){s.className='frb';s.innerHTML=p.fr.map((x,i)=>(i?'<i class="frl"></i>':'')+(typeof x==='number'?`<span class="blank" data-b="${x}">&nbsp;</span>`:`<span class="frv">${esc(x)}</span>`)).join('')}else{s.className='blank';s.dataset.b=p.b;s.innerHTML='&nbsp;'}area.appendChild(s)});
+  host.appendChild(area);fbEl(host);
+  const pad=document.createElement('div');pad.className='pad';
+  (q.dec?['7','8','9','del','4','5','6','.','1','2','3','0','go']:['7','8','9','4','5','6','1','2','3','del','0','go']).forEach(k=>{const b=document.createElement('button');b.className='k '+(k==='del'?'del':k==='go'?'go':'');b.dataset.k=k;b.textContent=k==='del'?'刪掉':k==='go'?'確定':k;pad.appendChild(b)});
+  if(q.dec)pad.classList.add('dec');
+  host.appendChild(pad);
+  const blanks=$$('.blank',area),ans=q.blanks.map(String);
+  let cur=0,buf='',tries=0,anyBad=false,done=false;
+  const refresh=()=>{blanks.forEach((b,i)=>{if(i===cur&&!done){b.classList.add('cur');b.textContent=buf||'？'}})};
+  const advance=()=>{cur++;buf='';tries=0;blanks.forEach((b,i)=>{if(i!==cur)b.classList.remove('cur')});
+    if(cur>=blanks.length){done=true;ctx.finish(!anyBad,q,anyBad)}else refresh()};
+  const press=k=>{
+    if(done||ctx.dead())return;
+    if(k==='del'){buf=buf.slice(0,-1);SFX.tap();refresh();return}
+    if(k==='go'){if(!buf)return;if(!guard(300))return;TTS.stop();
+      if(buf===ans[cur]||(q.numEq&&/^[0-9.]+$/.test(buf)&&!isNaN(parseFloat(buf))&&Math.abs(parseFloat(buf)-parseFloat(ans[cur]))<1e-9)){const b=blanks[cur];b.classList.remove('cur');b.classList.add('fix');b.textContent=buf;SFX.ok();advance()}
+      else{tries++;anyBad=true;SFX.bad();const b=blanks[cur];b.style.animation='shake .4s';setTimeout(()=>b.style.animation='',420);buf='';b.textContent='？';
+        if(tries>=ctx.maxTries){b.classList.remove('cur');b.classList.add('rev');b.textContent=ans[cur];advance()}else ctx.hint(q)}
+      return}
+    if(buf.length>=8)return;if(k==='.'&&(buf.includes('.')||!buf))return;buf+=k;SFX.tap();refresh();
+  };
+  $$('.k',pad).forEach(b=>b.onclick=()=>press(b.dataset.k));refresh();
+  ctx.auto=()=>{if(done)return;buf=ans[cur];_lastTap=0;press('go')};
+  ctx.autoWrong=()=>{if(done)return false;buf=ans[cur]==='9'?'8':'9'+ans[cur];_lastTap=0;press('go');return true};
+  ctx.speakTail=[];ctx.speakEnd=()=>{};
+}
+
+/* ---- 連連看（左右都可以是圖） ---- */
+function rMatch(q,host,ctx){
+  buildShell(q,host,ctx);
+  const mk=x=>{const b=document.createElement('button');if(typeof x.t==='object'){b.innerHTML=x.t.html+(x.t.cap?`<span class="mtl">${esc(x.t.cap)}</span>`:'');b.dataset.say=x.t.say||x.t.cap||''}else{b.innerHTML=tokH(x.t);b.dataset.say=x.t}b.dataset.i=x.i;return b};
+  const L=q.pairs.map((p,i)=>({t:p[0],i})),R=shuffle(q.pairs.map((p,i)=>({t:p[1],i})));
+  const g=document.createElement('div');g.className='mt'+(q.pic?' pic':'');
+  const lb=L.map(mk),rb=R.map(mk);lb.forEach((b,k)=>{g.appendChild(b);g.appendChild(rb[k])});
+  host.appendChild(g);fbEl(host);
+  let sel=null,bad=0,left=q.pairs.length,locked=false;
+  const clickL=b=>{if(locked||ctx.dead()||b.classList.contains('done'))return;if(!guard(150))return;lb.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;SFX.tap();if(b.dataset.say)speakSeq([b.dataset.say])};
+  const clickR=b=>{
+    if(locked||ctx.dead()||b.classList.contains('done')||!sel)return;if(!guard(200))return;
+    if(sel.dataset.i===b.dataset.i){sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sel=null;SFX.ok();left--;if(!left){locked=true;ctx.finish(bad===0,q)}}
+    else{bad++;SFX.bad();b.style.animation='shake .4s';setTimeout(()=>b.style.animation='',420);
+      if(bad>=3){locked=true;lb.forEach(l=>{const r=rb.find(x=>x.dataset.i===l.dataset.i);l.classList.add('done');r.classList.add('done')});ctx.finish(false,q,true)}else ctx.hint(q)}
+  };
+  lb.forEach(b=>b.onclick=()=>clickL(b));rb.forEach(b=>b.onclick=()=>clickR(b));
+  ctx.auto=()=>{lb.forEach(l=>{if(l.classList.contains('done'))return;_lastTap=0;clickL(l);const r=rb.find(x=>x.dataset.i===l.dataset.i);_lastTap=0;clickR(r)})};
+  ctx.autoWrong=()=>{if(locked)return false;const l=lb.find(x=>!x.classList.contains('done'));const r=rb.find(x=>x.dataset.i!==l.dataset.i&&!x.classList.contains('done'));if(!r)return false;_lastTap=0;clickL(l);_lastTap=0;clickR(r);return true};
+  ctx.speakTail=[];ctx.speakEnd=()=>{};
+}
+/* ================= 出題流程 ================= */
+const QM={ctx:null,qs:[],idx:0,res:[],cfg:null,host:null,gen:0};
+function qmStart(qs,cfg){QM.qs=qs;QM.idx=0;QM.res=[];QM.cfg=cfg;QM.host=cfg.host;QM.gen++;QM.pendingAdv=null;clearLater();TTS.stop();qmShow()}
+const qmDead=gen=>gen!==QM.gen;
+function setNextBtn(on){const b=document.getElementById('lvListen');if(!b)return;b.textContent=on?'下一題 ▶':'聽一聽';b.classList.toggle('nextb',!!on)}
+function qmSkip(){const a=QM.pendingAdv;if(!a)return false;TTS.stop();closeTeach();a();return true}
+function qmProg(){const p=QM.cfg.prog;if(!p)return;p.innerHTML=QM.qs.map((_,i)=>`<i class="${i<QM.res.length?(QM.res[i]?'ok':'bad'):i===QM.idx?'cur':''}"></i>`).join('')}
+function qmShow(){
+  setNextBtn(false);
+  const gen=QM.gen,q=QM.qs[QM.idx];
+  if(!q){QM.cfg.onEnd&&QM.cfg.onEnd(QM.res.slice());return}
+  const host=QM.host;qmProg();QM.cfg.onShow&&QM.cfg.onShow(QM.idx,q);
+  const ctx={maxTries:QM.cfg.maxTries||2,locked:false,dead:()=>qmDead(gen)||CLK.paused,
+    hint(q){const h=q.hint||'再想一想，再試一次。';setFb(host,h,'bad');speakSeq([h])},
+    finish(first,q,revealed){
+      if(qmDead(gen))return;QM.res.push(first);qmProg();
+      const msg=first?pick(['答對了！','太棒了！','沒錯！','你做到了！','答案正確！']):(revealed?'看，答案是這樣：':'答對了！');
+      setFb(host,(first||!revealed?msg+' ':'')+(q.why||''),first||!revealed?'ok':'bad');
+      if(first||!revealed){SFX.ok();confetti(first?14:6)}
+      q.afterOk&&q.afterOk(host);
+      QM.cfg.onAnswer&&QM.cfg.onAnswer(first,q,!!revealed);
+      const adv=()=>{if(qmDead(gen)||QM.pendingAdv!==adv)return;QM.pendingAdv=null;closeTeach();QM.idx++;qmShow()};
+      QM.pendingAdv=adv;setNextBtn(true);
+      if(revealed&&q.teach&&QM.cfg.maxTries>1){later(()=>{if(QM.pendingAdv===adv)openTeach(q,adv)},900);return}
+      const w=q.whySay||q.why;
+      if(w){speakSeq([(first?'':'')+w],()=>later(adv,first?900:1500))}
+      else{TTS.stop();later(adv,first?1250:1700)}
+    }};
+  QM.ctx=ctx;
+  (REND[q.type]||rMC)(q,host,ctx);
+  ctx.replay=()=>{if(CLK.paused||QM.pendingAdv||$('#ovTeach').classList.contains('on'))return;speakSeq((ctx.speakHead||[]).concat(ctx.speakTail||[]),ctx.speakEnd)};
+  later(()=>{if(!qmDead(gen))ctx.replay()},300);
+}
+const qmReplay=()=>{QM.ctx&&QM.ctx.replay&&QM.ctx.replay()};
+function qmResume(){if(QM.pendingAdv&&!CLK.paused)later(QM.pendingAdv,500)}
+
+/* ================= 教我想一想（視窗） ================= */
+const TCH={tok:0};
+function closeTeach(){const ov=$('#ovTeach');if(ov&&ov.classList.contains('on')){TCH.tok++;ov.classList.remove('on');spUnfreeze()}}
+/* q.teach() 回傳 {fig, items:(root,eq)=>[{t,on,gap}]} */
+function openTeach(q,adv){
+  if(CLK.paused&&!SP.frz)return;TTS.stop();const tok=++TCH.tok;
+  const ov=$('#ovTeach'),Tq=q.teach();
+  ov.innerHTML=`<div class="panel tpanel"><div class="tq"><span class="tqt">題目</span>${stemHtml(q.stem)}</div><div class="tfig"></div><div class="tsay" id="tSay"></div><div class="teq" id="tEq"></div><div class="tbtns"><div class="clsbar2"></div><button class="btn y" id="tAgain">再看一次</button><button class="btn g" id="tBack">${adv?'下一題 ▶':'回到題目'}</button></div></div>`;
+  ov.classList.add('on');
+  const eq=h=>eqLog($('#tEq'),h);
+  const run=()=>{
+    $('.tfig',ov).innerHTML=Tq.fig;$('#tEq').innerHTML='';$('#tBack').classList.remove('pulse');
+    const root=$('.tfig',ov);
+    const items=Tq.items(root,eq).flat(4).map(it=>typeof it==='string'?{t:it}:it).map(it=>({t:it.t,gap:it.gap==null?900:it.gap,on:()=>{if(tok!==TCH.tok)return;if(it.t&&it.t.length>2)$('#tSay').innerHTML=tokH(it.t);it.on&&it.on(root,eq)}}));
+    speakSeq([{t:'我們一起來想一想。',on:()=>{$('#tSay').textContent='我們一起來想一想。'}}].concat(items),()=>{if(tok===TCH.tok){const b=$('#tBack');b&&b.classList.add('pulse');$('#tSay').textContent=adv?'看懂了嗎？按「下一題」繼續。':'看懂了嗎？按「回到題目」，換你試試看。'}},1000);
+  };
+  $('#tAgain').onclick=()=>{if(!guard(400))return;TTS.stop();spUnfreeze();run()};
+  $('#tBack').onclick=()=>{if(!guard(300))return;TCH.tok++;TTS.stop();ov.classList.remove('on');spUnfreeze();if(adv)adv();else speakSeq(['換你試試看。'])};
+  spSync();run();
+}
+/* ================= 出題小工具 ================= */
+function M(stem,correct,wrongs,o){correct=String(correct);wrongs=shuffle(uniq(wrongs.map(String)).filter(w=>w!==correct)).slice(0,3);const opts=shuffle([correct,...wrongs]);return Object.assign({type:'mc',stem,opts,ans:opts.indexOf(correct)},o||{})}
+function MP(stem,items,ai,o){const ord=shuffle(items.map((x,i)=>i));return Object.assign({type:'mc',stem,opts:ord.map(i=>items[i]),ans:ord.indexOf(ai)},o||{})}
+const OPT1=[{t:'○ 對',say:'對'},{t:'✕ 不對',say:'不對'}],OPTYN=[{t:'○ 是',say:'是'},{t:'✕ 不是',say:'不是'}];
+function TF(stem,ok,why,o){return Object.assign({type:'tf',stem:'對還是不對？'+stem,say:'這句話對不對？'+stem,opts:OPT1,ans:ok?0:1,why:(ok?'對。':'不對。')+why,hint:'一個字一個字想清楚，也可以按「教我想一想」。'},o||{})}
+function NQ(stem,tpl,blanks,o){return Object.assign({type:'num',stem,tpl,blanks:blanks.map(String)},o||{})}
+const TQ=(q,fig,items)=>{q.teach=()=>({fig:typeof fig==='function'?fig():fig,items:()=>typeof items==='function'?items():items});return q};
+/* ================= 出題工具 ================= */
+const REND={mc:rMC,tf:rMC,num:rNum,match:rMatch};
+const NOTE=t=>SW(`<div class="bigq">${FRH(esc(t))}</div>`);
+const pairsTxt=n=>facs(n).filter(x=>x*x<=n).map(x=>`${x}×${n/x}`).join('＝');
+const READQ={t:'先把題目讀一遍，圈出數字。',gap:900,on:r=>hiNums(r)};
+const ANS=(t,e)=>({t,on:(r,eq)=>eq(e||t)});
+function listOpts(L,u,w){const J=x=>JN(x,u,w),c=J(L),o=new Set(),mx=Math.max(...L);const non=[];for(let x=2;x<mx;x++)if(!L.includes(x))non.push(x);
+  if(L.length>2)o.add(J(L.filter((_,k)=>k!==rnd(1,L.length-2))));if(non.length)o.add(J([...L,pick(non)].sort((a,b)=>a-b)));if(L.length>1)o.add(J(L.slice(0,-1)));if(non.length)o.add(J([...L.slice(0,-1),pick(non)].sort((a,b)=>a-b)));o.add(J(L.slice(1)));
+  return [c,...shuffle([...o].filter(x=>x!==c)).slice(0,3)]}
+/* ================= 名師講解 ================= */
+function teachDiv(n,d,o={}){const q=Math.floor(n/d),r=n%d,u=o.u||'個',small=n<=48&&d<=12&&q<=16&&!o.big,ST=divSteps(n,d);
+  return {fig:small?SW(rowsFig(n,d,{u})):SW(divSVG(n,d,{k:0})),items:()=>[...(o.pre||[]),
+   ...(small?[{t:`${n}÷${d}，就是把${n}${u}平分成${d}份。`,gap:1200,on:(rt,eq)=>{swapTo(rt,rowsFig(n,d,{u,anim:1}));eq(`${n}÷${d}＝？`)}},
+     {t:`一份一份分下去，每份${q}${u}，${r?`還剩下${r}${u}`:'沒有剩下'}。`,gap:1600}]
+    :[{t:`用直式算${n}÷${d}。`,gap:1000,on:(rt,eq)=>{swapTo(rt,divSVG(n,d,{k:0}));eq(`${n}÷${d}＝？`)}},
+     ...ST.map((st,i)=>({t:(i?`把下一位移下來，變成${st.cur}。`:`先看${st.cur}。`)+(st.qd?`${d}×${st.qd}＝${st.p}，商寫${st.qd}，${st.cur}－${st.p}＝${st.r}。`:`${st.cur}比${d}小，商寫0。`),gap:1700,on:rt=>swapTo(rt,divSVG(n,d,{k:i+1}))}))]),
+   {t:`${n}÷${d}＝${q}…${r}。`+(r?`餘數是${r}，不是0，所以${n}不能被${d}整除。`:`餘數是0，所以${n}可以被${d}整除，也可以說${d}可以整除${n}。`),gap:1500,on:(rt,eq)=>eq(`${n}÷${d}＝${q}…${r}　${r?'不能整除':'整除'}`)},
+   ...(o.post||[])]}}
+function teachFac(n,o={}){const F=facs(n),L=F.length;
+  return {fig:SW(pairFig(n,{k:0})),items:()=>{const it=[...(o.pre||[])];let k=0,bad=[];
+   const flush=()=>{if(!bad.length)return;const B=bad.slice();bad=[];it.push({t:`${LJ(B)}${B.length>1?'都':''}不能整除${n}，不是${n}的因數。`,gap:1300,on:(rt,eq)=>eq(B.slice(0,3).map(x=>`${n}÷${x}＝${Math.floor(n/x)}…${n%x}`).join('　')+(B.length>3?'……':''))})};
+   it.push({t:`找${n}的因數：從1開始，一個一個試，看看能不能整除${n}。`,gap:1300,on:rt=>swapTo(rt,pairFig(n,{k:0}))});
+   for(let i=1;i*i<=n;i++){if(n%i){bad.push(i);continue}flush();k++;const j=n/i,kk=k;
+     it.push({t:i===j?`${n}÷${i}＝${j}，${i}×${i}＝${n}，${i}是${n}的因數。`:`${n}÷${i}＝${j}，可以整除。${i}×${j}＝${n}，所以${i}和${j}都是${n}的因數。`+(kk===1?'找到一個因數，同時也找到另一個。':''),gap:1800,on:(rt,eq)=>{swapTo(rt,pairFig(n,{k:kk,hi:kk-1,pop:kk-1}));eq(`${i}×${j}＝${n}`)}})}
+   flush();if(n>4)it.push({t:'再試下去，找到的因數都會和前面重複，所以不用再找了。',gap:1300});
+   it.push({t:`所以${n}的因數有${LJ(F)}，共${L}個。最小的是1，最大的是${n}自己。`,gap:1500,on:(rt,eq)=>{swapTo(rt,pairFig(n));eq(`${n}的因數：${LJ(F)}`)}});
+   return it.concat(o.post||[])}}}
+/* 用表格：幾個裝一包 */
+function teachTable(n,m){m=m||n;return {fig:SW(tableFig(n,m,0)),items:()=>[{t:`${n}個，1個、2個、3個……裝一包，一個一個試。`,gap:1200},
+  ...Array.from({length:m},(_,i)=>i+1).map(i=>({t:`${i}個裝一包：${n}÷${i}＝${Math.floor(n/i)}…${n%i}，${n%i?'沒有剛好裝完。':'剛好裝完。'}`,gap:1300,on:(rt,eq)=>{swapTo(rt,tableFig(n,m,i));eq(`${n}÷${i}＝${Math.floor(n/i)}…${n%i}`)}})),
+  {t:`可以剛好裝完的是${LJ(facs(n).filter(x=>x<=m))}，它們都可以整除${n}，都是${n}的因數。`,on:(rt,eq)=>eq(`${n}的因數：${LJ(facs(n))}`)}]}}
+/* 排長方形 */
+function teachRect(n){const F=facs(n).filter(x=>x*x<=n);return {fig:SW(rectFig(1,n)),items:()=>[{t:`用${n}張一樣大的正方形紙卡排成長方形。`,gap:1100},
+  ...F.map(r=>({t:`每排${n/r}張，排成${r}排：${r}×${n/r}＝${n}，也就是${n}÷${r}＝${n/r}。`,gap:1700,on:(rt,eq)=>{swapTo(rt,rectFig(r,n/r,{anim:1}));eq(`${r}×${n/r}＝${n}`)}})),
+  {t:`轉個方向，${LJ(F.map(r=>`${n/r}排、每排${r}張`))}，是一樣的長方形。`,gap:1600},
+  {t:`排的時候用到的數：${LJ(facs(n))}，都是${n}的因數。`,on:(rt,eq)=>{swapTo(rt,pairFig(n));eq(`${n}的因數：${LJ(facs(n))}`)}}]}}
+function teachCommon(rows,o={}){rows=[].concat(rows);const C=cfs(...rows),g=C[C.length-1],nm=rows.join('和');
+  return {fig:o.fig||NOTE(nm),items:()=>[...(o.pre||[]),
+   ...rows.map((n,i)=>({t:`先找${n}的因數：${LJ(facs(n))}。`,gap:1700,on:(rt,eq)=>{swapTo(rt,listFig(rows,{step:i+1,anim:i}));eq(`${n}＝${pairsTxt(n)}`)}})),
+   {t:`${rows.length>2?'每個數':'兩個數'}都有的因數，就是${nm}的公因數：${LJ(C)}。`,gap:1700,on:(rt,eq)=>{swapTo(rt,listFig(rows,{step:rows.length+1}));eq(`${nm}的公因數：${LJ(C)}`)}},
+   ...(o.gcd===false?[]:[{t:`公因數裡面最大的是${g}，所以${nm}的最大公因數是${g}。`,gap:1500,on:(rt,eq)=>{swapTo(rt,listFig(rows,{step:rows.length+2}));eq(`${nm}的最大公因數：${g}`)}}]),
+   ...(o.venn&&rows.length===2?[{t:'畫成兩個圈圈，兩個圈圈疊在一起的中間，就是公因數。',gap:1600,on:rt=>swapTo(rt,vennFig(...rows))}]:[]),
+   ...(o.post||[])]}}
+/* 在範圍裡的因數 */
+function teachRange(n,lo,hi,o={}){const F=facs(n),sel=F.filter(x=>x>lo&&x<hi),u=o.u||'';
+  return {fig:NOTE(`${n}`),items:()=>[...(o.pre||[]),{t:o.why||`要剛好分完，所以是${n}的因數。`,gap:1300},
+   {t:`${n}的因數有${LJ(F)}。`,gap:1700,on:(rt,eq)=>{swapTo(rt,listFig([n],{anim:0}));eq(`${n}＝${pairsTxt(n)}`)}},
+   {t:`比${lo}大、比${hi}小的，有${LJ(sel)}。`,gap:1500,on:(rt,eq)=>{swapTo(rt,listFig([n],{hi:sel}));eq(`${lo}＜□＜${hi}：${LJ(sel)}`)}},
+   ...(o.cnt?sel.map(x=>({t:`${n}÷${x}＝${n/x}。`,gap:1000,on:(rt,eq)=>eq(`${n}÷${x}＝${n/x}`)})):[]),...(o.post||[])]}}
+/* 剪正方形 */
+function teachSquare(W,H,o={}){const C=cfs(W,H),g=C[C.length-1];
+  return {fig:SW(cutFig(W,H)),items:()=>[...(o.pre||[READQ]),
+   {t:`正方形的邊長，要能同時整除長${W}公分和寬${H}公分，才會剛好剪完。所以邊長是${W}和${H}的公因數。`,gap:1900,on:rt=>swapTo(rt,cutFig(W,H))},
+   ...teachCommon([W,H],{gcd:!o.all}).items(),
+   ...(o.all?[]:[{t:`用邊長${g}公分的正方形來剪，剛好剪完，而且最大。`,gap:1500,on:rt=>swapTo(rt,cutFig(W,H,g))}]),
+   ...(o.cnt?[{t:`長可以剪${W}÷${g}＝${W/g}個，寬可以剪${H}÷${g}＝${H/g}個，${W/g}×${H/g}＝${W*H/g/g}，最少剪成${W*H/g/g}張。`,gap:1900,on:(rt,eq)=>{swapTo(rt,cutFig(W,H,g,{cnt:1}));eq(`${W/g}×${H/g}＝${W*H/g/g}`)}}]:[]),
+   ...(o.post||[])]}}
+/* 兩種東西平分 */
+function teachShare2(a,b,o={}){const C=cfs(a,b),g=C[C.length-1];
+  return {fig:NOTE(`${a}　${b}`),items:()=>[...(o.pre||[READQ]),{t:o.why||`每份的兩種東西都要一樣多，又剛好分完，份數要同時整除${a}和${b}，就是${a}和${b}的公因數。`,gap:1900},
+   ...teachCommon([a,b],{gcd:o.gcd!==false}).items(),
+   ...(o.each?[{t:`分成${g}份，每份有${a}÷${g}＝${a/g}${o.ua}，${b}÷${g}＝${b/g}${o.ub}。`,gap:1800,on:(rt,eq)=>{if(g<=14&&a/g+b/g<=14)swapTo(rt,bagsFig(a,b,g,o.ua,o.ub));eq(`${a}÷${g}＝${a/g}，${b}÷${g}＝${b/g}`)}}]:[]),
+   ...(o.post||[])]}}
+
+/* ================= 九九乘法：講解 ================= */
+const KEYS={mean:'幾個一樣多的合起來，可以用乘法：每盤幾個 × 幾盤',add:'乘法就是很多個一樣的數連加：3＋3＋3＋3＝3×4',
+ skip:'跳著數：每次跳一樣多，跳幾次，就是乘以幾',two:'2的乘法：一個數字加兩次，就是雙倍',five:'5的乘法：5、10、15、20，答案的個位不是5就是0',
+ ten:'10的乘法：在後面加一個0',four:'4的乘法：先算2的乘法，再變2倍',three:'3的乘法：2的乘法再加1組',
+ six:'6的乘法：5的乘法再加1組',seven:'7的乘法：5的乘法加上2的乘法',eight:'8的乘法：先算4的乘法，再變2倍',
+ nine:'9的乘法：先算10的乘法，再減掉1組',swap:'交換：3×4和4×3一樣多，所以九九表只要記一半',one:'1的乘法：每份1個，幾份就是幾個',
+ more:'多1組，就多加1次：7×4比7×3多7'};
+const keyH=k=>`<span class="keyp">🔑 ${KEYS[k]}</span>`;
+const keyLine=k=>({t:'記住這句重要的話：'+KEYS[k]+'。',gap:1500,on:(r,eq)=>{eq(keyH(k));try{SFX.ok()}catch(e){}}});
+const SAY=(t,e,f)=>({t,gap:Math.max(1500,t.length*110),on:(r,eq)=>{if(f)swapTo(r,f);if(e)eq(e)}});
+const QUIZ=(q,a,e)=>[{t:'想一想：'+q,gap:2200,on:(r,eq)=>eq('❓ '+q)},SAY('答案是：'+a+'。',e||a)];
+const addStr=(a,b)=>Array(b).fill(a).join('＋');
+const CN=['零','一','二','三','四','五','六','七','八','九','十'];
+/* 1. 乘法的意思：幾盤，每盤幾個 */
+function teachGroup(a,b,o={}){const fr=o.fr||FRUIT[0],u=o.unit||'盤',L=[];
+  L.push(SAY(`有${b}${u}${fr[1]}，每${u}${a}${fr[2]}。`,null,groupFig(a,b,{fr,unit:u,pop:1})));
+  if(b<=6)L.push(SAY(`一${u}一${u}加起來：${addStr(a,b)}＝${a*b}。`,`${addStr(a,b)}＝${a*b}`,groupFig(a,b,{fr,unit:u,sum:1})));
+  else L.push(SAY(`${a}個${a}個跳著數：${Array.from({length:b},(_,i)=>a*(i+1)).join('、')}。`,`${Array.from({length:b},(_,i)=>a*(i+1)).join('、')}`,groupFig(a,b,{fr,unit:u,sum:1})));
+  L.push(SAY(`${b}${u}都是${a}${fr[2]}，一樣多，可以用乘法寫：每${u}${a}${fr[2]}，乘以${b}${u}，寫成${a}×${b}。`,`${a}×${b}＝${a*b}`));
+  L.push(SAY(`${a}×${b}＝${a*b}，一共${a*b}${fr[2]}。`));
+  return {fig:SW(groupFig(a,b,{fr,unit:u,k:0,lab:`每${u}${a}${fr[2]}，有${b}${u}`})),items:()=>[...(o.pre||[]),...L,...(o.key===false?[]:[keyLine(b<=6?'add':'mean')]),...(o.post||[])]}}
+/* 2. 跳著數 */
+function teachSkip(a,b,o={}){const seq=Array.from({length:b},(_,i)=>a*(i+1));
+  return {fig:SW(hopFig(a,b,{k:0,lab:`${a}×${b}：每次跳${a}，跳${b}次`})),items:()=>[...(o.pre||[]),
+   SAY(`${a}×${b}，就是從0開始，每次跳${a}，跳${b}次。`,`${a}×${b}`,hopFig(a,b,{k:0,lab:`每次跳${a}，跳${b}次`})),
+   ...seq.map((v,i)=>({t:`${v}`,gap:650,on:(r,eq)=>{swapTo(r,hopFig(a,b,{k:i+1}));if(i===b-1)eq(seq.join('、'))}})),
+   SAY(`跳了${b}次，停在${a*b}，所以${a}×${b}＝${a*b}。`,`${a}×${b}＝${a*b}`),
+   ...(o.key===false?[]:[keyLine('skip')]),...(o.post||[])]}}
+/* 3. 交換 */
+function teachSwap(a,b,o={}){return {fig:SW(arrFig(a,b)),items:()=>[...(o.pre||[]),
+  SAY(`${a}×${b}：每排${a}個，排${b}排。`,`${a}×${b}`,arrFig(a,b,{top:`每排${a}個`,side:`${b}排`})),
+  SAY(`把圖轉一下，變成每排${b}個，排${a}排，就是${b}×${a}。`,`${b}×${a}`,arrFig(b,a,{top:`每排${b}個`,side:`${a}排`})),
+  SAY(`圓點一個也沒有多，一個也沒有少，所以${a}×${b}＝${b}×${a}＝${a*b}。`,`${a}×${b}＝${b}×${a}＝${a*b}`),
+  ...(o.key===false?[]:[keyLine('swap')]),...(o.post||[])]}}
+/* 4. 用會的算不會的（拆開來算） */
+function stratOf(a,b){
+  if(a===1)return {k:'one',L:[[`1×${b}：每份1個，有${b}份，就是${b}。`,`1×${b}＝${b}`]]};
+  if(a===10)return {k:'ten',L:[[`10×${b}：${b}個10，就是${b}後面加一個0，等於${10*b}。`,`10×${b}＝${10*b}`]]};
+  if(a===2)return {k:'two',L:[[`2×${b}，就是${b}個2，也就是${b}＋${b}。`,`2×${b}＝${b}＋${b}`],[`${b}＋${b}＝${2*b}。`,`2×${b}＝${2*b}`]],split:0};
+  if(a===5)return {k:'five',L:[[`5×${b}：5個5個跳著數，跳${b}次。`,`${Array.from({length:b},(_,i)=>5*(i+1)).join('、')}`],[`所以5×${b}＝${5*b}。`,`5×${b}＝${5*b}`]],skip:1};
+  if(a===3)return {k:'three',split:2,L:[[`3×${b}：每排3個，把每排拆成2個和1個。`,null],[`2個的部分：2×${b}＝${2*b}。`,`2×${b}＝${2*b}`],[`1個的部分：1×${b}＝${b}。`,`1×${b}＝${b}`],[`合起來：${2*b}＋${b}＝${3*b}。`,`3×${b}＝${2*b}＋${b}＝${3*b}`]]};
+  if(a===4)return {k:'four',split:2,L:[[`4×${b}：每排4個，拆成兩個2個。`,null],[`先算2×${b}＝${2*b}。`,`2×${b}＝${2*b}`],[`4是2的2倍，所以答案也變2倍：${2*b}＋${2*b}＝${4*b}。`,`4×${b}＝${2*b}＋${2*b}＝${4*b}`]]};
+  if(a===6)return {k:'six',split:5,L:[[`6×${b}：每排6個，拆成5個和1個。`,null],[`5個的部分：5×${b}＝${5*b}。`,`5×${b}＝${5*b}`],[`再加1組：多${b}個。`,`1×${b}＝${b}`],[`${5*b}＋${b}＝${6*b}。`,`6×${b}＝${5*b}＋${b}＝${6*b}`]]};
+  if(a===7)return {k:'seven',split:5,L:[[`7×${b}：每排7個，拆成5個和2個。`,null],[`5個的部分：5×${b}＝${5*b}。`,`5×${b}＝${5*b}`],[`2個的部分：2×${b}＝${2*b}。`,`2×${b}＝${2*b}`],[`${5*b}＋${2*b}＝${7*b}。`,`7×${b}＝${5*b}＋${2*b}＝${7*b}`]]};
+  if(a===8)return {k:'eight',split:4,L:[[`8×${b}：每排8個，拆成兩個4個。`,null],[`先算4×${b}＝${4*b}。`,`4×${b}＝${4*b}`],[`8是4的2倍：${4*b}＋${4*b}＝${8*b}。`,`8×${b}＝${4*b}＋${4*b}＝${8*b}`]]};
+  if(a===9)return {k:'nine',cross:1,L:[[`9×${b}：先想每排10個，10×${b}＝${10*b}。`,`10×${b}＝${10*b}`],[`可是每排只有9個，每排多算了1個，共多算${b}個，要減掉。`,`1×${b}＝${b}`],[`${10*b}－${b}＝${9*b}。`,`9×${b}＝${10*b}－${b}＝${9*b}`]]};
+  return null}
+function teachFact(a,b,o={}){const sw=!o.noSwap&&[1,2,5,10].includes(b)&&![1,2,5,10].includes(a);
+  if(sw){const t=teachFact(b,a,{key:false,noSwap:1});return {fig:SW(arrFig(a,b)),items:()=>[...(o.pre||[]),
+    SAY(`${a}×${b}，可以換個方向想：${a}×${b}和${b}×${a}一樣多。`,`${a}×${b}＝${b}×${a}`,arrFig(a,b)),...t.items(),SAY(`所以${a}×${b}也是${a*b}。`,`${a}×${b}＝${a*b}`),...(o.key===false?[]:[keyLine('swap')]),...(o.post||[])]}}
+  const S=stratOf(a,b),fig0=a===9?arrFig(10,b,{top:'每排9個',l1:'',cross:0,side:`${b}排`}):arrFig(a,b,{split:S.split||0,top:`每排${a}個`,side:`${b}排`});
+  const figE=a===9?arrFig(10,b,{cross:1,top:'每排10個，每排劃掉1個',side:`${b}排`}):fig0;
+  return {fig:SW(arrFig(a,b,{top:`每排${a}個`,side:`${b}排`})),items:()=>[...(o.pre||[]),
+   SAY(`${a}×${b}，就是每排${a}個，排${b}排。`,`${a}×${b}＝？`,arrFig(a,b,{top:`每排${a}個`,side:`${b}排`,pop:1})),
+   ...(S.skip?[SAY('5個5個跳著數。',null,hopFig(5,b))]:[]),
+   ...S.L.map(([t,e],i)=>SAY(t,e,i===0?fig0:(a===9&&i===1?figE:null))),
+   ...(o.key===false?[]:[keyLine(S.k)]),...(o.post||[])]}}
+/* 5. 找□：a×□＝p */
+function teachMiss(a,p,o={}){const b=p/a;return {fig:SW(hopFig(a,b,{k:0,lab:`${a}×□＝${p}：跳幾次會到${p}？`})),items:()=>[...(o.pre||[]),
+  SAY(`${a}×□＝${p}：每次跳${a}，要跳幾次才會到${p}？`,`${a}×□＝${p}`,hopFig(a,b,{k:0,lab:`每次跳${a}`})),
+  ...Array.from({length:b},(_,i)=>({t:`${a*(i+1)}`,gap:650,on:(r)=>swapTo(r,hopFig(a,b,{k:i+1}))})),
+  SAY(`跳了${b}次，到${p}，所以□＝${b}。`,`${a}×${b}＝${p}`),SAY(`也可以想九九乘法：${a}乘以多少等於${p}？${a}×${b}＝${p}。`),...(o.post||[])]}}
+/* 6. 多一組、少一組 */
+function teachMore(a,b,o={}){return {fig:SW(arrFig(a,b+1,{top:`每排${a}個`,side:`${b+1}排`})),items:()=>[...(o.pre||[]),
+  SAY(`${a}×${b}是${b}排，${a}×${b+1}是${b+1}排。`,`${a}×${b}＝${a*b}`,arrFig(a,b,{top:`每排${a}個`,side:`${b}排`})),
+  SAY(`多了1排，就是多了${a}個。`,`${a*b}＋${a}＝${a*(b+1)}`,arrFig(a,b+1,{top:`每排${a}個`,side:`${b+1}排`,k:b+1})),
+  SAY(`所以${a}×${b+1}＝${a*b}＋${a}＝${a*(b+1)}。`,`${a}×${b+1}＝${a*(b+1)}`),...(o.key===false?[]:[keyLine('more')]),...(o.post||[])]}}
+
+/* ================= 出題 ================= */
+const QTF=(L)=>()=>{const [s,ok,why,tk]=pick(L);const t=tk?tk():{fig:NOTE(ok?'○':'✕'),items:()=>[{t:why,on:(r,eq)=>eq(ok?'○ 對':'✕ 不對')}]};return TQ(TF(s,ok,why),t.fig,t.items)};
+const fruit=()=>pick(FRUIT.slice(0,6));
+const FACT=(as,bs)=>()=>{const a=pick(as),b=pick(bs||[1,2,3,4,5,6,7,8,9]),t=teachFact(a,b);return TQ(NQ(`${a}×${b}＝？`,[`${a}×${b}＝`,{b:0}],[a*b],{why:`${a}×${b}＝${a*b}。`,hint:KEYS[stratOf(a,b)?stratOf(a,b).k:'mean']}),t.fig,t.items)};
+const FACTR=(as)=>()=>{const a=pick(as),b=rnd(2,9),t=teachFact(b,a);return TQ(NQ(`${b}×${a}＝？`,[`${b}×${a}＝`,{b:0}],[a*b],{why:`${b}×${a}＝${a*b}。`,hint:'可以換個方向想。'}),t.fig,t.items)};
+const MISS=(as)=>()=>{const a=pick(as),b=rnd(2,9),t=teachMiss(a,a*b);return TQ(NQ(`${a}×□＝${a*b}，□是多少？`,['□＝',{b:0}],[b],{why:`${a}×${b}＝${a*b}。`,hint:`${a}個${a}個跳著數。`}),t.fig,t.items)};
+const WORD=(as)=>()=>{const a=pick(as),b=rnd(2,9),fr=fruit(),u=pick(['盤','盒','袋']),t=teachGroup(a,b,{fr,unit:u,key:false,post:[keyLine('mean')]});
+  return TQ(NQ(`每${u}有${a}${fr[2]}${fr[1]}，${b}${u}一共有幾${fr[2]}？`,['答：',{b:0},fr[2]],[a*b],{fig:SW(groupFig(a,b,{fr,unit:u,k:b,lab:`每${u}${a}${fr[2]}，${b}${u}`})),why:`${a}×${b}＝${a*b}。`,hint:'每份幾個 × 幾份。'}),t.fig,t.items)};
+const EQ_OF=(as)=>()=>{const a=pick(as),b=rnd(2,6),fr=fruit(),t=teachGroup(a,b,{fr});const ok=`${a}×${b}`,ops=uniq([ok,`${b}×${b}`,`${a}＋${b}`,`${a}×${a}`,`${a}×${b+1}`]).filter((x,i)=>i===0||x!==ok).slice(0,4);
+  return TQ(MP(`每盤${a}${fr[2]}${fr[1]}，有${b}盤。哪一個算式是對的？`,ops,0,{fig:SW(groupFig(a,b,{fr,lab:' '})),why:`每盤${a}${fr[2]}×${b}盤＝${a}×${b}。`,hint:'每盤幾個 × 幾盤。'}),t.fig,t.items)};
+/* A 乘法的意思 */
+function A_count(){const a=rnd(2,5),b=rnd(2,5),fr=fruit(),t=teachGroup(a,b,{fr});
+  return TQ(NQ(`有${b}盤${fr[1]}，每盤${a}${fr[2]}，一共幾${fr[2]}？`,['答：',{b:0},fr[2]],[a*b],{fig:SW(groupFig(a,b,{fr,lab:' '})),why:`${addStr(a,b)}＝${a*b}。`,hint:'一盤一盤加起來。'}),t.fig,t.items)}
+function A_add(){const a=rnd(2,6),b=rnd(2,5),t=teachGroup(a,b,{fr:fruit(),key:false,post:[keyLine('add')]});
+  return TQ(NQ(`「${addStr(a,b)}」可以寫成哪一個乘法？`,[{b:0},'×',{b:1}],[a,b],{why:`${b}個${a}：${a}×${b}。`,hint:`有幾個${a}？`}),t.fig,t.items)}
+const A_eq=EQ_OF([2,3,4,5]);
+function A_write(){const a=rnd(2,5),b=rnd(2,5),fr=fruit(),t=teachGroup(a,b,{fr});
+  return TQ(NQ(`看圖寫乘法算式：每盤幾${fr[2]}×幾盤？`,[{b:0},'×',{b:1},'＝',{b:2}],[a,b,a*b],{fig:SW(groupFig(a,b,{fr,lab:' '})),why:`${a}×${b}＝${a*b}。`,hint:'先數一盤有幾個，再數有幾盤。'}),t.fig,t.items)}
+const ATF=[['3＋3＋3＋3＝3×4。',true,'4個3連加，就是3×4。',()=>teachGroup(3,4,{fr:FRUIT[0]})],['2＋3＋4＝2×3。',false,'加的數不一樣多，不能直接寫成乘法。'],['每盤5顆，有2盤，算式是5×2。',true,'每盤5顆×2盤。',()=>teachGroup(5,2,{fr:FRUIT[1]})]];
+const A_tf=QTF(ATF);
+/* B 跳著數 */
+function B_seq(){const a=pick([2,3,4,5,10]),s=rnd(1,4),seq=Array.from({length:5},(_,i)=>a*(s+i)),h=rnd(1,4),t=teachSkip(a,s+4);
+  return TQ(NQ(`${a}個${a}個跳著數，□是多少？${seq.map((v,i)=>i===h?'□':v).join('、')}`,[seq.map((v,i)=>i===h?'□':v).slice(0,h).join('、')+(h?'、':''),{b:0},(h<4?'、':'')+seq.slice(h+1).join('、')],[seq[h]],{why:`每次多${a}。`,hint:`前一個數加${a}。`}),t.fig,t.items)}
+function B_hop(){const a=pick([2,3,4,5]),b=rnd(2,6),t=teachSkip(a,b);
+  return TQ(NQ(`在數線上，每次跳${a}，跳了${b}次，停在哪裡？`,['停在',{b:0}],[a*b],{fig:SW(hopFig(a,b,{k:0,lab:`每次跳${a}，跳${b}次`})),why:`${a}×${b}＝${a*b}。`,hint:`${a}個${a}個跳著數。`}),t.fig,t.items)}
+function B_which(){const a=pick([2,3,4,5]),b=rnd(3,6),t=teachSkip(a,b);
+  return TQ(MP(`每次跳${a}，跳${b}次，可以用哪一個算式？`,[`${a}×${b}`,`${a}＋${b}`,`${b}×${b}`,`${a}×${a}`],0,{fig:SW(hopFig(a,b)),why:`每次${a}×${b}次。`,hint:'每次跳幾×跳幾次。'}),t.fig,t.items)}
+const B_miss=MISS([2,3,4,5]);
+/* C 2、5、10 */
+const C_fact=FACT([2,5,10]),C_rev=FACTR([2,5]),C_word=WORD([2,5,10]),C_miss=MISS([2,5,10]);
+const CTF=[['5的乘法，答案的個位不是5就是0。',true,'5、10、15、20…。',()=>teachSkip(5,6)],['2×7＝7＋7。',true,'2×7就是7的雙倍。',()=>teachFact(2,7)],['10×6＝16。',false,'10×6＝60，6後面加0。',()=>teachFact(10,6)]];
+const C_tf=QTF(CTF);
+/* D 3、4 */
+const D_fact=FACT([3,4]),D_rev=FACTR([3,4]),D_word=WORD([3,4]),D_miss=MISS([3,4]);
+function D_more(){const a=pick([3,4]),b=rnd(2,8),t=teachMore(a,b);
+  return TQ(NQ(`${a}×${b}＝${a*b}，那${a}×${b+1}是多少？`,[`${a}×${b+1}＝`,{b:0}],[a*(b+1)],{why:`多1組，加${a}：${a*b}＋${a}＝${a*(b+1)}。`,hint:`多1排，多${a}個。`}),t.fig,t.items)}
+/* E 6、7 */
+const E_fact=FACT([6,7]),E_rev=FACTR([6,7]),E_word=WORD([6,7]),E_miss=MISS([6,7]);
+function E_how(){const a=pick([6,7]),b=rnd(3,9),ok=a===6?`5×${b}＋1×${b}`:`5×${b}＋2×${b}`,t=teachFact(a,b);
+  return TQ(MP(`${a}×${b}可以怎麼拆開來算？`,[ok,`5×${b}＋${a}`,`${a}×5＋${b}`,`${a}＋${b}`],0,{fig:SW(arrFig(a,b,{split:5})),why:`每排${a}個拆成5個和${a-5}個。`,hint:'每排拆成5個和剩下的。'}),t.fig,t.items)}
+/* F 8、9 */
+const F_fact=FACT([8,9]),F_rev=FACTR([8,9]),F_word=WORD([8,9]),F_miss=MISS([8,9]);
+function F_how(){const b=rnd(3,9),t=teachFact(9,b);return TQ(MP(`9×${b}可以怎麼想？`,[`10×${b}－${b}`,`10×${b}＋${b}`,`9＋${b}`,`10×${b}－9`],0,{why:`每排10個，每排劃掉1個。`,hint:'先想10的乘法。'}),t.fig,t.items)}
+function F_more(){const a=pick([6,7,8,9]),b=rnd(2,8),less=Math.random()<.5,t=teachMore(a,less?b:b);
+  return less?TQ(NQ(`${a}×${b+1}＝${a*(b+1)}，那${a}×${b}是多少？`,[`${a}×${b}＝`,{b:0}],[a*b],{why:`少1組，減${a}。`,hint:`少1排，少${a}個。`}),t.fig,t.items):TQ(NQ(`${a}×${b}＝${a*b}，那${a}×${b+1}是多少？`,[`${a}×${b+1}＝`,{b:0}],[a*(b+1)],{why:`多1組，加${a}。`,hint:`多1排，多${a}個。`}),t.fig,t.items)}
+/* G 綜合 */
+const G_fact=FACT([2,3,4,5,6,7,8,9],[2,3,4,5,6,7,8,9]),G_miss=MISS([3,4,6,7,8,9]),G_word=WORD([3,4,6,7,8,9]);
+function G_swap(){const a=rnd(2,9),b=rnd(2,9);if(a===b)return null;const t=teachSwap(a,b);
+  return TQ(NQ(`${a}×${b}＝${b}×□，□是多少？`,[`${a}×${b}＝${b}×`,{b:0}],[a],{fig:SW(arrFig(a,b)),why:`交換後一樣多：${a}×${b}＝${b}×${a}。`,hint:'把圖轉一下。'}),t.fig,t.items)}
+function G_cmp(){const a=rnd(2,9),b=rnd(2,9),c=rnd(2,9),d=rnd(2,9);if(a*b===c*d)return null;const big=a*b>c*d?`${a}×${b}`:`${c}×${d}`;
+  return TQ(MP(`哪一個比較大？`,[big,big===`${a}×${b}`?`${c}×${d}`:`${a}×${b}`],0,{why:`${a}×${b}＝${a*b}，${c}×${d}＝${c*d}。`,hint:'先算出答案再比。'}),NOTE(`${a}×${b}　${c}×${d}`),[SAY(`${a}×${b}＝${a*b}。`,`${a}×${b}＝${a*b}`),SAY(`${c}×${d}＝${c*d}。`,`${c}×${d}＝${c*d}`),SAY(`${big}比較大。`)])}
+function G_table(){const a=rnd(2,9),b=rnd(2,9);return TQ(NQ(`九九表裡，第${a}排、第${b}格是多少？`,['答：',{b:0}],[a*b],{fig:SW(tableFig({known:(x,y)=>false,hl:(x,y)=>x===a&&y===b?2:(x===a&&y<b)||(y===b&&x<a)?1:0})),why:`${a}×${b}＝${a*b}。`,hint:`${a}×${b}。`}),SW(tableFig({hl:(x,y)=>x===a&&y===b?2:x===a?1:0})),[SAY(`第${a}排是${a}的乘法：${Array.from({length:9},(_,i)=>a*(i+1)).join('、')}。`,`${a}×${b}＝${a*b}`)])}
+const GTF=[['3×4和4×3的答案一樣。',true,'交換後一樣多。',()=>teachSwap(3,4)],['7×8＝56。',true,'7×8＝56。',()=>teachFact(7,8)],['6×7＝48。',false,'6×7＝42。',()=>teachFact(6,7)],['9×6＝10×6－6。',true,'每排劃掉1個。',()=>teachFact(9,6)],['8×5比8×4多5。',false,'多1組8，多8。',()=>teachMore(8,4)]];
+const G_tf=QTF(GTF);
+const D_pack=G_word;
+
+/* ================= 考卷題庫 ================= */
+const NT=(fig,L)=>()=>({fig:NOTE(fig),items:()=>[READQ,...L.map((x,i)=>Array.isArray(x)?{t:x[0],gap:1600,on:(r,eq)=>eq(x[1])}:{t:x,gap:1500})]});
+const fa=(n,o)=>()=>teachFac(n,o),dv=(n,d,o)=>()=>teachDiv(n,d,o),cm=(r,o)=>()=>teachCommon(r,o),sq=(W,H,o)=>()=>teachSquare(W,H,o),rg=(n,lo,hi,o)=>()=>teachRange(n,lo,hi,o),s2=(a,b,o)=>()=>teachShare2(a,b,o);
+const PRE=t=>[READQ,{t,gap:1600}];
+const XN=(stem,ans,units,tf,o)=>()=>{const t=tf?tf():{fig:NOTE('想一想'),items:()=>[]};const A=[].concat(ans).map(String),U=[].concat(units||[]),tpl=[];A.forEach((a,i)=>{if(i)tpl.push('　');if(U[i]&&/^[^\d]+：$/.test(U[i]))tpl.push(U[i]);tpl.push({b:i});if(U[i]&&!/：$/.test(U[i]))tpl.push(U[i])});return TQ(NQ(stem,tpl,A,Object.assign({why:'答案是'+A.map((a,i)=>a+(U[i]&&!/：$/.test(U[i])?U[i]:'')).join('、')+'。',hint:'按「教我想一想」。'},o||{})),t.fig,t.items)};
+const XNT=(stem,tpl,ans,tf,why)=>()=>{const t=tf?tf():{fig:NOTE('想一想'),items:()=>[]};return TQ(NQ(stem,tpl,ans,{why:why||('答案是'+ans.join('、')+'。'),hint:'按「教我想一想」。'}),t.fig,t.items)};
+const XL=(stem,L,tf)=>()=>{const t=tf?tf():{fig:NOTE('想一想'),items:()=>[]},tpl=[];L.forEach((v,i)=>{if(i)tpl.push('、');tpl.push({b:i})});return TQ(NQ(stem+'（由小到大）',tpl,L,{why:'答案是'+LJ(L)+'。',hint:'從1開始，兩個兩個找。'}),t.fig,t.items)};
+const XM=(stem,opts,ai,tf)=>()=>{const t=tf?tf():{fig:NOTE('想一想'),items:()=>[]};return TQ(MP(stem,opts.map(String),ai,{why:'答案是'+opts[ai]+'。',hint:'按「教我想一想」。'}),t.fig,t.items)};
+const XT=(stem,ok,why,tf)=>()=>{const t=tf?tf():{fig:NOTE(ok?'○':'✕'),items:()=>[{t:why,on:(r,eq)=>eq(ok?'○ 對':'✕ 不對')}]};return TQ(TF(stem,ok,why),t.fig,t.items)};
+const XS=(stem,L,u,tf,w)=>()=>{const t=tf?tf():{fig:NOTE('想一想'),items:()=>[]};return TQ(MP(stem,listOpts(L,u,w),0,{why:'答案是'+JN(L,u,w)+'。',hint:'按「教我想一想」。'}),t.fig,t.items)};
+/* n可以被哪一個數整除（從考卷的選項裡挑） */
+const XDV=(n,C)=>()=>{const ok=C.filter(x=>n%x===0&&x>1&&x<n),no=C.filter(x=>n%x);let NO=no.slice();for(let x=3;NO.length<3;x++)if(n%x&&!NO.includes(x))NO.push(x);const d=pick(ok),t=teachDiv(n,d,{big:n>48});
+  return TQ(MP(`${n}可以被下面哪一個數整除？`,[d,...shuffle(NO).slice(0,3)].map(String),0,{why:`${n}÷${d}＝${n/d}，餘數是0。`,hint:'一個一個除除看。'}),t.fig,t.items)};
+const XNDV=(n,C)=>()=>{const ok=C.filter(x=>n%x===0),no=C.filter(x=>n%x);const d=pick(no),t=teachDiv(n,d,{big:n>48});
+  return TQ(MP(`下面哪一個數「不能」整除${n}？`,[d,...shuffle(ok).slice(0,3)].map(String),0,{why:`${n}÷${d}＝${Math.floor(n/d)}…${n%d}，有餘數。`,hint:'一個一個除除看。'}),t.fig,t.items)};
+const XFA=(n,C)=>()=>{let F=C.filter(x=>n%x===0&&x>1&&x<n);if(!F.length)F=[1,n];const NF=C.filter(x=>n%x);let W=NF.slice();for(let x=3;W.length<3;x++)if(n%x&&!W.includes(x))W.push(x);const t=teachFac(n);
+  return TQ(MP(`把${n}的因數圈起來：下面哪一個是${n}的因數？`,[pick(F),...shuffle(W).slice(0,3)].map(String),0,{why:`${n}的因數有${LJ(facs(n))}。`,hint:`能整除${n}的就是因數。`}),t.fig,t.items)};
+const XCF=(a,b,C,u)=>()=>{u=u||'';const cf=cfs(a,b),ok=C.filter(x=>cf.includes(x)&&x>1),no=C.filter(x=>!cf.includes(x));const L=pick(ok.length?ok:[1]);const t=teachCommon([a,b],{gcd:false});
+  return TQ(MP(`下面哪一個是${a}和${b}的公因數？`,[L,...shuffle(no).slice(0,3)].map(x=>x+u),0,{why:`${a}和${b}的公因數有${LJ(cf)}。`,hint:'要同時整除兩個數。'}),t.fig,t.items)};
+/* 哪一個算式可以整除／不能整除 */
+const XDQ=(E,want)=>()=>{const P=E.map(e=>e.split('÷').map(Number)),ok=P.filter(p=>p[0]%p[1]===0),no=P.filter(p=>p[0]%p[1]);const A=want?ok:no,B=(want?no:ok).slice();if(!A.length)return null;for(let g=0;B.length<3&&g<50;g++){const d=rnd(3,9),q=rnd(4,30),n=d*q+(want?rnd(1,d-1):0);if(!B.some(p=>p[0]===n&&p[1]===d))B.push([n,d])}const c=pick(A),t=teachDiv(c[0],c[1],{big:c[0]>48});
+  return TQ(MP(`下面哪一個算式${want?'可以':'「不能」'}整除？`,[c,...shuffle(B).slice(0,3)].map(p=>`${p[0]}÷${p[1]}`),0,{why:`${c[0]}÷${c[1]}＝${Math.floor(c[0]/c[1])}…${c[0]%c[1]}。`,hint:'算算看，餘數是0的就是整除。'}),t.fig,t.items)};
+
+/* ================= 九九大挑戰 題庫 ================= */
+const RT=f=>()=>{for(let i=0;i<30;i++){const q=f();if(q)return q}return null};
+const EXB=[A_count,A_add,A_eq,A_write,B_seq,B_hop,B_which,B_miss,C_fact,C_rev,C_word,C_miss,D_fact,D_rev,D_word,D_miss,D_more,E_fact,E_rev,E_word,E_miss,E_how,F_fact,F_rev,F_word,F_miss,F_how,F_more,G_fact,G_fact,G_fact,G_miss,G_word,G_swap,G_cmp,G_table,G_tf].map(RT);
+const EX_any=()=>pick(EXB)();
+
+/* ================= 上課引擎（名師教室、每一關第一次的教學） ================= */
+const LES={tok:0,cur:0,host:null,opt:{},steps:[],wrong:0};
+function lessonStop(){LES.tok++;TTS.mult=1}
+const lq=s=>LES.host&&LES.host.querySelector(s);
+const lstg=()=>lq('.les-stage');
+function lessonStart(host,opt){
+  LES.tok++;TTS.mult=.85;LES.host=host;LES.opt=opt||{};LES.cur=0;
+  host.classList.remove('land');
+  host.innerHTML=`<div class="les"><div class="les-dots"></div><div class="les-say"></div><div class="les-stage"></div><div class="les-eq"></div><div class="les-q"></div><div class="les-btns"><button class="btn" id="lsSkip">${opt.cls?'再看一次':'跳過教學'}</button><button class="btn g big" id="lsNext" disabled>下一步</button></div></div>`;
+  LES.steps=opt.steps;
+  if(opt.watch){lq('.les-dots').outerHTML='<div class="les-chap"><select id="lsChap"></select></div>';lq('.les-eq').insertAdjacentHTML('afterend','<div class="les-scrubbox">'+scrubHTML(opt)+'</div>');scrubBind(opt);const sel=lq('#lsChap');sel.innerHTML=opt.chaps.map((c,k)=>`<option value="${c.at}">第${k+1}段　${c.name}</option>`).join('');sel.onchange=()=>{TTS.stop();spUnfreeze();runLesson(+sel.value)};lq('#lsSkip').textContent='⏮ 上一步'}
+  else lq('.les-dots').innerHTML=LES.steps.map(()=>'<i></i>').join('');
+  lq('#lsSkip').onclick=()=>{if(!guard(400))return;TTS.stop();spUnfreeze();if(opt.watch){runLesson(Math.max(0,LES.cur-1));return}LES.tok++;if(opt.cls)lessonStart(host,opt);else opt.onDone&&opt.onDone()};
+  LES.go=()=>{TTS.stop();if(LES.cur>=LES.steps.length-1){LES.tok++;if(opt.watch){runLesson(0);return}if(opt.cls)lessonStart(host,opt);else opt.onDone&&opt.onDone()}else runLesson(LES.cur+1)};
+  lq('#lsNext').onclick=()=>{if(!guard(500)||lq('#lsNext').disabled)return;spUnfreeze();LES.go()};
+  if(!opt.cls&&typeof RUN!=='undefined'&&RUN)RUN.resume=()=>runLesson(LES.cur);
+  runLesson(0);
+}
+function runLesson(i){
+  LES.prob='';const tok=++LES.tok,st=LES.steps[i];LES.cur=i;LES.wrong=0;const ok=()=>tok===LES.tok;
+  const W=!!LES.opt.watch,dots=[...LES.host.querySelectorAll('.les-dots i')];dots.forEach((d,j)=>d.className=j<i?'ok':j===i?'cur':'');
+  const nxt=lq('#lsNext');nxt.disabled=!W;nxt.classList.remove('pulse');
+  nxt.textContent=i===LES.steps.length-1?(LES.opt.cls?'再看一次':'開始闖關'):(W?'下一步 ⏭':'下一步');
+  if(W)scrubSet(i);
+  lq('.les-q').innerHTML='';lq('.les-eq').innerHTML='';lq('.les-stage').innerHTML='';lq('.les-say').innerHTML='';
+  const S2={
+    ok,say:t=>{lq('.les-say').innerHTML='<span>'+tokH(t)+'</span>'},
+    stage:h=>{lq('.les-stage').innerHTML=(LES.prob?`<div class="lprob">${LES.prob}</div>`:'')+h},
+    prob:t=>{LES.prob=t?'<span class="lpt">題目</span>'+stemHtml(t):'';const s=lq('.les-stage');if(!s)return;const o=s.querySelector('.lprob');if(o)o.remove();if(LES.prob)s.insertAdjacentHTML('afterbegin',`<div class="lprob">${LES.prob}</div>`)},
+    eq:h=>eqLog(lq('.les-eq'),h),
+    ready:()=>{if(!ok())return;nxt.disabled=false;nxt.classList.add('pulse');dots[i]&&dots[i].classList.add('ok');if(W&&i<LES.steps.length-1)later(()=>{if(ok())LES.go()},1800)},
+    sp:(items,cb)=>{const ls=lq('.les-say');ls&&ls.classList.add('talk');
+      speakSeq(items.flat(4).map(x=>typeof x==='string'?{t:x}:x).map(x=>({t:x.t,gap:x.gap==null?1000:x.gap,on:()=>{if(ok()){if(x.t&&x.t.length>2)S2.say(x.t);try{x.on&&x.on(lstg(),S2.eq)}catch(e){console.error(e)}}}})),()=>{if(ok()){const l2=lq('.les-say');l2&&l2.classList.remove('talk');cb&&cb()}},1000)}
+  };
+  st.f(S2);
+}
+/* 一步：題目（可省略）＋圖＋一句一句說 */
+const LS=(name,fig,items,prob)=>({name,f:S=>{if(prob)S.prob(prob);S.stage(typeof fig==='function'?fig():fig);S.sp(typeof items==='function'?items():items,()=>S.ready())}});
+/* 從題目產生器借圖和解說 */
+const LSQ=(name,gen)=>({name,f:S=>{let q=null;for(let t=0;t<8&&!q;t++)q=gen();const T0=q.teach();S.prob(q.stem);S.stage(T0.fig);S.sp(T0.items(),()=>S.ready())}});
+
+/* ---- 名師教室：像影片一樣的拉把 ---- */
+function scrubLabel(opt,i){let ci=0;opt.chaps.forEach((c,k)=>{if(c.at<=i)ci=k});const c=opt.chaps[ci],next=opt.chaps[ci+1],tot=(next?next.at:LES.steps.length)-c.at;
+  return {chap:`第${ci+1}段　${c.name}`,step:`第${i-c.at+1}步／共${tot}步`,name:(LES.steps[i]&&LES.steps[i].name)||''}}
+function scrubHTML(opt){const n=opt.steps.length,pct=k=>n>1?k/(n-1)*100:0;
+  return `<div class="scr-row"><button class="btn scr-arr" id="lsBack" aria-label="往前一步">◀</button><div class="les-scrub"><div class="scr-track"><i class="scr-fill"></i>${opt.chaps.map((c,k)=>`<b class="scr-tick" style="left:${pct(c.at)}%"><span>${k+1}</span></b>`).join('')}</div><input type="range" id="lsScrub" min="0" max="${n-1}" step="1" value="0" aria-label="拖拉選擇要看的地方"><div class="scr-tip" hidden></div></div><button class="btn scr-arr" id="lsFwd" aria-label="往後一步">▶</button></div><div class="scr-help"><span class="scr-now" id="lsNow"></span><span class="scr-how">👆 拖拉圓點，或按 ◀ ▶，選好就從那裡開始看</span></div>`}
+function scrubTip(opt,v,show){const tip=lq('.scr-tip');if(!tip)return;const n=LES.steps.length;if(!show){tip.hidden=true;return}
+  const L=scrubLabel(opt,v);tip.innerHTML=`<b>${L.chap}</b><span>${L.step}${L.name?'：'+L.name:''}</span>`;tip.hidden=false;
+  const p=n>1?v/(n-1):0;tip.style.left=`clamp(0px, calc(${p*100}% - ${tip.offsetWidth/2}px), calc(100% - ${tip.offsetWidth}px))`}
+function scrubBind(opt){const r=lq('#lsScrub');if(!r)return;let drag=false;
+  const on=()=>{drag=true;LES.dragging=true;scrubTip(opt,+r.value,true);const f=lq('.scr-fill');f&&(f.style.width=(LES.steps.length>1?+r.value/(LES.steps.length-1)*100:0)+'%')};
+  const go=()=>{if(!drag)return;drag=false;LES.dragging=false;scrubTip(opt,0,false);TTS.stop();spUnfreeze();runLesson(+r.value)};
+  r.addEventListener('input',on);r.addEventListener('change',go);
+  ['pointerup','touchend','mouseup'].forEach(t=>r.addEventListener(t,()=>setTimeout(go,30)));
+  r.addEventListener('pointerdown',()=>{drag=true;LES.dragging=true;scrubTip(opt,+r.value,true)});
+  let tm=null;const nud=d=>{const n=LES.steps.length;const v=Math.max(0,Math.min(n-1,(LES.dragging?+r.value:LES.cur)+d));r.value=v;LES.dragging=true;scrubTip(opt,v,true);const f=lq('.scr-fill');f&&(f.style.width=(n>1?v/(n-1)*100:0)+'%');
+    clearTimeout(tm);tm=setTimeout(()=>{LES.dragging=false;scrubTip(opt,0,false);TTS.stop();spUnfreeze();runLesson(+r.value)},1100)};
+  const bk=lq('#lsBack'),fw=lq('#lsFwd');bk&&(bk.onclick=()=>nud(-1));fw&&(fw.onclick=()=>nud(1));
+}
+function scrubSet(i){const opt=LES.opt;const r=lq('#lsScrub');const n=LES.steps.length;if(r&&!LES.dragging)r.value=i;const f=lq('.scr-fill');f&&!LES.dragging&&(f.style.width=(n>1?i/(n-1)*100:0)+'%');
+  const now=lq('#lsNow');if(now){const L=scrubLabel(opt,i);now.textContent=`${L.step}${L.name?'　'+L.name:''}`}
+  const sel=lq('#lsChap');if(sel){let v=0;opt.chaps.forEach(c=>{if(c.at<=i)v=c.at});sel.value=v}}
+/* ================= 名師教室 ================= */
+const LT=(name,t,prob,pre,post)=>LS(name,t.fig,()=>[...(pre||[]),...t.items(),...(post||[])],prob);
+const KEYBOX=ks=>LS('重要的話',SW(`<div class="sumb3">${ks.map((k,i)=>`<div class="pop1" style="animation-delay:${i*.3}s"><span>🔑</span>${esc(KEYS[k])}</div>`).join('')}</div>`),()=>['記住這些重要的話。',...ks.map(k=>({t:KEYS[k]+'。',gap:1200}))]);
+const LQ=(name,q,a,e,fig)=>LS(name,fig||NOTE(q),()=>QUIZ(q,a,e),q);
+const LESSON=[
+ {k:'c0',name:'乘法是什麼？',steps:[
+  LT('一盤一盤加起來',teachGroup(2,3,{fr:FRUIT[0],key:false}),'有3盤蘋果，每盤2顆，一共幾顆？'),
+  LT('加法變乘法',teachGroup(3,4,{fr:FRUIT[1]}),'有4盤草莓，每盤3顆，一共幾顆？'),
+  LT('很多盤也不怕',teachGroup(5,7,{fr:FRUIT[2],key:false,post:[keyLine('mean')]}),'有7盤橘子，每盤5顆，一共幾顆？'),
+  LQ('想一想','每盒4個雞蛋，有3盒，算式怎麼寫？','4×3＝12，每盒4個，乘以3盒','4×3＝12',SW(groupFig(4,3,{fr:FRUIT[5],unit:'盒',lab:'每盒4個，3盒'})))]},
+ {k:'c1',name:'跳著數',steps:[
+  LT('2個2個跳',teachSkip(2,5,{key:false}),'2×5：每次跳2，跳5次'),
+  LT('5個5個跳',teachSkip(5,6),'5×6：每次跳5，跳6次'),
+  LQ('想一想','3、6、9、□，□是多少？','12，每次多3','3、6、9、12')]},
+ {k:'c2',name:'2、5、10的乘法',steps:[
+  LT('2的乘法：雙倍',teachFact(2,6),'2×6＝？'),
+  LT('5的乘法',teachFact(5,7),'5×7＝？'),
+  LT('10的乘法：加一個0',teachFact(10,4),'10×4＝？'),
+  LQ('想一想','5×8的答案，個位是幾？','0，5×8＝40','5×8＝40')]},
+ {k:'c3',name:'3、4的乘法',steps:[
+  LT('3的乘法：2的乘法加1組',teachFact(3,6),'3×6＝？'),
+  LT('4的乘法：2的乘法變2倍',teachFact(4,7),'4×7＝？'),
+  LT('多1排就多1組',teachMore(4,7),'4×7＝28，那4×8呢？'),
+  LQ('想一想','3×8，可以怎麼算？','2×8＋1×8＝16＋8＝24','3×8＝24')]},
+ {k:'c4',name:'6、7的乘法',steps:[
+  LT('6的乘法：5的乘法加1組',teachFact(6,7),'6×7＝？'),
+  LT('7的乘法：5的乘法加2的乘法',teachFact(7,8),'7×8＝？'),
+  LT('交換，比較好算',teachSwap(6,4),'6×4和4×6一樣多嗎？'),
+  LQ('想一想','7×6，可以怎麼算？','5×6＋2×6＝30＋12＝42','7×6＝42')]},
+ {k:'c5',name:'8、9的乘法',steps:[
+  LT('8的乘法：4的乘法變2倍',teachFact(8,6),'8×6＝？'),
+  LT('9的乘法：10的乘法減1組',teachFact(9,7),'9×7＝？'),
+  LS('9的乘法的秘密',SW(tableFig({known:(a,b)=>a===9,hl:(a,b)=>a===9?1:0})),()=>[SAY('看9的乘法：9、18、27、36、45、54、63、72、81。','9、18、27、36、45…'),SAY('十位一直多1，個位一直少1。','18→27→36'),SAY('而且每個答案的兩個數字加起來都是9，例如2＋7＝9。','2＋7＝9　3＋6＝9')],'9的乘法有什麼規律？'),
+  LQ('想一想','9×4，先想10×4＝40，再怎麼做？','再減掉4，40－4＝36','9×4＝36')]},
+ {k:'c6',name:'九九表的秘密',steps:[
+  LS('只要記一半',SW(tableFig({known:(a,b)=>a<=b,hl:(a,b)=>a===b?2:0})),()=>[SAY('九九表一共有81格。','9×9＝81格'),SAY('因為3×4和4×3一樣多，左下和右上的答案都一樣。','3×4＝4×3'),SAY('所以只要記住一半，另一半交換一下就知道了！'),keyLine('swap')],'九九表一定要背81個嗎？'),
+  LS('會的越來越多',SW(tableFig({known:(a,b)=>[1,2,5,10].includes(a)||[1,2,5,10].includes(b),hl:()=>0})),()=>[SAY('先學會1、2、5的乘法，九九表就有一大半會了。','1、2、5 → 一大半'),SAY('剩下的，用拆開來算的方法：3是2加1，4是2的兩倍，6是5加1，7是5加2，8是4的兩倍，9是10減1。','3＝2＋1　4＝2＋2　6＝5＋1　7＝5＋2　8＝4＋4　9＝10－1')],'不會的乘法怎麼辦？')]},
+ {k:'c7',name:'重要的話',steps:[KEYBOX(['mean','add','skip','swap','more']),KEYBOX(['two','five','three','four','six','seven','eight','nine'])]}
+];
+const LESK={};LESSON.forEach(c=>LESK[c.k]=c);
+const LV=[
+ {id:1,ic:'🍎',name:'乘法是什麼',sub:'每盤幾個 × 幾盤',les:'c0',first:A_count,mk:[[1,A_count],[1,A_eq],[2,A_add],[2,A_tf],[3,A_write],[3,A_count]]},
+ {id:2,ic:'🐸',name:'跳著數',sub:'2個2個、5個5個跳',les:'c1',first:B_hop,mk:[[1,B_hop],[1,B_seq],[2,B_which],[2,B_seq],[3,B_miss],[3,B_hop]]},
+ {id:3,ic:'✋',name:'2、5、10的乘法',sub:'雙倍、5個5個跳、加0',les:'c2',first:C_fact,mk:[[1,C_fact],[1,C_tf],[2,C_word],[2,C_rev],[3,C_miss],[3,C_fact]]},
+ {id:4,ic:'🍀',name:'3、4的乘法',sub:'2的乘法加1組、變2倍',les:'c3',first:D_fact,mk:[[1,D_fact],[1,D_more],[2,D_word],[2,D_rev],[3,D_miss],[3,D_fact]]},
+ {id:5,ic:'🐞',name:'6、7的乘法',sub:'5的乘法再加一些',les:'c4',first:E_fact,mk:[[1,E_fact],[1,E_how],[2,E_word],[2,E_rev],[3,E_miss],[3,E_fact]]},
+ {id:6,ic:'🐙',name:'8、9的乘法',sub:'4的兩倍、10減1組',les:'c5',first:F_fact,mk:[[1,F_fact],[1,F_how],[2,F_word],[2,F_more],[3,F_miss],[3,F_fact]]},
+ {id:7,ic:'📝',name:'九九大挑戰',sub:'全部的乘法混在一起',les:'c6',count:10,first:EX_any,mk:[[1,EX_any],[2,EX_any],[3,EX_any]]}
+];
+function qKey(q){return q.stem+'|'+JSON.stringify([q.ans,q.blanks,q.opts&&q.opts.map(o=>o.t||o.say||o)])}
+function tryMake(fn,seen){for(let t=0;t<16;t++){try{const q=fn();if(!q)continue;const k=qKey(q);if(seen&&seen.has(k))continue;seen&&seen.add(k);return q}catch(e){(window.__qerr=window.__qerr||[]).push(String(e&&e.stack||e))}}return null}
+function buildQs(lv,n,seen){n=n||S.count;seen=seen||new Set();const a=Math.round(n/3),b=Math.round(n/3),cnt=[a,b,Math.max(1,n-a-b)],out=[];
+  [1,2,3].forEach((t,ti)=>{let pool=shuffle(lv.mk.filter(x=>x[0]===t).map(x=>x[1]));if(lv.first&&t===1)pool=[lv.first].concat(pool.filter(f=>f!==lv.first));for(let i=0;i<cnt[ti];i++){const q=tryMake(pool[i%pool.length],seen);if(q){q.lvlTier=t;out.push(q)}}});return out}
+function buildBoss(n,seen){n=n||8;seen=seen||new Set();const out=[];const ls=shuffle(LV.slice(0,6)).concat(shuffle(LV.slice(1,6)));
+  for(const l of ls){if(out.length>=n)break;const pool=l.mk.filter(x=>x[0]>=2).map(x=>x[1]);const q=tryMake(pick(pool),seen);if(q){q.lvlTier=3;q.fromLv=l.id;out.push(q)}}return out}
+function bossTreasure(){return G_word()}
+
+/* ================= 遊戲流程 ================= */
+const SC={};['cover','home','level','class','result'].forEach(id=>SC[id]=$('#'+id));
+let CURSCR='cover',RUN=null,RUNTOK=0;
+const SEEN=new Set();
+const BOSS={id:LV.length+1,ic:'👑',name:'果園大豐收',sub:'答對題目，摘下最多水果'};
+const ALLLV=LV.concat([BOSS]);
+function go(id){
+  if(id!=='class'&&CURSCR==='class')spUnfreeze();
+  lessonStop();Object.values(SC).forEach(s=>s.classList.remove('on'));
+  SC[id].classList.add('on');CURSCR=id;closeOv();
+  if(id==='home')renderHome();
+}
+function showOv(id){closeOv();$('#'+id).classList.add('on')}
+function closeOv(){$$('.ov').forEach(o=>o.classList.remove('on'))}
+function syncVoice(){$$('.vbtn').forEach(b=>b.textContent=S.voice?'🔊 聲音：開':'🔇 聲音：關')}
+function toggleVoice(){S.voice=!S.voice;syncVoice();if(!S.voice)TTS.stop();else speakSeq(['聲音開了'])}
+const USED={};
+function fresh(key,list){const u=USED[key]=USED[key]||[];let c=list.filter(x=>!u.includes(x));if(!c.length){USED[key]=[];c=list}const v=pick(c);USED[key].push(v);return v}
+const PRAISE3=['哇，又摘到一顆蘋果！','你是乘法小達人！','跳著數，一下就算好！','拆開來算，好聰明！','九九乘法難不倒你！'];
+const PRAISE2=['很不錯，這一關完成了！再玩一次會更熟。','差一點點就全對，好棒！','做得很穩，再練習一下會更厲害。'];
+const PRAISE1=['這一關完成了！慢慢來，按「教我想一想」會更清楚。','你很努力！再玩一次會更熟喔。','有些題目比較難，去名師教室看看，再來挑戰。'];
+function fireworks(){SFX.fire();confetti(46,['🎆','🎇','✨','⭐','🎉']);later(()=>{SFX.clap();confetti(40,['🎊','🍎','🍓','⭐','✨'])},900);later(()=>{SFX.fire();confetti(30,['🎆','✨','🎇'])},1900)}
+const starsTxt=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+
+/* ---------- 封面 ---------- */
+function initCover(){
+  SC.cover.onclick=e=>{if(e.target.closest('.vbtn'))return;ac();go('home');
+    speakSeq(['歡迎來到乘法果園！','我們要學九九乘法。','每一關都可以直接點。'])};
+}
+/* ---------- 首頁 ---------- */
+function nextFloor(){for(let i=1;i<=LV.length;i++)if(!S.done[i])return i;return S.done[BOSS.id]?0:BOSS.id}
+function renderHome(){
+  const nx=nextFloor(),all=S.done[BOSS.id];let h='';
+  for(let id=BOSS.id;id>=1;id--){const lv=ALLLV[id-1],done=!!S.done[id],isNext=id===nx,locked=!S.unlockAll&&!done&&!isNext&&id>nx&&nx!==0;
+    const st=done?starsTxt(S.stars[id]||1):locked?'🔒':'▶';
+    h+=`<button class="floor ${done?'done':''} ${isNext?'next':''} ${id===BOSS.id?'boss':''} ${locked?'lock':''}" data-id="${id}"><span class="no">${id===BOSS.id?'賽':id}</span><span class="ic">${lv.ic}</span><span class="nm">${lv.name}<small>${lv.sub}</small></span><span class="st">${st}</span></button>`}
+  $('#tower').innerHTML=h;$('#roof').textContent=all?'🍎👑🍎':'🌳';
+  const n=Object.keys(S.done).length;$('#homeSub').textContent=n?`已經種好 ${n} 棵果樹`:'一棵一棵種果樹';
+  $$('#tower .floor').forEach(b=>b.onclick=()=>{if(!guard(350))return;const id=+b.dataset.id;
+    if(b.classList.contains('lock')){SFX.bad();toast('先完成前面的關卡喔');speakSeq(['先完成前面的關卡喔']);return}startFloor(id)});
+}
+/* ---------- 共用 ---------- */
+function setHud(h){$('#hud').innerHTML=h||''}
+function mkQs(lv){let qs=buildQs(lv,lv.count||S.count,SEEN);if(qs.length<S.count){SEEN.clear();qs=buildQs(lv,lv.count||S.count,SEEN)}return qs}
+function mkBoss(){let qs=buildBoss(8,SEEN);if(qs.length<8){SEEN.clear();qs=buildBoss(8,SEEN)}qs.push(bossTreasure());return qs}
+function introCard(ic,title,sub,then,sayT){
+  const tok=RUNTOK,host=$('#qwrap');host.classList.remove('land');
+  host.innerHTML=`<div class="card intro"><div class="bigic">${ic}</div><div class="ttl">${title}</div><div class="sub">${sub||''}</div></div>`;$('#prog').innerHTML='';
+  let fired=false;const start=()=>{if(fired||tok!==RUNTOK)return;fired=true;RUN&&(RUN.resume=null);then()};
+  RUN.resume=()=>{fired=false;introCard(ic,title,sub,then,sayT)};
+  speakSeq([sayT||title],()=>later(start,300));later(()=>{if(!fired&&tok===RUNTOK&&!SP.paused&&!(SP.cur&&SP.cur.items&&SP.cur.items[0]===(sayT||title)))start()},TTS.est(spoken(sayT||title))*1.8+2500);
+}
+function levelScreen(){$('#teams').classList.add('hide');$('#teams').innerHTML='';setHud('');go('level')}
+/* ---------- 闖關 ---------- */
+function startFloor(id){
+  if(id===BOSS.id)return startBoss();
+  const lv=LV[id-1];RUNTOK++;RUN={kind:'level',lv,bricks:0};
+  levelScreen();setHud('🍎 0');
+  introCard(lv.ic,`第${lv.id}層　${lv.name}`,lv.sub,()=>{
+    const lk=[].concat(lv.les||[]).join('+');if(lk&&!S.lesSeen[lk]){S.lesSeen[lk]=1;return startLesson(()=>startQs(lv),lv.les)}
+    startQs(lv)},`第${lv.id}層，${lv.name}。${lv.sub}`);
+}
+function startLesson(done,k){const tok=RUNTOK,steps=[].concat(...[].concat(k).map(x=>LESK[x].steps));
+  lessonStart($('#qwrap'),{steps,onDone:()=>{if(tok!==RUNTOK)return;lessonStop();spUnfreeze();RUN&&(RUN.resume=null);done()}});$('#prog').innerHTML=''}
+function startQs(lv){const qs=mkQs(lv);
+  qmStart(qs,{host:$('#qwrap'),prog:$('#prog'),maxTries:2,onAnswer:first=>{if(first){RUN.bricks++;setHud(`<span class="bump">🍎 ${RUN.bricks}</span>`)}},onEnd:res=>endFloor(lv,res)})}
+function calcStars(res){const n=res.length,c=res.filter(Boolean).length;return c>=n-1?3:c>=Math.ceil(n/2)?2:1}
+function endFloor(lv,res){
+  const stars=calcStars(res);S.done[lv.id]=true;S.stars[lv.id]=Math.max(S.stars[lv.id]||0,stars);
+  SFX.floor();confetti(30);
+  const praise=fresh('floor'+stars,stars===3?PRAISE3:stars===2?PRAISE2:PRAISE1),next=lv.id<LV.length?lv.id+1:BOSS.id;
+  showResult({emoji:lv.ic,title:`第${lv.id}關完成！`,sub:praise,stars,pile:lv.id,say:`第${lv.id}關完成！${praise}`,
+    btns:[{t:next===BOSS.id?'去果園大豐收':'去下一關',cls:'g big',fn:()=>startFloor(next)},{t:'再玩一次',cls:'y',fn:()=>startFloor(lv.id)},{t:'回首頁',cls:'',fn:()=>go('home')}]});
+}
+/* ---------- 魔王關 ---------- */
+function bossHud(hp,max){return '<span class="hp">'+Array.from({length:max},(_,i)=>i<hp?'🍎':'🤍').join('')+'</span>'}
+function startBoss(){
+  RUNTOK++;RUN={kind:'boss',hp:9,max:9,hit:0};levelScreen();setHud(bossHud(9,9));
+  introCard('👑','果園大豐收開始！','答對評審的題目，拿到冠軍',()=>{
+    const qs=mkBoss();RUN.max=qs.length;RUN.hp=qs.length;setHud(bossHud(RUN.hp,RUN.max));
+    qmStart(qs,{host:$('#qwrap'),prog:$('#prog'),maxTries:2,onAnswer:(first,q,rev)=>{if(!rev){RUN.hp--;RUN.hit++;setHud(bossHud(RUN.hp,RUN.max));SFX.fire();toast(fresh('hit',['答對了！','漂亮！','評審點點頭！','好厲害！']))}else toast('評審搖搖頭，再想想')},onEnd:res=>endBoss(res)});
+  },'果園大豐收開始了！答對題目，就能摘下最多水果！');
+}
+function endBoss(res){
+  const need=Math.ceil(RUN.max*.6),won=RUN.hit>=need;
+  if(won){S.done[BOSS.id]=true;S.stars[BOSS.id]=Math.max(S.stars[BOSS.id]||0,RUN.hit>=RUN.max-1?3:RUN.hit>=Math.ceil(RUN.max*.8)?2:1);fireworks();
+    showResult({emoji:'🏆',title:'果園大豐收！',sub:'你是九九乘法小博士！',stars:S.stars[BOSS.id],pile:BOSS.id,say:'恭喜你果園大豐收！你是九九乘法小博士！',btns:[{t:'再挑戰一次',cls:'y',fn:()=>startBoss()},{t:'回首頁',cls:'g big',fn:()=>go('home')}]})}
+  else{SFX.swap();showResult({emoji:'👑',title:'差一點就拿到冠軍…',sub:`答對了 ${RUN.hit} 題，再多答對一點，就能拿到冠軍！`,stars:0,say:'差一點就拿到冠軍了。再試一次，一定可以！',btns:[{t:'再挑戰一次',cls:'g big',fn:()=>startBoss()},{t:'回首頁',cls:'',fn:()=>go('home')}]})}
+}
+/* ---------- 今日挑戰 ---------- */
+function dailyIsDone(){return !!S.dailyMem||dailyDone()}
+function dailyQuestion(){return withSeed(dayKey(),()=>{const lv=pick(LV.slice(1,6)),pool=lv.mk.filter(x=>x[0]===3).map(x=>x[1]);let q=null;for(let t=0;t<6&&!q;t++)q=tryMake(pick(pool),null);if(!q)q=tryMake(LV[1].mk[0][1],null);q.lvName=lv.name;return q})}
+function startDaily(){
+  const dt=new Date(),ds=`${dt.getMonth()+1}月${dt.getDate()}日`;RUNTOK++;RUN={kind:'daily'};levelScreen();
+  const play=()=>{const q=dailyQuestion();introCard('📅',`今日挑戰　${ds}`,`今天的難題：${q.lvName}`,()=>{qmStart([q],{host:$('#qwrap'),prog:$('#prog'),maxTries:2,onEnd:res=>endDaily(res[0],ds)})},`今日挑戰，${dt.getMonth()+1}月${dt.getDate()}日。每天只有一題，來試試看。`)};
+  if(dailyIsDone())showResult({emoji:'📅',title:'今天的挑戰完成囉！',sub:'明天會有新的題目，再來試試看。',stars:0,say:'今天的挑戰已經完成囉！明天會有新的題目。',btns:[{t:'再玩一次',cls:'y',fn:()=>{levelScreen();play()}},{t:'回首頁',cls:'g big',fn:()=>go('home')}]});
+  else play();
+}
+function endDaily(first,ds){S.dailyMem=true;setDailyDone();const good=!!first;if(good)fireworks();else{SFX.floor();confetti(24)}
+  const sub=good?fresh('daily',['一次就答對，今天的挑戰成功！','好厲害，今天的難題被你解開了！','今天的挑戰，漂亮完成！']):'今天的挑戰完成了！明天再來，會更熟。';
+  showResult({emoji:good?'🏅':'📅',title:`${ds}　挑戰完成`,sub,stars:good?3:1,say:'今天的挑戰完成了！'+sub,btns:[{t:'回首頁',cls:'g big',fn:()=>go('home')}]})}
+/* ---------- 結果畫面（只在畫面上，不用印） ---------- */
+function showResult(o){
+  const tok=++RUNTOK;
+  const pile=o.pile?`<div class="pile">${Array.from({length:o.pile},(_,i)=>`<i style="animation-delay:${i*.12}s;background:${['#ffd54f','#ff8fab','#a5d8ff','#b2f2bb','#d0bfff'][i%5]}"></i>`).join('')}</div>`:'';
+  $('#rbody').innerHTML=`<div class="bigic ${o.stars?'':'sad'}">${o.emoji}</div><div class="ttl">${o.title}</div>${o.stars?`<div class="rstars">${[0,1,2].map(i=>`<span class="${i<o.stars?'on':''}" style="animation-delay:${.2+i*.25}s">★</span>`).join('')}</div>`:''}<div class="rsub">${o.sub||''}</div>${pile}${o.extra||''}`;
+  const b=$('#rbtns');b.innerHTML='';
+  o.btns.forEach(x=>{const e=document.createElement('button');e.className='btn '+x.cls;e.textContent=x.t;e.onclick=()=>{if(!guard(400))return;TTS.stop();x.fn()};b.appendChild(e)});
+  go('result');if(o.say)later(()=>{if(tok===RUNTOK)speakSeq([o.say])},700);
+}
+/* ---------- 小組競賽 ---------- */
+const TEAMS=[{n:'紅隊',c:'#ffb3b3',e:'🔴'},{n:'藍隊',c:'#a9d3ff',e:'🔵'},{n:'綠隊',c:'#b4ecbc',e:'🟢'},{n:'黃隊',c:'#ffe58a',e:'🟡'}];
+const GCFG={teams:2,rounds:3,range:'all'};
+function openGroupSetup(){
+  const seg=(key,items)=>`<div class="seg" data-k="${key}">${items.map(([v,t])=>`<button class="btn ${GCFG[key]===v?'sel':''}" data-v="${v}">${t}</button>`).join('')}</div>`;
+  $('#gsetBody').innerHTML=`<h2>👥 小組競賽</h2><div class="sub" style="text-align:center">輪流答題，一次定勝負。答對的隊伍，得到一顆蘋果。</div>
+   <div class="row"><span>幾隊？</span></div>${seg('teams',[[2,'2隊'],[3,'3隊'],[4,'4隊']])}
+   <div class="row"><span>每隊幾題？</span></div>${seg('rounds',[[3,'3題'],[4,'4題'],[5,'5題']])}
+   <div class="row"><span>題目範圍</span></div>${seg('range',[['basic','基礎'],['mid','中級'],['high','進階'],['all','全部']])}
+   <div class="seg"><button class="btn g big" id="gGo">開始比賽</button></div><div class="seg"><button class="btn" id="gBack">回首頁</button></div>`;
+  $$('#gsetBody .seg[data-k] .btn').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;let v=b.dataset.v;if(k!=='range')v=+v;GCFG[k]=v;SFX.tap();$$('.btn',b.parentNode).forEach(x=>x.classList.toggle('sel',x===b))});
+  $('#gGo').onclick=()=>{if(!guard(400))return;closeOv();startGroup()};$('#gBack').onclick=()=>closeOv();
+  showOv('ovGroup');
+}
+function mkGroupQs(total){const rg={basic:[0,1,2],mid:[1,2,3,4],high:[3,4,5,6],all:[0,1,2,3,4,5,6]}[GCFG.range];const tiers=GCFG.range==='basic'?[1,2]:[2,3],out=[];let last=-1;
+  for(let i=0;i<total;i++){let qi=null;for(let t=0;t<10&&!qi;t++){let li;do{li=pick(rg)}while(li===last&&rg.length>1);const lv=LV[li],tier=pick(tiers),pool=lv.mk.filter(x=>x[0]===tier).map(x=>x[1]);const q=tryMake(pick(pool),SEEN);if(q&&q.type!=='match'){qi=q;last=li}}if(qi)out.push(qi)}
+  return out}
+function teamStrip(sc,cur){const n=GCFG.teams,el=$('#teams');el.classList.remove('hide');el.style.gridTemplateColumns=`repeat(${n},1fr)`;el.classList.toggle('compact',n>=3);
+  el.innerHTML=Array.from({length:n},(_,i)=>`<div class="team ${i===cur?'cur':''}" style="background:${TEAMS[i].c}"><span>${TEAMS[i].e}</span><b>${sc[i]}</b><div class="tw">${'<i></i>'.repeat(Math.min(sc[i],24))}</div></div>`).join('')}
+function startGroup(){const n=GCFG.teams,total=n*GCFG.rounds;RUNTOK++;RUN={kind:'group',score:Array(n).fill(0)};go('level');setHud('');
+  const qs=mkGroupQs(total);qs.forEach((q,i)=>{q.say=`輪到${TEAMS[i%n].n}。`+(q.say||q.stem)});teamStrip(RUN.score,0);
+  introCard('👥','小組競賽',`${n}隊，每隊${GCFG.rounds}題`,()=>{qmStart(qs,{host:$('#qwrap'),prog:$('#prog'),maxTries:1,
+    onShow:i=>{teamStrip(RUN.score,i%n);toast(`輪到 ${TEAMS[i%n].e}${TEAMS[i%n].n}`)},
+    onAnswer:first=>{const t=QM.idx%n;if(first){RUN.score[t]++;teamStrip(RUN.score,t);SFX.place()}},onEnd:()=>endGroup()})},`小組競賽開始！一共${n}隊，輪流答題，只有一次機會。`)}
+function endGroup(){const sc=RUN.score,mx=Math.max(...sc),win=sc.map((s,i)=>s===mx?i:-1).filter(i=>i>=0);fireworks();
+  const names=win.map(i=>TEAMS[i].n).join('和'),title=win.length===sc.length?'每一隊都一樣棒！':`${win.map(i=>TEAMS[i].e).join('')} ${names}　蘋果最多！`;
+  const extra=`<div class="teams" style="grid-template-columns:repeat(${sc.length===4?2:sc.length},1fr);width:100%">${sc.map((s,i)=>`<div class="team ${win.includes(i)?'cur':''}" style="background:${TEAMS[i].c}"><span>${TEAMS[i].e}</span><b>${s}</b><div class="tw">${'<i></i>'.repeat(Math.min(s,24))}</div></div>`).join('')}</div>`;
+  showResult({emoji:'🏆',title,sub:win.length===sc.length?'大家都很厲害，蘋果一樣多！':'大家都摘了好多蘋果，一起拍拍手！',stars:0,extra,say:(win.length===sc.length?'每一隊都一樣棒！':`${names}，摘了最多顆蘋果！`)+'大家都很棒，一起拍拍手！',
+    btns:[{t:'再比一次',cls:'y',fn:()=>openGroupSetup()},{t:'回首頁',cls:'g big',fn:()=>go('home')}]})}
+
+/* ================= 名師教室：分頁 ================= */
+const CLS={scene:0};
+function openClass(){go('class');CLS.scene=0;renderClass()}
+function renderClass(){spUnfreeze();$$('#clsTabs .btn').forEach((b,i)=>b.classList.toggle('sel',i===CLS.scene));lessonStop();TTS.stop();
+  const st=$('#clsStage');st.classList.remove('free');[clsLesson,clsFac,clsCom,clsTkw][CLS.scene](st)}
+function clsLesson(st){const steps=[],chaps=[];LESSON.forEach((c,n)=>{chaps.push({at:steps.length,name:c.name});c.steps.forEach((s,j)=>{if(j)return steps.push(s);
+    steps.push({name:s.name,f:S=>{S.stage(`<div class="chapcard"><small>第${n+1}段</small><b>${c.name}</b></div>`);S.sp([...(n===0?[{t:'歡迎來到名師教室。今天我們學九九乘法。'}]:[]),{t:`第${n+1}段，${c.name.replace(/[？?]$/,'')}。`,gap:1200}],()=>s.f(S))}})})});
+  st.innerHTML='<div class="lesbox"></div>';lessonStart($('.lesbox',st),{cls:true,watch:true,steps,chaps})}
+function clsRun(fig,sayId,eqId,t){eqLog($(eqId),null);speakSeq(t.items().map(x=>({t:x.t,gap:x.gap==null?800:x.gap,on:()=>{if(x.t)$(sayId).innerHTML=tokH(x.t);x.on&&x.on(fig,h=>eqLog($(eqId),h))}})))}
+/* 規律小幫手 */
+/* 乘法小幫手 */
+const MP2=[[2,4],[3,5],[4,6],[5,7],[6,4],[7,6],[8,3],[9,5],[6,8],[7,9]];
+function clsFac(st){st.classList.add('free');let i=0;
+  st.innerHTML=`<div class="crow"><div class="fig" id="fcFig"><div class="swap"></div></div><div class="cside"><div class="kbox" id="fcN"></div><div class="say" id="fcSay"></div><div class="teq" id="fcEq"></div><div class="cbtns three"><button class="btn g" id="fcV">一盤一盤</button><button class="btn b" id="fcE">跳著數</button><button class="btn" id="fcS">拆開來算</button><button class="btn y" id="fcNew">換一題</button></div></div></div>`;
+  const fig=$('#fcFig'),say=t=>{$('#fcSay').innerHTML=tokH(t);speakSeq([t])};
+  const load=()=>{const [a,b]=MP2[i];swapTo(fig,arrFig(a,b));$('#fcN').innerHTML=`<div><b>${a}×${b}</b></div>`;$('#fcEq').innerHTML='';say(`${a}×${b}。選一種方法，看看怎麼算。`)};
+  const run=t=>clsRun(fig,'#fcSay','#fcEq',t);
+  $('#fcV').onclick=()=>{if(!guard(500))return;TTS.stop();const [a,b]=MP2[i];run(teachGroup(a,b,{fr:FRUIT[i%6]}))};
+  $('#fcE').onclick=()=>{if(!guard(500))return;TTS.stop();const [a,b]=MP2[i];run(teachSkip(a,b))};
+  $('#fcS').onclick=()=>{if(!guard(500))return;TTS.stop();const [a,b]=MP2[i];run(teachFact(a,b))};
+  $('#fcNew').onclick=()=>{if(!guard(400))return;TTS.stop();i=(i+1)%MP2.length;SFX.tap();load()};
+  load()}
+/* 九九表 */
+function clsCom(st){st.classList.add('free');let row=2;
+  st.innerHTML=`<div class="crow"><div class="fig" id="cmFig"><div class="swap"></div></div><div class="cside"><div class="kbox" id="cmN"></div><div class="say" id="cmSay"></div><div class="teq" id="cmEq"></div><div class="cbtns three">${[2,3,4,5,6,7,8,9].map(n=>`<button class="btn" data-n="${n}">${n}的乘法</button>`).join('')}</div></div></div>`;
+  const fig=$('#cmFig');
+  const show=n=>{row=n;swapTo(fig,tableFig({known:(a,b)=>a===n,hl:(a,b)=>a===n?1:0}));$('#cmN').innerHTML=`<div><b>${n}的乘法</b></div>`;const seq=Array.from({length:9},(_,i)=>n*(i+1));$('#cmEq').innerHTML=esc(seq.join('、'));$('#cmSay').innerHTML=tokH(`${n}的乘法：${seq.join('、')}。`);
+    speakSeq(seq.map((v,i)=>({t:`${n}乘以${i+1}，等於${v}。`,gap:300})))};
+  $$('[data-n]',st).forEach(b=>b.onclick=()=>{if(!guard(400))return;TTS.stop();SFX.tap();show(+b.dataset.n)});
+  swapTo(fig,tableFig({known:(a,b)=>a<=b,hl:(a,b)=>a===b?2:0}));$('#cmSay').innerHTML=tokH('點一個按鈕，聽聽那一排的乘法。');speakSeq(['點一個按鈕，聽聽那一排的乘法。'])}
+const TKW=[
+ {k:'乘法',g:'一樣多的合起來',c:'o',m:KEYS.mean+'。',e:'每盤3顆，4盤：3×4＝12。',p:()=>'3×4＝12'},
+ {k:'連加',g:'一樣的數一直加',c:'o',m:KEYS.add+'。',e:'2＋2＋2＝2×3。',p:()=>'2＋2＋2'},
+ {k:'跳著數',g:'每次跳一樣多',c:'a',m:KEYS.skip+'。',e:'5、10、15、20：5×4＝20。',p:()=>'5、10、15'},
+ {k:'交換',g:'倒過來一樣多',c:'a',m:KEYS.swap+'。',e:'3×4＝4×3＝12。',p:()=>'3×4＝4×3'},
+ {k:'多1組',g:'再加一次',c:'s',m:KEYS.more+'。',e:'7×3＝21，7×4＝21＋7＝28。',p:()=>'21＋7'},
+ {k:'拆開來算',g:'用會的算不會的',c:'s',m:'不會的乘法，拆成會的乘法再加起來。',e:'7×6＝5×6＋2×6＝30＋12＝42。',p:()=>'30＋12'},
+ {k:'雙倍',g:'2倍',c:'p',m:'雙倍就是2倍，一個數字加兩次。4的乘法是2的乘法的雙倍。',e:'2×6＝12，4×6＝24。',p:()=>'12＋12'},
+ {k:'九九表',g:'81個乘法',c:'t',m:'九九表把1到9的乘法排在一起，只要記一半。',e:'第3排第4格是3×4＝12。',p:()=>'3×4'}
+];
+function clsTkw(st){
+  st.innerHTML=`<div class="tkwrap"><div class="tksay" id="tkSay">點一個關鍵字，聽聽它的意思。</div><div class="tkshow"><div class="tkg">${TKW.map((x,i)=>`<button class="tkc tk-${x.c}" data-i="${i}"><b>${esc(x.k)}</b><small>${esc(x.g)}</small></button>`).join('')}</div></div><div class="tkex"><div class="tkpic" id="tkPic">👆</div><div class="tktx" id="tkTx">題目裡的關鍵字，會告訴我們要怎麼想。</div></div><div class="clsbar2"></div></div>`;
+  $$('.tkc',st).forEach(b=>b.onclick=()=>{if(!guard(300))return;const x=TKW[+b.dataset.i];$$('.tkc',st).forEach(y=>y.classList.toggle('sel',y===b));SFX.tap();
+    $('#tkSay').innerHTML=tokH(x.m);$('#tkPic').innerHTML=`<span>${FRH(esc(x.p()))}</span>`;$('#tkTx').innerHTML='例：'+tokH(x.e).split(esc(x.k)).join(`<mark>${esc(x.k)}</mark>`);speakSeq([x.m,'例如：'+x.e])});
+  speakSeq(['關鍵字。點一個關鍵字，聽聽看它的意思。']);
+}
+/* 圖太大時自動縮小 */
+function fitSwaps(){document.querySelectorAll('.swap').forEach(sw=>{const c=sw.firstElementChild;if(!c||c.tagName.toLowerCase()==='svg'||c.matches('.vw,.vq'))return;
+  c.style.transform='';const H=sw.clientHeight,W=sw.clientWidth;if(!H||!W)return;const s=Math.min(1,H/c.scrollHeight,W/c.scrollWidth);if(s<1){c.style.transform=`scale(${(s*.96).toFixed(3)})`;c.style.transformOrigin='center center'}})}
+(function(){let q=0;const go=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fitSwaps()})};try{new MutationObserver(go).observe(document.getElementById('app'),{childList:true,subtree:true})}catch(e){}window.addEventListener('resize',go)})();
+
+/* ---------- 設定 / 暫停 ---------- */
+function speedSeg(){const k=spIdx();return `<div class="seg" id="spSeg">${[0,4,8,12,15,19].map(i=>`<button class="btn ${Math.abs(S.rate-SPD[i])<.01?'sel':''}" data-v="${SPD[i]}">${spdName(SPD[i])}${i===0?'':' '+(i+1)}</button>`).join('')}</div>`}
+function bindSpeed(){$$('#spSeg .btn').forEach(b=>b.onclick=()=>{spSet(SPD.findIndex(v=>Math.abs(v-+b.dataset.v)<.01))})}
+function openSettings(){
+  $('#setBody').innerHTML=`<h2>⚙ 設定</h2><div class="row"><span>聲音</span><button class="btn vbtn"></button></div><div class="row"><span>說話速度</span></div>${speedSeg()}
+   <div class="row"><span>每一層幾題？</span></div><div class="seg" id="cntSeg">${[4,6,8].map(n=>`<button class="btn ${S.count===n?'sel':''}" data-v="${n}">${n}題</button>`).join('')}</div>
+   <div class="row"><span>樓層鎖（老師用）</span></div><div class="seg" id="lockSeg"><button class="btn ${!S.unlockAll?'sel':''}" data-v="0">一層一層</button><button class="btn ${S.unlockAll?'sel':''}" data-v="1">全部打開</button></div>
+   <div class="row"><span>點數（老師用）</span><button class="btn r" id="ptReset">點數歸零</button></div>
+   <button class="btn g big" id="setOk">好了</button>`;
+  syncVoice();bindSpeed();$$('#setBody .vbtn').forEach(b=>b.onclick=toggleVoice);
+  $$('#cntSeg .btn').forEach(b=>b.onclick=()=>{S.count=+b.dataset.v;$$('#cntSeg .btn').forEach(x=>x.classList.toggle('sel',x===b));SFX.tap()});
+  $$('#lockSeg .btn').forEach(b=>b.onclick=()=>{S.unlockAll=b.dataset.v==='1';$$('#lockSeg .btn').forEach(x=>x.classList.toggle('sel',x===b));SFX.tap()});
+  $('#ptReset').onclick=()=>{if(!guard(400))return;const b=$('#ptReset');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='再按一次，確定歸零';speakSeq(['再按一次，點數和買到的寶物都會清掉。']);return}PT.d.pts=0;PT.d.own=[];PT.d.wear=null;ptSave();ptRefresh();b.textContent='已經歸零';speakSeq(['點數已經歸零。'])};
+  $('#setOk').onclick=()=>{closeOv();renderHome()};showOv('ovSet');
+}
+function pauseGame(){if(CLK.paused)return;setPaused(true);
+  $('#pauseBody').innerHTML=`<h2>⏸ 暫停中</h2><div class="row"><span>聲音</span><button class="btn vbtn"></button></div><div class="row"><span>說話速度</span></div>${speedSeg()}<button class="btn g big" id="pgOn">繼續玩</button>`;
+  syncVoice();bindSpeed();$$('#pauseBody .vbtn').forEach(b=>b.onclick=toggleVoice);$('#pgOn').onclick=resumeGame;showOv('ovPause')}
+function resumeGame(){closeOv();setPaused(false);RUN&&RUN.resume&&RUN.resume();qmResume()}
+function askExit(){if(CLK.paused&&!SP.frz)return;spUnfreeze();setPaused(true);
+  $('#exitBody').innerHTML=`<h2>要回首頁嗎？</h2><div class="sub" style="text-align:center">這一層還沒玩完喔。</div><button class="btn g big" id="exStay">繼續玩</button><button class="btn r" id="exGo">回首頁</button>`;
+  $('#exStay').onclick=resumeGame;$('#exGo').onclick=()=>{closeOv();setPaused(false);RUNTOK++;clearLater();TTS.stop();QM.gen++;closeTeach();go('home')};showOv('ovExit')}
+
+/* ================= 點數、角色、獎勵商店（和其他數學遊戲共用點數） ================= */
+const PT={key:'math56-points-v2',d:{pts:0,ch:null,name:'',own:[],wear:null},round:0,combo:0,asked:false};
+try{const s=_store&&_store.getItem(PT.key);if(s)Object.assign(PT.d,JSON.parse(s))}catch(e){}
+function ptSave(){try{_store&&_store.setItem(PT.key,JSON.stringify(PT.d))}catch(e){}}
+const PT_CHARS=[['🐶','小狗'],['🐱','小貓'],['🐰','小兔子'],['🐼','熊貓'],['🦊','狐狸'],['🐸','青蛙'],['🐯','小老虎'],['🐧','企鵝'],['🦄','獨角獸'],['🐲','小龍'],['🐵','小猴子'],['🐨','無尾熊']];
+const PT_SHOP=[['🎈','氣球',30],['⭐','星星',30],['⚽','足球',40],['🍦','冰淇淋',40],['🎀','蝴蝶結',60],['🎩','魔術帽',60],['🕶️','墨鏡',80],['🧸','小熊',100],['🌈','彩虹',120],['🚲','腳踏車',150],['👑','皇冠',200],['🏆','大獎盃',300]];
+const chE=()=>PT.d.ch||'🙂',chN=()=>{const c=PT_CHARS.find(x=>x[0]===PT.d.ch);return PT.d.name||(c?c[1]:'小朋友')},wearE=()=>PT.d.wear||'';
+const avHTML=cls=>`<span class="av ${cls||''}"><span class="av-c">${chE()}</span>${wearE()?`<span class="av-w">${wearE()}</span>`:''}</span>`;
+function ptRefresh(){const hc=$('#ptChip');if(hc)hc.innerHTML=`${avHTML()}<span class="pc-n">${esc(chN())}</span><span class="pc-p">⭐ ${PT.d.pts}</span>`;const lb=$('#avBox');if(lb)lb.innerHTML=`${avHTML()}<b>⭐${PT.d.pts}</b>`}
+function ptAdd(n,why){if(!n)return;PT.d.pts+=n;PT.round+=n;ptSave();ptRefresh();const lb=$('#avBox');
+  if(lb&&CURSCR==='level'){const av=lb.querySelector('.av');if(av){av.classList.remove('jump');void av.offsetWidth;av.classList.add('jump')}const f=document.createElement('span');f.className='ptfly';f.textContent=`+${n}`+(why?` ${why}`:'');lb.appendChild(f);setTimeout(()=>f.remove(),1300)}}
+{const _qs=qmStart;qmStart=function(qs,cfg){const o=cfg.onAnswer;cfg.onAnswer=(first,q,rev)=>{o&&o(first,q,rev);if(RUN&&RUN.kind==='group')return;if(first){PT.combo++;ptAdd(10);if(PT.combo>=3&&PT.combo%3===0)later(()=>ptAdd(5,'連續答對'),500)}else{PT.combo=0;if(!rev)ptAdd(5)}};return _qs(qs,cfg)}}
+{const _ls=levelScreen;levelScreen=function(){PT.round=0;PT.combo=0;const r=_ls();ptRefresh();return r}}
+{const _ef=endFloor;endFloor=function(lv,res){ptAdd(20+calcStars(res)*10);return _ef(lv,res)}}
+{const _eb=endBoss;endBoss=function(res){if(RUN&&RUN.hit>=Math.ceil(RUN.max*.6))ptAdd(100);return _eb(res)}}
+{const _ed=endDaily;endDaily=function(first,ds){ptAdd(first?30:10);return _ed(first,ds)}}
+{const _sr=showResult;showResult=function(o){if(PT.round>0&&RUN&&RUN.kind!=='group'){const n=PT.round;o=Object.assign({},o,{extra:(o.extra||'')+`<div class="ptgain">${avHTML('big')}<div><div class="pg-t">這一回得到</div><div class="pg-n">⭐ <span id="pgN">0</span> 點</div><div class="pg-s">一共有 ${PT.d.pts} 點</div></div></div>`,say:(o.say||'')+`這一回得到${n}點。`});
+  later(()=>{const e=$('#pgN');if(!e)return;let v=0;const step=Math.max(1,Math.round(n/20)),t=setInterval(()=>{v=Math.min(n,v+step);e.textContent=v;SFX.tap();if(v>=n)clearInterval(t)},50)},500)}PT.round=0;return _sr(o)}}
+{const _go=go;go=function(id){const r=_go(id);if(id==='home'){ptRefresh();if(!PT.d.ch&&!PT.asked){PT.asked=true;waitQuiet(()=>{if(CURSCR==='home'&&!document.querySelector('.ov.on'))openChar(true);else PT.asked=false})}}return r}}
+function waitQuiet(cb){let quiet=0;const t0=Date.now();const busy=()=>{try{return S.voice&&TTS.ok&&(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){return false}};
+  const tick=()=>{if(CURSCR!=='home'){PT.asked=false;return}if(CLK.paused){setTimeout(tick,400);return}quiet=busy()?0:quiet+400;if(quiet>=1600&&Date.now()-t0>=(S.voice?2500:3000))return cb();if(Date.now()-t0>30000)return cb();setTimeout(tick,400)};setTimeout(tick,800)}
+function ptOv(){let ov=$('#ovPt');if(!ov){ov=document.createElement('div');ov.className='ov';ov.id='ovPt';ov.innerHTML='<div class="panel ptpanel"></div>';$('#app').appendChild(ov)}return ov}
+function openChar(first){const ov=ptOv(),p=ov.firstChild;
+  p.innerHTML=`<h2>${first?'選一個你喜歡的角色':'我的角色'}</h2><div class="ptabs"><button class="btn sel" data-t="c">選角色</button><button class="btn" data-t="s">獎勵商店</button><button class="btn" data-t="b">我的寶物</button></div><div class="ptbody"></div><button class="btn g big" id="ptOk">好了</button>`;
+  const body=p.querySelector('.ptbody');
+  const tab=t=>{p.querySelectorAll('.ptabs .btn').forEach(b=>b.classList.toggle('sel',b.dataset.t===t));
+    if(t==='c'){body.innerHTML=`<div class="chgrid">${PT_CHARS.map(c=>`<button class="chb ${PT.d.ch===c[0]?'sel':''}" data-c="${c[0]}"><span>${c[0]}</span><small>${c[1]}</small></button>`).join('')}</div><div class="row nmrow"><span>名字（可以不填）</span><input id="ptName" maxlength="6" value="${esc(PT.d.name)}" placeholder="打你的名字"></div>`;
+      body.querySelectorAll('.chb').forEach(b=>b.onclick=()=>{PT.d.ch=b.dataset.c;ptSave();ptRefresh();body.querySelectorAll('.chb').forEach(x=>x.classList.toggle('sel',x===b));SFX.ok();const c=PT_CHARS.find(x=>x[0]===PT.d.ch);speakSeq([`你選了${c[1]}。`])});
+      const ni=body.querySelector('#ptName');ni.oninput=()=>{PT.d.name=ni.value.trim().slice(0,6);ptSave();ptRefresh()}}
+    else if(t==='s'){body.innerHTML=`<div class="ptnow">${avHTML('big')}<b>⭐ ${PT.d.pts} 點</b></div><div class="shopg">${PT_SHOP.map(s=>{const own=PT.d.own.includes(s[0]);return `<button class="shb ${own?'own':''}" data-e="${s[0]}"><span>${s[0]}</span><small>${s[1]}</small><em>${own?'已經有了':'⭐'+s[2]}</em></button>`}).join('')}</div>`;
+      body.querySelectorAll('.shb').forEach(b=>b.onclick=()=>{if(!guard(300))return;const s=PT_SHOP.find(x=>x[0]===b.dataset.e);
+        if(PT.d.own.includes(s[0])){PT.d.wear=s[0];ptSave();ptRefresh();SFX.swap();speakSeq([`${chN()}帶上了${s[1]}。`]);tab('s');return}
+        if(PT.d.pts<s[2]){SFX.bad();speakSeq([`${s[1]}要${s[2]}點，還差${s[2]-PT.d.pts}點。多答對幾題就可以買了！`]);b.classList.remove('no');void b.offsetWidth;b.classList.add('no');return}
+        PT.d.pts-=s[2];PT.d.own.push(s[0]);PT.d.wear=s[0];ptSave();ptRefresh();SFX.fanfare();confetti(24,[s[0],'✨','⭐']);speakSeq([`買到了${s[1]}！${chN()}帶上了${s[1]}。`]);tab('s')})}
+    else{body.innerHTML=PT.d.own.length?`<div class="sub" style="text-align:center">點一下，讓角色帶上這個寶物</div><div class="shopg">${PT.d.own.map(e=>{const s=PT_SHOP.find(x=>x[0]===e)||[e,''];return `<button class="shb ${PT.d.wear===e?'sel':''}" data-e="${e}"><span>${e}</span><small>${s[1]}</small></button>`}).join('')}<button class="shb" data-e=""><span>🚫</span><small>不帶</small></button></div>`:`<div class="ptempty">還沒有寶物。<br>答對題目得到點數，就可以到「獎勵商店」買喔！</div>`;
+      body.querySelectorAll('.shb').forEach(b=>b.onclick=()=>{PT.d.wear=b.dataset.e||null;ptSave();ptRefresh();SFX.tap();tab('b')})}};
+  p.querySelectorAll('.ptabs .btn').forEach(b=>b.onclick=()=>{SFX.tap();tab(b.dataset.t);speakSeq([b.dataset.t==='c'?'選一個你喜歡的角色。':b.dataset.t==='s'?`你有${PT.d.pts}點。點一個寶物，就可以用點數買。`:'這些是你買到的寶物。'])});
+  p.querySelector('#ptOk').onclick=()=>{if(!PT.d.ch){PT.d.ch=PT_CHARS[0][0];ptSave()}ptRefresh();TTS.stop();ov.classList.remove('on')};
+  tab('c');ov.classList.add('on');speakSeq([first?'選一個你喜歡的角色。答對題目，可以得到點數，再到獎勵商店買寶物喔！':'選角色，或用點數買寶物。'])}
+
+/* ---------- 初始化 ---------- */
+function init(){
+  initCover();
+  $$('.vbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleVoice()});syncVoice();
+  $('#dkClass').onclick=()=>{if(guard(350))openClass()};$('#dkGroup').onclick=()=>{if(guard(350))openGroupSetup()};
+  $('#dkDaily').onclick=()=>{if(guard(350))startDaily()};$('#dkSet').onclick=()=>{if(guard(350))openSettings()};
+  $('#lvHome').onclick=()=>{if(guard(300))askExit()};$('#lvPause').onclick=()=>{if(guard(300))pauseGame()};
+  $('#lvListen').onclick=()=>{if(!guard(300)||CLK.paused)return;if(!qmSkip()&&QM.ctx&&CURSCR==='level'&&$('#qwrap .stem'))qmReplay()};
+  $('#clsHome').onclick=()=>{TTS.stop();go('home')};
+  $$('#clsTabs .btn').forEach((b,i)=>b.onclick=()=>{CLS.scene=i;TTS.stop();SFX.tap();renderClass()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(CURSCR==='level'&&!CLK.paused&&!$('#ovTeach').classList.contains('on'))pauseGame();else TTS.stop()}});
+  const sp=$('#home .bar .sp');if(sp)sp.insertAdjacentHTML('afterend','<button class="btn ptchip" id="ptChip"></button>');const chip=$('#ptChip');if(chip)chip.onclick=()=>{if(guard(350))openChar(false)};
+  const row=$('#level .row2');if(row)row.insertAdjacentHTML('afterbegin','<div id="avBox"></div>');ptRefresh();
+  window.__M99={S,go,startFloor,startBoss,startDaily,startGroup,GCFG,QM,LV,buildQs,buildBoss,CLK,RUN:()=>RUN,openClass,openSettings,tryMake,LESSON,CLS,renderClass};
+  go('cover');
+}
+init();
+</script>
+</body>
+</html>

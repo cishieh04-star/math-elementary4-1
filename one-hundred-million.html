@@ -838,14 +838,14 @@ svg.pie .knife text{font-size:32px}
  <section class="scr on" id="cover">
   <button class="btn vbtn vb"></button>
   <div class="cloud" style="top:6%">☁️</div><div class="cloud" style="top:22%;animation-delay:-18s">🌳</div>
-  <div class="big-city">🎈🐰🎠</div>
+  <div class="big-city">🏅🏆⭐</div>
   <h1>大數<br>城市</h1>
   <div class="sub">四年級數學　一億以內的數</div>
   <div class="hint">點一下開始</div>
  </section>
  <section class="scr" id="home">
-  <div class="bar"><div><div class="ttl">🏙️ 大數城市</div><div class="sub" id="homeSub">一關一關拿氣球</div></div><span class="sp"></span><button class="btn vbtn"></button></div>
-  <div id="bldg"><div class="roof" id="roof">🎈</div><div class="tower" id="tower"></div><div class="ground"></div></div>
+  <div class="bar"><div><div class="ttl">🏙️ 大數城市</div><div class="sub" id="homeSub">一關一關拿獎章</div></div><span class="sp"></span><button class="btn vbtn"></button></div>
+  <div id="bldg"><div class="roof" id="roof">🏅</div><div class="tower" id="tower"></div><div class="ground"></div></div>
   <div class="dock">
    <button class="btn" id="dkClass"><span>👩‍🏫</span>名師教室</button>
    <button class="btn" id="dkGroup"><span>👥</span>小組競賽</button>
@@ -1063,7 +1063,7 @@ const SFX={
 
 /* ===== 畫面特效 ===== */
 function confetti(n,em){
-  n=n||22;em=em||['🎈','🐰','⭐','✨','🍎','🐥','🌟'];
+  n=n||22;em=em||['🏅','🏆','⭐','✨','🍎','🐥','🌟'];
   for(let i=0;i<n;i++){const s=document.createElement('span');s.className='confe';s.textContent=pick(em);s.style.left=Math.random()*96+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.animationDuration=1.8+Math.random()*1.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}
 }
 function toast(t){const d=document.createElement('div');d.className='toast';d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
@@ -1246,7 +1246,7 @@ function groupFig(A,B,d,st,o={}){const W=520,x0=30,y0=34,h=56,cw=W/B;let s='';
   return SVG(W+60,y0+h+(st>=1?38:14),s)}
 
 /* ================= 數數樂園：圖 ================= */
-const ITEMS=[['🍎','蘋果','個'],['🐟','小魚','條'],['🐰','兔子','隻'],['⭐','星星','顆'],['🎈','氣球','個'],['🐥','小雞','隻'],['🍌','香蕉','根'],['🌸','花','朵'],['🚗','汽車','輛'],['🥕','胡蘿蔔','根']];
+const ITEMS=[['🍎','蘋果','個'],['🐟','小魚','條'],['🏆','兔子','隻'],['⭐','星星','顆'],['🏅','獎章','個'],['🐥','小雞','隻'],['🍌','香蕉','根'],['🌸','花','朵'],['🚗','汽車','輛'],['🥕','胡蘿蔔','根']];
 const ZH=['零','一','二','三','四','五','六','七','八','九','十'];
 /* n個東西排一排（最多兩排），k：已經數到第幾個 */
 function objFig(n,it,o={}){const W=600,per=n>5?5:n,rows=Math.ceil(n/5)||1,cs=Math.min(96,(W-40)/Math.max(per,1)),k=o.k==null?0:o.k,H=rows*(cs+28)+46;let s='';
@@ -1409,7 +1409,7 @@ function exchFig(A,B,o={}){const W=600,rows=L=>Math.ceil(L.length/5),R=Math.max(
   const row=(L,x0,x1)=>{const per=Math.min(5,L.length),cw=(x1-x0)/5;return L.map((v,i)=>coinSVG(v,x0+(x1-x0-per*cw)/2+(i%5)*cw+cw/2,40+Math.floor(i/5)*64+(R-rows(L))*32)).join('')};
   let s=row(A,10,280)+T(300,8+R*32,'＝',{fs:34,col:'#e8590c'})+row(B,320,590);
   s+=T(W/2,H-12,o.lab||`${A.length}個${A[0]}元 ＝ ${B.length}個${B[0]}元`,{fs:17,col:'#1864ab'});return SVG(W,H,s)}
-const SHOP=[['🍬','糖果'],['🍪','餅乾'],['🧃','果汁'],['✏️','鉛筆'],['🧸','小熊'],['🍎','蘋果'],['📒','筆記本'],['🎈','氣球']];
+const SHOP=[['🍬','糖果'],['🍪','餅乾'],['🧃','果汁'],['✏️','鉛筆'],['🧸','小熊'],['🍎','蘋果'],['📒','筆記本'],['🏅','獎章']];
 function shopFig(items,o={}){const W=600,n=items.length,cw=W/n;let s='';
   items.forEach(([it,p],i)=>{const x=cw*i+cw/2;s+=`<rect x="${f1(x-70)}" y="10" width="140" height="120" rx="16" fill="#fff9db" stroke="#f08c00" stroke-width="2.5"/>`+`<text x="${f1(x)}" y="52" font-size="44" text-anchor="middle" dominant-baseline="central">${it[0]}</text>`+T(x,94,it[1],{fs:17,col:'#495057'})+T(x,118,`${p}元`,{fs:19,col:'#c2255c'})});
   if(o.lab)s+=T(W/2,156,o.lab,{fs:16,col:'#1864ab'});return SVG(W,o.lab?170:140,s)}
@@ -1865,7 +1865,7 @@ function bossTreasure(){return EXB[0]()}
 const SC={};['cover','home','level','class','result'].forEach(id=>SC[id]=$('#'+id));
 let CURSCR='cover',RUN=null,RUNTOK=0;
 const SEEN=new Set();
-const BOSS={id:LV.length+1,ic:'👑',name:'氣球大遊行',sub:'答對題目，帶領大遊行'};
+const BOSS={id:LV.length+1,ic:'👑',name:'終極挑戰',sub:'答對題目，完成終極挑戰'};
 const ALLLV=LV.concat([BOSS]);
 function go(id){
   if(id!=='class'&&CURSCR==='class')spUnfreeze();
@@ -1879,10 +1879,10 @@ function syncVoice(){$$('.vbtn').forEach(b=>b.textContent=S.voice?'🔊 聲音�
 function toggleVoice(){S.voice=!S.voice;syncVoice();if(!S.voice)TTS.stop();else speakSeq(['聲音開了'])}
 const USED={};
 function fresh(key,list){const u=USED[key]=USED[key]||[];let c=list.filter(x=>!u.includes(x));if(!c.length){USED[key]=[];c=list}const v=pick(c);USED[key].push(v);return v}
-const PRAISE3=['哇，又多一顆氣球！','你是大數小市長！','四位一節，讀得好清楚！','中間的0沒有漏掉！','往後數，一下就找到！'];
+const PRAISE3=['哇，又得到一枚獎章！','你是大數小市長！','四位一節，讀得好清楚！','中間的0沒有漏掉！','往後數，一下就找到！'];
 const PRAISE2=['很不錯，這一關完成了！再玩一次會更熟。','差一點點就全對，好棒！','做得很穩，再練習一下會更厲害。'];
 const PRAISE1=['這一關完成了！慢慢來，按「教我想一想」會更清楚。','你很努力！再玩一次會更熟喔。','有些題目比較難，去名師教室看看，再來挑戰。'];
-function fireworks(){SFX.fire();confetti(46,['🎆','🎇','✨','⭐','🎉']);later(()=>{SFX.clap();confetti(40,['🎊','🎈','🐰','⭐','✨'])},900);later(()=>{SFX.fire();confetti(30,['🎆','✨','🎇'])},1900)}
+function fireworks(){SFX.fire();confetti(46,['🎆','🎇','✨','⭐','🎉']);later(()=>{SFX.clap();confetti(40,['🎊','🏅','🏆','⭐','✨'])},900);later(()=>{SFX.fire();confetti(30,['🎆','✨','🎇'])},1900)}
 const starsTxt=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
 
 /* ---------- 封面 ---------- */
@@ -1897,8 +1897,8 @@ function renderHome(){
   for(let id=BOSS.id;id>=1;id--){const lv=ALLLV[id-1],done=!!S.done[id],isNext=id===nx,locked=!S.unlockAll&&!done&&!isNext&&id>nx&&nx!==0;
     const st=done?starsTxt(S.stars[id]||1):locked?'🔒':'▶';
     h+=`<button class="floor ${done?'done':''} ${isNext?'next':''} ${id===BOSS.id?'boss':''} ${locked?'lock':''}" data-id="${id}"><span class="no">${id===BOSS.id?'賽':id}</span><span class="ic">${lv.ic}</span><span class="nm">${lv.name}<small>${lv.sub}</small></span><span class="st">${st}</span></button>`}
-  $('#tower').innerHTML=h;$('#roof').textContent=all?'🎈👑🎈':'🎈';
-  const n=Object.keys(S.done).length;$('#homeSub').textContent=n?`已經拿到 ${n} 顆氣球`:'一關一關拿氣球';
+  $('#tower').innerHTML=h;$('#roof').textContent=all?'🏅👑🏅':'🏅';
+  const n=Object.keys(S.done).length;$('#homeSub').textContent=n?`已經拿到 ${n} 枚獎章`:'一關一關拿獎章';
   $$('#tower .floor').forEach(b=>b.onclick=()=>{if(!guard(350))return;const id=+b.dataset.id;
     if(b.classList.contains('lock')){SFX.bad();toast('先完成前面的關卡喔');speakSeq(['先完成前面的關卡喔']);return}startFloor(id)});
 }
@@ -1918,7 +1918,7 @@ function levelScreen(){$('#teams').classList.add('hide');$('#teams').innerHTML='
 function startFloor(id){
   if(id===BOSS.id)return startBoss();
   const lv=LV[id-1];RUNTOK++;RUN={kind:'level',lv,bricks:0};
-  levelScreen();setHud('🎈 0');
+  levelScreen();setHud('🏅 0');
   introCard(lv.ic,`第${lv.id}層　${lv.name}`,lv.sub,()=>{
     const lk=[].concat(lv.les||[]).join('+');if(lk&&!S.lesSeen[lk]){S.lesSeen[lk]=1;return startLesson(()=>startQs(lv),lv.les)}
     startQs(lv)},`第${lv.id}層，${lv.name}。${lv.sub}`);
@@ -1926,28 +1926,28 @@ function startFloor(id){
 function startLesson(done,k){const tok=RUNTOK,steps=[].concat(...[].concat(k).map(x=>LESK[x].steps));
   lessonStart($('#qwrap'),{steps,onDone:()=>{if(tok!==RUNTOK)return;lessonStop();spUnfreeze();RUN&&(RUN.resume=null);done()}});$('#prog').innerHTML=''}
 function startQs(lv){const qs=mkQs(lv);
-  qmStart(qs,{host:$('#qwrap'),prog:$('#prog'),maxTries:2,onAnswer:first=>{if(first){RUN.bricks++;setHud(`<span class="bump">🎈 ${RUN.bricks}</span>`)}},onEnd:res=>endFloor(lv,res)})}
+  qmStart(qs,{host:$('#qwrap'),prog:$('#prog'),maxTries:2,onAnswer:first=>{if(first){RUN.bricks++;setHud(`<span class="bump">🏅 ${RUN.bricks}</span>`)}},onEnd:res=>endFloor(lv,res)})}
 function calcStars(res){const n=res.length,c=res.filter(Boolean).length;return c>=n-1?3:c>=Math.ceil(n/2)?2:1}
 function endFloor(lv,res){
   const stars=calcStars(res);S.done[lv.id]=true;S.stars[lv.id]=Math.max(S.stars[lv.id]||0,stars);
   SFX.floor();confetti(30);
   const praise=fresh('floor'+stars,stars===3?PRAISE3:stars===2?PRAISE2:PRAISE1),next=lv.id<LV.length?lv.id+1:BOSS.id;
   showResult({emoji:lv.ic,title:`第${lv.id}關完成！`,sub:praise,stars,pile:lv.id,say:`第${lv.id}關完成！${praise}`,
-    btns:[{t:next===BOSS.id?'去氣球大遊行':'去下一關',cls:'g big',fn:()=>startFloor(next)},{t:'再玩一次',cls:'y',fn:()=>startFloor(lv.id)},{t:'回首頁',cls:'',fn:()=>go('home')}]});
+    btns:[{t:next===BOSS.id?'去終極挑戰':'去下一關',cls:'g big',fn:()=>startFloor(next)},{t:'再玩一次',cls:'y',fn:()=>startFloor(lv.id)},{t:'回首頁',cls:'',fn:()=>go('home')}]});
 }
 /* ---------- 魔王關 ---------- */
-function bossHud(hp,max){return '<span class="hp">'+Array.from({length:max},(_,i)=>i<hp?'🎈':'🤍').join('')+'</span>'}
+function bossHud(hp,max){return '<span class="hp">'+Array.from({length:max},(_,i)=>i<hp?'🏅':'🤍').join('')+'</span>'}
 function startBoss(){
   RUNTOK++;RUN={kind:'boss',hp:9,max:9,hit:0};levelScreen();setHud(bossHud(9,9));
-  introCard('👑','氣球大遊行開始！','答對評審的題目，拿到冠軍',()=>{
+  introCard('👑','終極挑戰開始！','答對評審的題目，拿到冠軍',()=>{
     const qs=mkBoss();RUN.max=qs.length;RUN.hp=qs.length;setHud(bossHud(RUN.hp,RUN.max));
     qmStart(qs,{host:$('#qwrap'),prog:$('#prog'),maxTries:2,onAnswer:(first,q,rev)=>{if(!rev){RUN.hp--;RUN.hit++;setHud(bossHud(RUN.hp,RUN.max));SFX.fire();toast(fresh('hit',['答對了！','漂亮！','評審點點頭！','好厲害！']))}else toast('評審搖搖頭，再想想')},onEnd:res=>endBoss(res)});
-  },'氣球大遊行開始了！答對題目，就能帶領大遊行！');
+  },'終極挑戰開始了！答對題目，就能拿到最多獎章！');
 }
 function endBoss(res){
   const need=Math.ceil(RUN.max*.6),won=RUN.hit>=need;
   if(won){S.done[BOSS.id]=true;S.stars[BOSS.id]=Math.max(S.stars[BOSS.id]||0,RUN.hit>=RUN.max-1?3:RUN.hit>=Math.ceil(RUN.max*.8)?2:1);fireworks();
-    showResult({emoji:'🏆',title:'大遊行成功！',sub:'你是大數小博士！',stars:S.stars[BOSS.id],pile:BOSS.id,say:'恭喜你！大遊行成功！你是大數小博士！',btns:[{t:'再挑戰一次',cls:'y',fn:()=>startBoss()},{t:'回首頁',cls:'g big',fn:()=>go('home')}]})}
+    showResult({emoji:'🏆',title:'終極挑戰成功！',sub:'你是大數小博士！',stars:S.stars[BOSS.id],pile:BOSS.id,say:'恭喜你！終極挑戰成功！你是大數小博士！',btns:[{t:'再挑戰一次',cls:'y',fn:()=>startBoss()},{t:'回首頁',cls:'g big',fn:()=>go('home')}]})}
   else{SFX.swap();showResult({emoji:'👑',title:'差一點就拿到冠軍…',sub:`答對了 ${RUN.hit} 題，再多答對一點，就能拿到冠軍！`,stars:0,say:'差一點就拿到冠軍了。再試一次，一定可以！',btns:[{t:'再挑戰一次',cls:'g big',fn:()=>startBoss()},{t:'回首頁',cls:'',fn:()=>go('home')}]})}
 }
 /* ---------- 今日挑戰 ---------- */
@@ -1976,7 +1976,7 @@ const TEAMS=[{n:'紅隊',c:'#ffb3b3',e:'🔴'},{n:'藍隊',c:'#a9d3ff',e:'🔵'}
 const GCFG={teams:2,rounds:3,range:'all'};
 function openGroupSetup(){
   const seg=(key,items)=>`<div class="seg" data-k="${key}">${items.map(([v,t])=>`<button class="btn ${GCFG[key]===v?'sel':''}" data-v="${v}">${t}</button>`).join('')}</div>`;
-  $('#gsetBody').innerHTML=`<h2>👥 小組競賽</h2><div class="sub" style="text-align:center">輪流答題，一次定勝負。答對的隊伍，得到一顆氣球。</div>
+  $('#gsetBody').innerHTML=`<h2>👥 小組競賽</h2><div class="sub" style="text-align:center">輪流答題，一次定勝負。答對的隊伍，得到一枚獎章。</div>
    <div class="row"><span>幾隊？</span></div>${seg('teams',[[2,'2隊'],[3,'3隊'],[4,'4隊']])}
    <div class="row"><span>每隊幾題？</span></div>${seg('rounds',[[3,'3題'],[4,'4題'],[5,'5題']])}
    <div class="row"><span>題目範圍</span></div>${seg('range',[['basic','基礎'],['mid','中級'],['high','進階'],['all','全部']])}
@@ -1996,9 +1996,9 @@ function startGroup(){const n=GCFG.teams,total=n*GCFG.rounds;RUNTOK++;RUN={kind:
     onShow:i=>{teamStrip(RUN.score,i%n);toast(`輪到 ${TEAMS[i%n].e}${TEAMS[i%n].n}`)},
     onAnswer:first=>{const t=QM.idx%n;if(first){RUN.score[t]++;teamStrip(RUN.score,t);SFX.place()}},onEnd:()=>endGroup()})},`小組競賽開始！一共${n}隊，輪流答題，只有一次機會。`)}
 function endGroup(){const sc=RUN.score,mx=Math.max(...sc),win=sc.map((s,i)=>s===mx?i:-1).filter(i=>i>=0);fireworks();
-  const names=win.map(i=>TEAMS[i].n).join('和'),title=win.length===sc.length?'每一隊都一樣棒！':`${win.map(i=>TEAMS[i].e).join('')} ${names}　氣球最多！`;
+  const names=win.map(i=>TEAMS[i].n).join('和'),title=win.length===sc.length?'每一隊都一樣棒！':`${win.map(i=>TEAMS[i].e).join('')} ${names}　獎章最多！`;
   const extra=`<div class="teams" style="grid-template-columns:repeat(${sc.length===4?2:sc.length},1fr);width:100%">${sc.map((s,i)=>`<div class="team ${win.includes(i)?'cur':''}" style="background:${TEAMS[i].c}"><span>${TEAMS[i].e}</span><b>${s}</b><div class="tw">${'<i></i>'.repeat(Math.min(s,24))}</div></div>`).join('')}</div>`;
-  showResult({emoji:'🏆',title,sub:win.length===sc.length?'大家都很厲害，氣球一樣多！':'大家都拿了好多氣球，一起拍拍手！',stars:0,extra,say:(win.length===sc.length?'每一隊都一樣棒！':`${names}，拿到最多顆氣球！`)+'大家都很棒，一起拍拍手！',
+  showResult({emoji:'🏆',title,sub:win.length===sc.length?'大家都很厲害，獎章一樣多！':'大家都拿了好多獎章，一起拍拍手！',stars:0,extra,say:(win.length===sc.length?'每一隊都一樣棒！':`${names}，拿到最多枚獎章！`)+'大家都很棒，一起拍拍手！',
     btns:[{t:'再比一次',cls:'y',fn:()=>openGroupSetup()},{t:'回首頁',cls:'g big',fn:()=>go('home')}]})}
 
 /* ================= 名師教室：分頁 ================= */
@@ -2065,8 +2065,8 @@ function askExit(){if(CLK.paused&&!SP.frz)return;spUnfreeze();setPaused(true);
 const PT={key:'math56-points-v2',d:{pts:0,ch:null,name:'',own:[],wear:null},round:0,combo:0,asked:false};
 try{const s=_store&&_store.getItem(PT.key);if(s)Object.assign(PT.d,JSON.parse(s))}catch(e){}
 function ptSave(){try{_store&&_store.setItem(PT.key,JSON.stringify(PT.d))}catch(e){}}
-const PT_CHARS=[['🐶','小狗'],['🐱','小貓'],['🐰','小兔子'],['🐼','熊貓'],['🦊','狐狸'],['🐸','青蛙'],['🐯','小老虎'],['🐧','企鵝'],['🦄','獨角獸'],['🐲','小龍'],['🐵','小猴子'],['🐨','無尾熊']];
-const PT_SHOP=[['🎈','氣球',30],['⭐','星星',30],['⚽','足球',40],['🍦','冰淇淋',40],['🎀','蝴蝶結',60],['🎩','魔術帽',60],['🕶️','墨鏡',80],['🧸','小熊',100],['🌈','彩虹',120],['🚲','腳踏車',150],['👑','皇冠',200],['🏆','大獎盃',300]];
+const PT_CHARS=[['🐶','小狗'],['🐱','小貓'],['🏆','小兔子'],['🐼','熊貓'],['🦊','狐狸'],['🐸','青蛙'],['🐯','小老虎'],['🐧','企鵝'],['🦄','獨角獸'],['🐲','小龍'],['🐵','小猴子'],['🐨','無尾熊']];
+const PT_SHOP=[['🏅','獎章',30],['⭐','星星',30],['⚽','足球',40],['🍦','冰淇淋',40],['🎀','蝴蝶結',60],['🎩','魔術帽',60],['🕶️','墨鏡',80],['🧸','小熊',100],['🌈','彩虹',120],['🚲','腳踏車',150],['👑','皇冠',200],['🏆','大獎盃',300]];
 const chE=()=>PT.d.ch||'🙂',chN=()=>{const c=PT_CHARS.find(x=>x[0]===PT.d.ch);return PT.d.name||(c?c[1]:'小朋友')},wearE=()=>PT.d.wear||'';
 const avHTML=cls=>`<span class="av ${cls||''}"><span class="av-c">${chE()}</span>${wearE()?`<span class="av-w">${wearE()}</span>`:''}</span>`;
 function ptRefresh(){const hc=$('#ptChip');if(hc)hc.innerHTML=`${avHTML()}<span class="pc-n">${esc(chN())}</span><span class="pc-p">⭐ ${PT.d.pts}</span>`;const lb=$('#avBox');if(lb)lb.innerHTML=`${avHTML()}<b>⭐${PT.d.pts}</b>`}
