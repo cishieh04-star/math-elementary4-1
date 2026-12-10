@@ -1432,7 +1432,7 @@ function divFig(a,b,o={}){const C=divCalc(a,b),E=divEv(C),n=o.n==null?99:o.n,sh=
   s+=T(xd-20,Y(0),bs,{fs:28,sw:0,col:'#1864ab',anc:'end'});
   s+=`<path d="M${f1(xd-14)} ${y0-24} Q${f1(xd+2)} ${y0} ${f1(xd-14)} ${y0+24}" fill="none" stroke="#1d2b3a" stroke-width="2.5"/><line x1="${f1(xd-14)}" y1="${y0-24}" x2="${f1(xd+L*cw+8)}" y2="${y0-24}" stroke="#1d2b3a" stroke-width="2.5"/>`;
   C.D.forEach((d,j)=>s+=T(X(j),Y(0),d,{fs:28,sw:0}));
-  if(o.place)for(let j=0;j<L;j++)s+=T(X(j),18,PLR[L-1-j],{fs:14,sw:0,col:'#868e96'});
+  if(o.place!==false)for(let j=0;j<L;j++)s+=T(X(j),18,PLR[L-1-j]+(L-1-j<4?'位':''),{fs:13,sw:0,col:'#868e96'});
   /* 商 */
   C.st.forEach((st,i)=>{if(has('q',i)){s+=T(X(st.p),yq,st.q,{fs:28,sw:0,col:'#c2255c',cls:last&&last.t==='q'&&last.i===i?'cpop':''});
       (fx[i]||[]).forEach((d,k)=>{const x=X(st.p)+12+k*14,y=yq-30;s+=T(x,y,d,{fs:17,sw:0,col:'#adb5bd'})+`<line x1="${f1(x-7)}" y1="${y+7}" x2="${f1(x+7)}" y2="${y-7}" stroke="#e03131" stroke-width="2"/>`})}});
@@ -2617,6 +2617,16 @@ function init(){
 }
 init();
 </script>
+<style id="lesWide">
+/* 2026-12：電腦寬螢幕時，算式移到右邊，讓左邊的圖有空間放大 */
+@media (min-aspect-ratio:13/10){
+ .les>.les-stage{grid-row:2/5!important}
+ .les>.les-eq{grid-column:2!important;grid-row:3!important;align-self:center;max-height:calc(var(--u)*10)!important}
+}
+@media (max-aspect-ratio:13/10){.les-eq.eqlog{max-height:calc(var(--u)*4.6)!important}}
+/* 算式記錄：最上面被捲掉一半的那行淡出，不會只露出半個數字 */
+.les-eq.eqlog{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 1.4em);mask-image:linear-gradient(to bottom,transparent 0,#000 1.4em)}
+</style>
 <!-- ===== 2026-12 名師教室：Google 錄好的語音（audio-math）＋首頁名師教室大按鈕 ===== -->
 <style id="gvMathCss">
 #home .mstBig{display:flex;justify-content:center;margin:calc(var(--u,10px)*.35) auto calc(var(--u,10px)*.15);width:100%;flex:0 0 auto}
