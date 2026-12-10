@@ -2199,6 +2199,134 @@ function scrubSet(i){const opt=LES.opt;const r=lq('#lsScrub');const n=LES.steps.
   const now=lq('#lsNow');if(now){const L=scrubLabel(opt,i);now.textContent=`${L.step}${L.name?'　'+L.name:''}`}
   const sel=lq('#lsChap');if(sel){let v=0;opt.chaps.forEach(c=>{if(c.at<=i)v=c.at});sel.value=v}}
 /* ================= 名師教室：課程 ================= */
+/* ===== 2026-12 兩種方法（美國小學的方法＋課本的直式），每一步慢慢出現 ===== */
+const PS_CSS=`<style>.psn{opacity:0;animation:psIn .7s ease-out forwards}.psl{stroke-dasharray:1;stroke-dashoffset:1;animation:psDraw 1.4s ease-in-out forwards}
+@keyframes psIn{from{opacity:0}to{opacity:1}}@keyframes psDraw{to{stroke-dashoffset:0}}</style>`;
+const PS_CSS2=`<style>.psf{animation:psFly 1.3s ease-in-out forwards}@keyframes psFly{from{transform:translate(var(--dx),var(--dy));opacity:.2}to{transform:translate(0,0);opacity:1}}</style>`;
+const TW_NAME=['十萬位','萬位','千位','百位','十位','個位'],TW_UNIT=['十萬','萬','千','百','十','一'];
+const twN=(a,b)=>Math.max(2,String(a).length,String(b).length,String(op_sum(a,b)).length);function op_sum(a,b){return a+b}
+const twHead=N=>TW_NAME.slice(6-N);
+function twParts(a,b){const N=twN(a,b),A=String(a).padStart(N,'0'),B=String(b).padStart(N,'0'),P=[];
+  for(let i=0;i<N;i++){const p=10**(N-1-i),pa=+A[i]*p,pb=+B[i]*p;if(pa||pb)P.push([i,pa,pb])}return P}
+/* 拆開加：k＝0 寫數字；1..n 每一行；n+1 合起來；k<0 空的定位板 */
+function psFig(a,b,k){const N=twN(a,b),cw=N>5?58:N>4?66:78,x0=150,hh=38,rh=42,col=twHead(N),parts=twParts(a,b),np=parts.length;
+  const A=String(a).padStart(N,' '),B=String(b).padStart(N,' ');
+  const H=hh+2*rh+8+np*rh+8+rh+8,W=x0+cw*N+220;
+  const hc=k>=1&&k<=np?parts[k-1][0]:null,newC=i=>`class="psn" style="animation-delay:${(.3+i*.5).toFixed(1)}s"`;
+  let s=PS_CSS+`<rect x="${x0}" y="2" width="${cw*N}" height="${H-6}" rx="10" fill="#fff" stroke="#adb5bd" stroke-width="2"/>`;
+  if(hc!=null)s+=`<rect x="${x0+hc*cw+2}" y="4" width="${cw-4}" height="${H-10}" rx="8" fill="#fff3b0"/>`;
+  col.forEach((t,i)=>{s+=`<text x="${x0+i*cw+cw/2}" y="26" font-size="20" font-weight="900" text-anchor="middle" fill="#495057">${t}</text>`;if(i)s+=`<line x1="${x0+i*cw}" y1="4" x2="${x0+i*cw}" y2="${H-6}" stroke="#dee2e6" stroke-width="2"/>`});
+  s+=`<line x1="${x0}" y1="${hh}" x2="${x0+cw*N}" y2="${hh}" stroke="#adb5bd" stroke-width="2"/>`;
+  const dig=(str,y,color,anim,base)=>{let t='';let j=0;[...str].forEach((c,i)=>{if(c===' ')return;const red=hc===i&&!anim;t+=`<text ${anim?newC(base+j):''} x="${x0+i*cw+cw/2}" y="${y}" font-size="34" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${red?'#e03131':color}">${c}</text>`;j++});return t};
+  let y=hh+rh/2;const first=k===0;if(k<0)return `<svg viewBox="0 0 ${W} ${H}" class="ag" style="width:100%;height:100%">${s}</svg>`;
+  s+=dig(A,y,'#212529',first,0);y+=rh;
+  s+=`<text ${first?newC(3):''} x="${x0-24}" y="${y}" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#343a40">＋</text>`+dig(B,y,'#212529',first,4);
+  s+=`<line ${first?newC(7):''} x1="${x0-44}" y1="${y+rh/2+5}" x2="${x0+cw*N-6}" y2="${y+rh/2+5}" stroke="#343a40" stroke-width="3"/>`;y+=rh+8;
+  for(let r=0;r<Math.min(k,np);r++){const [c,pa,pb]=parts[r],v=pa+pb,isNew=r===k-1,str=String(v).padStart(N-(N-1-c),' ').padEnd(N,' ');
+    const st=String(v).padStart(N,' ');s+=dig(st,y,isNew?'#c2255c':'#1864ab',isNew,0);
+    s+=`<text ${isNew?newC(String(v).length):''} x="${x0+cw*N+14}" y="${y}" font-size="26" font-weight="900" dominant-baseline="central" fill="#868e96">← ${pa&&pb?pa+'＋'+pb:(pa||pb)}</text>`;y+=rh}
+  if(k>np){s+=`<line class="psn" x1="${x0-44}" y1="${y-rh/2+7}" x2="${x0+cw*N-6}" y2="${y-rh/2+7}" stroke="#343a40" stroke-width="3"/>`;y+=8;
+    s+=`<text class="psn" style="animation-delay:.3s" x="${x0-50}" y="${y}" font-size="22" font-weight="900" text-anchor="end" dominant-baseline="central" fill="#868e96">合起來</text>`+dig(String(a+b).padStart(N,' '),y,'#2b8a3e',true,1);
+    s+=`<text class="psn" style="animation-delay:2.4s" x="${x0+cw*N+14}" y="${y}" font-size="24" font-weight="900" dominant-baseline="central" fill="#2b8a3e">← 全部加起來</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" class="ag" style="width:100%;height:100%">${s}</svg>`}
+/* 課本直式：op '+'/'-'；k＝算到第幾位（從個位算起）；still＝不動畫 */
+function twStd(a,b,op){const N=Math.max(String(a).length,String(b).length,op==='+'?String(a+b).length:1,2),A=String(a).padStart(N,' ').split(''),B=String(b).padStart(N,' ').split(''),L=Math.max(String(a).length,String(b).length);
+  const cur=A.map(c=>c===' '?null:+c),steps=[],lent={};let carry=0;
+  for(let s=1;s<=L;s++){const c=N-s,da=cur[c],db=B[c]===' '?null:+B[c],ev={c,da,db,top:{},strike:[],res:{},fly:null};
+    if(op==='+'){const sum=(da||0)+(db||0)+carry;ev.carryIn=carry;carry=0;ev.sum=sum;
+      if(s===L){ev.res[c]=String(sum%10);if(sum>=10)ev.res[c-1]='1'}else{ev.res[c]=String(sum%10);if(sum>=10){carry=1;ev.fly=c-1}}}
+    else{const d=db||0;ev.orig=da;ev.lent=!!lent[c];if(da<d){let j=c-1;while(cur[j]===0)j--;ev.from=j;ev.chain=c-1-j;ev.before=cur[j];lent[j]=1;for(let m=j+1;m<c;m++)lent[m]=1;
+        cur[j]-=1;ev.strike.push(j);ev.top[j]=String(cur[j]);for(let m=j+1;m<c;m++){cur[m]=9;ev.strike.push(m);ev.top[m]='9'}
+        cur[c]+=10;ev.top[c]=String(cur[c])}
+      ev.cur=cur[c];ev.res[c]=String(cur[c]-d);ev.d=d}
+    steps.push(ev)}
+  return {N,A,B,L,steps}}
+function stdFig(a,b,op,k,still){const M=twStd(a,b,op),N=M.N,cw=N>5?58:N>4?66:78,x0=120,heads=twHead(N),hh=38;
+  const yC=hh+24,yA=yC+40,yB=yA+46,yL=yB+28,yR=yL+32,H=yR+30,W=x0+cw*N+20,X=i=>x0+i*cw+cw/2;
+  const top={},strike={},res={},nw={top:{},strike:{},res:{},fly:null};
+  M.steps.slice(0,Math.min(k,M.L)).forEach((ev,ix)=>{const isN=ix===k-1&&!still;
+    Object.assign(top,ev.top);ev.strike.forEach(j=>{strike[j]=1;if(isN)nw.strike[j]=1});Object.keys(ev.top).forEach(j=>{if(isN)nw.top[j]=(+j===ev.c?2:1)});
+    Object.assign(res,ev.res);Object.keys(ev.res).forEach(j=>{if(isN)nw.res[j]=1});if(ev.fly!=null){top[ev.fly]='1';if(isN)nw.fly=ev.fly}});
+  const hc=!still&&k>=1&&k<=M.L?N-k:null,D=d=>`class="psn" style="animation-delay:${d}s"`,late=op==='-'?2.8:.4;
+  let s=PS_CSS+PS_CSS2+`<rect x="${x0}" y="2" width="${cw*N}" height="${H-6}" rx="10" fill="#fff" stroke="#adb5bd" stroke-width="2"/>`;
+  if(hc!=null)s+=`<rect x="${x0+hc*cw+2}" y="4" width="${cw-4}" height="${H-10}" rx="8" fill="#fff3b0"/>`;
+  heads.forEach((t,i)=>{s+=`<text x="${X(i)}" y="26" font-size="20" font-weight="900" text-anchor="middle" fill="#495057">${t}</text>`;if(i)s+=`<line x1="${x0+i*cw}" y1="4" x2="${x0+i*cw}" y2="${H-6}" stroke="#dee2e6" stroke-width="2"/>`});
+  s+=`<line x1="${x0}" y1="${hh}" x2="${x0+cw*N}" y2="${hh}" stroke="#adb5bd" stroke-width="2"/>`;
+  M.A.forEach((c,i)=>{if(c===' ')return;s+=`<text x="${X(i)}" y="${yA}" font-size="34" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${hc===i?'#e03131':'#212529'}">${c}</text>`;
+    if(strike[i])s+=`<line ${nw.strike[i]?'class="psl" pathLength="1" style="animation-delay:.2s"':''} x1="${X(i)-16}" y1="${yA+14}" x2="${X(i)+16}" y2="${yA-14}" stroke="#e03131" stroke-width="4"/>`});
+  M.B.forEach((c,i)=>{if(c===' ')return;s+=`<text x="${X(i)}" y="${yB}" font-size="34" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${hc===i?'#e03131':'#212529'}">${c}</text>`});
+  s+=`<text x="${x0-30}" y="${yB}" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#343a40">${op==='+'?'＋':'－'}</text>`;
+  s+=`<line x1="${x0-50}" y1="${yL}" x2="${x0+cw*N-6}" y2="${yL}" stroke="#343a40" stroke-width="3"/>`;
+  Object.entries(top).forEach(([i,t])=>{i=+i;
+    if(nw.fly===i)s+=`<text class="psf" style="--dx:${cw}px;--dy:${yR-yC}px;opacity:.2;animation-delay:1.4s" x="${X(i)}" y="${yC}" font-size="24" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#e03131">${t}</text>`;
+    else s+=`<text ${nw.top[i]?D(nw.top[i]===2?1.8:1):''} x="${X(i)}" y="${yC}" font-size="24" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#e03131">${t}</text>`});
+  Object.entries(res).forEach(([i,t])=>{i=+i;s+=`<text ${nw.res[i]?D(late):''} x="${X(i)}" y="${yR}" font-size="34" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${k>M.L||still?'#2b8a3e':'#1864ab'}">${t}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" class="ag" style="width:100%;height:100%">${s}</svg>`}
+/* 往上數數線 */
+function upFig(stops,k){const n=stops.length,W=640,H=230,y=170,xs=n===4?[60,190,330,580]:stops.map((v,i)=>60+i*(530/(n-1)));let s=PS_CSS;
+  s+=`<line x1="30" y1="${y}" x2="${W-20}" y2="${y}" stroke="#343a40" stroke-width="3"/><path d="M${W-20} ${y-8}L${W-6} ${y}L${W-20} ${y+8}Z" fill="#343a40"/>`;
+  stops.forEach((v,i)=>{if(i>k)return;const nw=i===k&&k>0;s+=`<g ${nw?'class="psn" style="animation-delay:1.5s"':''}><line x1="${xs[i]}" y1="${y-10}" x2="${xs[i]}" y2="${y+10}" stroke="#343a40" stroke-width="3"/><text x="${xs[i]}" y="${y+34}" font-size="${String(v).length>4?22:26}" font-weight="900" text-anchor="middle" fill="${i===0?'#1864ab':i===n-1?'#e03131':'#212529'}">${v}</text></g>`});
+  for(let i=1;i<=k;i++){const x1=xs[i-1],x2=xs[i],mx=(x1+x2)/2,top=y-60-(x2-x1)*.12,nw=i===k,d=stops[i]-stops[i-1],bw=String(d).length*14+34;
+    s+=`<path ${nw?'class="psl" pathLength="1"':''} d="M${x1} ${y-6} Q${mx} ${top-30} ${x2-4} ${y-8}" fill="none" stroke="#e8590c" stroke-width="4"/>`;
+    s+=`<g ${nw?'class="psn" style="animation-delay:1.3s"':''}><rect x="${mx-bw/2}" y="${top-38}" width="${bw}" height="34" rx="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/><text x="${mx}" y="${top-20}" font-size="22" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#d9480f">＋${d}</text></g>`}
+  return `<svg viewBox="0 0 ${W} ${H}" class="ag" style="width:100%;height:100%">${s}</svg>`}
+/* 算式卡（湊整數等）：lines 一行一行慢慢出現 */
+function eqCard(lines,k,still){let s=PS_CSS;const H=60+lines.length*58;lines.forEach((l,i)=>{if(i>=k)return;const nw=!still&&i===k-1;s+=`<text ${nw?'class="psn" style="animation-delay:.3s"':''} x="320" y="${50+i*58}" font-size="34" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${i===lines.length-1?'#2b8a3e':'#212529'}">${l}</text>`});
+  return `<svg viewBox="0 0 640 ${H}" class="ag" style="width:100%;height:100%">${s}</svg>`}
+/* 兩種方法並排 */
+function twoWay(left,lt,right,rt){const still=x=>x.replace(/class="ps[nlf]"/g,'');
+  return `<div style="display:flex;width:100%;height:100%;gap:3%;align-items:stretch">${[[left,lt,'#1864ab'],[right,rt,'#2b8a3e']].map(([f,t,c])=>`<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column"><div style="text-align:center;font-weight:900;color:${c};font-size:calc(var(--u,8px)*1.4);line-height:1.25">${t}</div><div style="flex:1 1 0;min-height:0">${still(f)}</div></div>`).join('')}</div>`}
+/* ---- 旁白產生器 ---- */
+const twSt=(S,t,fig,e,gap)=>({t,gap:gap||Math.max(2400,t.length*90),on:(r,eq)=>{S.stage(fig);if(e)eq(e)}});
+function psItems(S,a,b){const P=twParts(a,b),N=twN(a,b),H=twHead(N),it=[twSt(S,'先寫成直式，個位對齊個位。',psFig(a,b,0),'個位對齊個位',4200)];
+  P.forEach(([c,pa,pb],i)=>{const nm=H[c],w=i===0?'先':'再',t=pa&&pb?`${w}加${nm}：${pa}加${pb}，等於${pa+pb}。`:`${w}加${nm}：${pa?b:a}沒有${nm}，就是${pa||pb}。`;
+    it.push(twSt(S,t,psFig(a,b,i+1),`${nm}：${pa&&pb?pa+'＋'+pb+'＝'+(pa+pb):(pa||pb)}`,2800))});
+  const vs=P.map(([c,pa,pb])=>pa+pb);
+  it.push(twSt(S,`最後全部合起來：${vs.join('加')}，等於${a+b}。`,psFig(a,b,P.length+1),`${vs.join('＋')}＝<b>${a+b}</b>`,3800));return it}
+function upItems(S,stops){const a=stops[stops.length-1],b=stops[0],ds=stops.slice(1).map((v,i)=>v-stops[i]),it=[twSt(S,`從${b}開始，一跳一跳數到${a}，看看一共跳了多少。`,upFig(stops,0),`從${b}數到${a}`)];
+  ds.forEach((d,i)=>it.push(twSt(S,`${stops[i]}加${d}，是${stops[i+1]}。`,upFig(stops,i+1),`${stops[i]}＋${d}＝${stops[i+1]}`,3000)));
+  it.push({t:`把跳的加起來：${ds.join('加')}，等於${a-b}。`,gap:1800,on:(r,eq)=>eq(`${ds.join('＋')}＝<b>${a-b}</b>`)});return it}
+function stdItems(S,a,b,op){const M=twStd(a,b,op),H=twHead(M.N),U=TW_UNIT.slice(6-M.N),it=[];let said=0;
+  M.steps.forEach((ev,ix)=>{const c=ev.c,nm=H[c],w=ix===0?'先算':ix===M.L-1&&M.L>2?'最後算':'再算';let t,e;
+    if(op==='+'){const parts=[ev.da,ev.db].filter(x=>x!=null);
+      t=`${w}${nm}：`+(parts.length===2?`${ev.da}加${ev.db}`:`只有${parts[0]}`)+(ev.carryIn?`，再加上進位的1`:'')+`，等於${ev.sum}。`;
+      if(ev.sum>=10&&ix<M.L-1)t+=`${ev.sum}個${U[c]}，就是1個${U[c-1]}和${ev.sum%10}個${U[c]}。${nm}寫${ev.sum%10}，在${H[c-1]}的上面寫一個小小的1，`+(said++?'也是進位。':'這就叫做「進位」。');
+      else if(ev.sum>=10)t+=`${nm}寫${ev.sum%10}，${H[c-1]}寫1。`;else t+=ix===0?`在${nm}寫${ev.sum}。`:`${nm}寫${ev.sum}。`;
+      e=`${nm}：${[ev.da,ev.db].filter(x=>x!=null).join('＋')}${ev.carryIn?'＋1':''}＝${ev.sum}`}
+    else{const pre=ev.lent?`${nm}剩下${ev.orig}，`:`${nm}：`;if(ev.from!=null){const j=ev.from;
+        if(ev.chain===0)t=pre+`${ev.orig}減${ev.d}，不夠減。向${H[j]}借1個${U[j]}，1個${U[j]}是10個${U[c]}。`+(ev.orig?`10加${ev.orig}是${ev.cur}，`:'')+`${ev.cur}減${ev.d}，等於${ev.cur-ev.d}。${H[j]}的${ev.before}被借走1，剩下${ev.top[j]}。`;
+        else t=pre+`${ev.orig}減${ev.d}，不夠減。${H[c-1]}是0，沒得借，要先向${H[j]}借1個${U[j]}，換成10個${U[j+1]}，${H[j]}的${ev.before}剩下${ev.top[j]}。`+(ev.chain>1?`中間的0都變成9。`:`${H[c-1]}再借1個${U[c-1]}給${nm}，剩下9。`)+`${nm}變成${ev.cur}，${ev.cur}減${ev.d}，等於${ev.cur-ev.d}。`;
+        e=`${nm}：${ev.cur}－${ev.d}＝${ev.cur-ev.d}`}
+      else{t=ev.db==null?`${nm}：沒有要減的，${ev.orig}直接寫下來。`.replace(`${nm}：`,ev.lent?`${nm}剩下${ev.orig}，`:`${nm}：`):pre+`${ev.orig}減${ev.d}，等於${ev.orig-ev.d}。`;e=`${nm}：${ev.orig}－${ev.d}＝${ev.orig-ev.d}`}}
+    it.push(twSt(S,t,stdFig(a,b,op,ix+1),e,ev.from!=null||ev.fly!=null?3800:2600))});
+  return it}
+/* 一整題：us＝{kind:'ps'|'up'|'eq', name, stops, lines, short} */
+function twoItems(S,a,b,op,us,o={}){const ans=op==='+'?a+b:a-b,it=[];
+  const usFig=us.kind==='ps'?psFig(a,b,twParts(a,b).length+1):us.kind==='up'?upFig(us.stops,us.stops.length-1):eqCard(us.lines,us.lines.length,1);
+  it.push(twSt(S,`這一題，我們用兩種方法來算。第一種，是美國小學常用的「${us.name}」。`,us.kind==='ps'?psFig(a,b,-1):us.kind==='up'?upFig(us.stops,0):(us.fig0||eqCard(us.lines,0)),`方法一：美國小學的「${us.name}」`,1800));
+  if(us.kind==='ps')it.push(...psItems(S,a,b));else if(us.kind==='up')it.push(...upItems(S,us.stops));
+  else us.say.forEach((t,i)=>it.push(twSt(S,t,eqCard(us.lines,i+1),us.lines[i],2600)));
+  it.push(twSt(S,`第二種，是我們課本用的直式：從個位先算，${op==='+'?'滿10就要「進位」':'不夠減就要「退位」'}。`,stdFig(a,b,op,0),'方法二：課本的直式',2200));
+  it.push(...stdItems(S,a,b,op));
+  it.push(twSt(S,`答案也是${ans}，和${us.name}一樣。`,stdFig(a,b,op,99),`${a}${op==='+'?'＋':'－'}${b}＝<b>${ans}</b>`,1800));
+  it.push(twSt(S,o.cmp||`兩種方法比一比，答案都是${ans}。小朋友可以兩種都試試看，看看哪一種比較適合你。`,twoWay(usFig,`美國小學：${us.name}`,stdFig(a,b,op,99,1),'課本：直式'),'兩種方法，答案一樣',2400));
+  return it}
+
+/* 往上數的停靠點：先湊到整十、整百、整千，再往上 */
+function upStops(b,a){const s=[b];let x=b;for(const u of [10,100,1000]){const c=Math.ceil(x/u)*u;if(c>x&&c<=a){s.push(c);x=c}}
+  for(const u of [1000,100,10]){const f=Math.floor(a/u)*u;if(f>x){s.push(f);x=f}}if(a>x)s.push(a);return s}
+/* 課本的直式講完以後，再介紹美國小學的方法 */
+function usAfter(S,a,b,op,o={}){const ans=op==='+'?a+b:a-b,us=o.us||(op==='+'?{kind:'ps',name:'拆開加'}:{kind:'up',name:'往上數',stops:upStops(b,a)}),nm=us.name,it=[];
+  const usFig=us.kind==='ps'?psFig(a,b,twParts(a,b).length+1):us.kind==='up'?upFig(us.stops,us.stops.length-1):eqCard(us.lines,us.lines.length,1);
+  it.push(twSt(S,`剛剛是我們課本用的直式。還有另一種方法，是美國小學常用的「${nm}」，用同一題再算一次。`,us.kind==='ps'?psFig(a,b,-1):us.kind==='up'?upFig(us.stops,0):(us.fig0||eqCard(us.lines,0)),`另一種方法：美國小學的「${nm}」`,2000));
+  if(us.kind==='ps')it.push(...psItems(S,a,b));else if(us.kind==='up')it.push(...upItems(S,us.stops));
+  else us.say.forEach((t,i)=>it.push(twSt(S,t,eqCard(us.lines,i+1),us.lines[i],2800)));
+  it.push(twSt(S,`答案也是${ans}，和課本的直式一樣。`,usFig,`${a}${op==='+'?'＋':'－'}${b}＝<b>${ans}</b>`,1800));
+  it.push(twSt(S,o.cmp||`兩種方法比一比，答案都是${ans}。小朋友可以兩種都試試看，看看哪一種比較適合你。`,twoWay(usFig,`美國小學：${nm}`,stdFig(a,b,op,99,1),'課本：直式'),'兩種方法，答案一樣',2400));
+  if(o.more)it.push({t:o.more,gap:1800,on:(r,eq)=>eq('其他題目也可以試試看')});
+  return it}
+
+const TWS={stage:h=>{lq('.les-stage').innerHTML=(LES.prob?`<div class="lprob">${LES.prob}</div>`:'')+h}};
 const LT=(name,t,prob,pre,post)=>LS(name,t.fig,()=>[...(pre||[]),...t.items(),...(post||[])],prob);
 const KEYBOX=ks=>LS('重要的話',SW(`<div class="sumb3">${ks.map((k,i)=>`<div class="pop1" style="animation-delay:${i*.3}s"><span>🔑</span>${esc(KEYS[k])}</div>`).join('')}</div>`),()=>['記住這些重要的話。',...ks.map(k=>({t:KEYS[k]+'。',gap:1500}))]);
 const LQ=(name,q,a,e,fig)=>LS(name,fig||NOTE(q),()=>QUIZ(q,a,e),q);
@@ -2241,8 +2369,10 @@ const LESSON=[
   LT('數字卡排最小',tCards([0,2,3,5,6,8],6,'min'),'用0、2、3、5、6、8排成六位數，最小的數是多少？'),
   LQ('想一想','2307420和23007420，哪一個比較大？','23007420，因為它是八位數','2307420＜23007420')]},
  {k:'c5',name:'大數的加減',steps:[
-  LT('直式加法',tCol(52142,12931,'+'),'用直式算算看：52142＋12931'),
-  LT('直式減法',tCol(986320,731568,'-',{key:false,check:1}),'用直式算算看：986320－731568'),
+  LT('直式加法',tCol(52142,12931,'+'),'用直式算算看：52142＋12931',null,usAfter(TWS,52142,12931,'+')),
+  LT('直式減法',tCol(986320,731568,'-',{key:false,check:1}),'用直式算算看：986320－731568',null,usAfter(TWS,986320,731568,'-',{us:{kind:'eq',name:'同加一個數',lines:['731568＋432＝732000','986320＋432＝986752','986752－732000＝254752'],
+    say:['兩個數都加上同一個數，相差的多少不會變。731568加432，變成整千的732000。','986320也要加432，變成986752。','現在算986752減732000，不用退位，等於254752。']},
+    more:'後面的大數加減題目，小朋友也可以試試看，用美國小學的方法算一算，再用課本的直式檢查一次。'})),
   LT('用萬來算',tCol(238,126,'+',{wan:1}),'238萬＋126萬＝？'),
   LT('生活問題',tWord(72097,66889,'+','男嬰和女嬰合起來，用加法。',{key:false}),'民國111年出生的男嬰有72097人，女嬰有66889人，一共出生多少人？'),
   LQ('想一想','752萬－341萬是多少？','411萬','752萬－341萬＝411萬')]},
