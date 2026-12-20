@@ -914,6 +914,14 @@ svg.cf .dim{opacity:.25}
 #vfChrome .vfc-t{flex:1;line-height:1.4}#vfChrome .btn{min-height:2.4em;white-space:nowrap}
 #vfChrome .vfc-x{position:absolute;right:.4em;top:.3em;border:0;background:none;font-size:1.3em;color:#868e96}
 
+.kqw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.3);width:100%;height:100%;min-height:0}
+.kq39{display:flex;flex-direction:column;gap:.15em;font-size:calc(var(--u)*.74);font-weight:900;flex:none;max-width:96%}
+.kq39 div{background:#fff4e6;border:2px solid #f08c00;border-radius:.6em;padding:.05em .6em;opacity:.18;transition:opacity .4s}
+.kq39 div.on{opacity:1}.kq39 div:last-child{background:#ebfbee;border-color:#2b8a3e;color:#2b8a3e}
+.kqf{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}.kqf svg{max-width:100%;max-height:100%}
+.k1f>svg{min-width:0;height:100%}.k1f>svg:first-child{flex:2 1 0}.lprob .kev{background:#d3f9d8;border-bottom:4px solid #2b8a3e;border-radius:.2em;display:inline-block}.lprob .fr.kev{outline:3px solid #2b8a3e;border-radius:.2em;background:#d3f9d8}.evb{display:flex;flex-direction:column;gap:.22em;width:100%;max-width:36em;max-height:100%;font-weight:900;font-size:calc(var(--u)*.72);margin:auto}.kqw:has(.evb) .kq39{display:none}.kqf:has(.evb){overflow-y:auto;align-items:flex-start}@media (max-width:700px){.evb{font-size:calc(var(--u)*1.0)}}.evh{color:#5f3dc4;font-size:1.15em;text-align:center}.evr{background:#fff;border:2px dashed #ced4da;border-radius:.5em;padding:.18em .6em;line-height:1.25;color:#adb5bd;transition:all .4s}.evr.on{border-style:solid;border-color:#f08c00;color:#1d2b3a;background:#fff9db}.evt.on{border-color:#e03131;background:#ffe3e3}.evs.on{border-color:#2b8a3e;background:#ebfbee}.lprob .kqs{background:#fff3bf;border-bottom:4px solid #f08c00;border-radius:.2em;transition:background .4s}.lprob .kwq{outline:3px solid #e03131;outline-offset:1px;border-radius:.25em;background:#ffe3e3;color:#c92a2a}.lprob .ku1{color:#1c7ed6;text-decoration:underline 3px}.lprob .ku2{color:#e8590c;text-decoration:underline 3px}.k1f>svg.bars,.k1f>svg.cake{flex:3 1 0}.k1f>svg.fr1{flex:1 1 0}
+@media (min-width:700px) and (min-aspect-ratio:4/3){.kqw{flex-direction:row;gap:calc(var(--u)*.6)}.kq39{max-width:40%;font-size:calc(var(--u)*.8)}.kqf{height:100%;width:auto;flex:1 1 0;min-width:0}.kqf svg{width:100%;height:100%}}
+@media (min-width:700px){.tkg{grid-template-columns:repeat(5,minmax(0,1fr))}.tkc{padding:.12em .1em}}@media (min-width:1000px){.tkg{grid-template-columns:repeat(7,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -947,7 +955,7 @@ svg.cf .dim{opacity:.25}
 
  <section class="scr" id="class">
   <div class="bar"><button class="btn" id="clsHome">回首頁</button><span class="sp"></span><button class="btn vbtn"></button></div>
-  <div class="seg" id="clsTabs" style="margin-top:calc(var(--u)*.5)"><button class="btn sel">完整課程</button><button class="btn">畫長條圖</button><button class="btn">畫折線圖</button><button class="btn">關鍵字</button></div>
+  <div class="seg" id="clsTabs" style="margin-top:calc(var(--u)*.5)"><button class="btn sel">完整課程</button><button class="btn">畫長條圖</button><button class="btn">畫折線圖</button><button class="btn">看懂題目</button><button class="btn">關鍵字</button></div>
   <div class="stage" id="clsStage" style="margin-top:calc(var(--u)*.4)"></div>
  </section>
 
@@ -2813,6 +2821,418 @@ function init(){
   window.__M56={S,go,startFloor,startBoss,startDaily,startGroup,GCFG,QM,LV,buildQs,buildBoss,CLK,RUN:()=>RUN,openClass,openSettings};
   go('cover');
 }
+/* ===== 2026-12 看懂題目 4-10 START ===== */
+/* ===== 2026-12 看懂題目（6-9）：小偵探，題目都來自課本、習作、考卷 ===== */
+function lfx(){tap8()}
+{const _sp9=spoken;spoken=function(s){s=String(s).replace(/是（　　）形/g,'是什麼形').replace(/（　　）倍/g,'幾倍').replace(/（　　）/g,'多少').replace(/（　）/g,'').replace(/（對的打○，錯的打✗）/g,'。對的打圈，錯的打叉。').replace(/\((\d)\)/g,'，第$1小題，').replace(/第([①②③④])個/g,(m,c)=>'第'+'一二三四'['①②③④'.indexOf(c)]+'個').replace(/選([①②③④])/g,(m,c)=>'選'+'一二三四'['①②③④'.indexOf(c)]).replace(/①/g,'，選項一，').replace(/②/g,'，選項二，').replace(/③/g,'，選項三，').replace(/④/g,'，選項四，').replace(/○/g,'圈').replace(/✗/g,'叉').replace(/(\d+(?:\.\d+)?)％/g,'百分之$1').replace(/(\d)cm/g,'$1公分').replace(/≈/g,'大約').replace(/(^|[^\d.])2張/g,'$1兩張');return _sp9(s).replace(/邊長度/g,'邊長').replace(/周長度/g,'周長')}}
+const kqHTML=rows=>`<div class="kq39">${rows.map((t,i)=>`<div data-i="${i}">${tokH(t)}</div>`).join('')}</div>`;
+const kqOn=(r,i)=>{const e=r&&r.querySelector(`.kq39 div[data-i="${i}"]`);if(e){e.classList.add('on');lfx()}};
+const kqStage=(rows,fig)=>`<div class="kqw">${kqHTML(rows)}<div class="kqf">${fig}</div></div>`;
+const kqSwap=(r,fig)=>{const f=r&&r.querySelector('.kqf');if(f)f.innerHTML=fig};
+function kwMark(root,word,cls){if(!root||!word)return null;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,first=null;const hits=[];
+  while((n=w.nextNode())){if(n.parentNode&&n.parentNode.closest&&(n.parentNode.closest('.fr')||n.parentNode.closest('.lpt')))continue;if(n.nodeValue.indexOf(word)>=0)hits.push(n)}
+  hits.forEach(t=>{let s=t.nodeValue,i,frag=document.createDocumentFragment(),last=0;while((i=s.indexOf(word,last))>=0){frag.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement('span');sp.className=cls;sp.textContent=word;frag.appendChild(sp);if(!first)first=sp;last=i+word.length;if(cls==='kqs')break}frag.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(frag,t)});return first}
+const kwP=r=>(r&&r.querySelector&&r.querySelector('.lprob'))||document.querySelector('.les-stage .lprob');
+function frMark(root,ab){if(!root)return;const[a,b]=ab.split('/');const e=[...root.querySelectorAll('.fr')].find(f=>{const i=f.querySelectorAll('i');return i.length===2&&i[0].textContent===a&&i[1].textContent===b});if(e){e.classList.add('kev');if(e.animate)e.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:800})}}
+const evBoard=d=>`<div class="evb"><div class="evh">🕵️ 小偵探證據板</div><div class="evr evt">任務：？</div>${d.ev.map((e,j)=>`<div class="evr eve" data-j="${j}">證據${j+1}：？</div>`).join('')}<div class="evr evs">破案：？</div></div>`;
+function evSet(r,sel,html){const e=r.querySelector('.evb '+sel);if(!e)return;e.innerHTML=html;e.classList.add('on');try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}if(e.animate)e.animate([{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:600});lfx()}
+const DTL=(d,ask,swap)=>{const kws=d.kw.map(x=>`「${x}」`).join('、'),n=d.ev.length,L=[
+  {t:`小偵探，我們來破案！先看最後一句問句：「${d.say||d.q+'？'}」`,gap:900,on:r=>{kwMark(kwP(r),d.q,'kqs');lfx()}},
+  {t:`任務的關鍵詞是${kws}。${d.m}`,gap:1400,on:r=>{const p=kwP(r),s=p&&(p.querySelector('.kqs')||p);d.kw.forEach((w,i)=>later(()=>{kwMark(s,w,'kwq');lfx()},i*700));evSet(r,'.evt','任務：'+d.kw.join('、')+' → '+tokH(d.m))}},
+  {t:`這個任務要找${n}個證據。小偵探，拿出放大鏡，我們一個一個找。`,gap:900}];
+  d.ev.forEach((e,j)=>{if(ask)L.push({t:`證據${j+1}在哪裡呢？`,gap:2200});
+    const said=e.u?`兩種單位「${d.u[0]}」和「${d.u[1]}」`:(e.s||e.mk);
+    L.push({t:`證據${j+1}：${e.u?'':'「'}${said}${e.u?'':'」'}。找到了！${e.m}。`,gap:1300,on:r=>{const p=kwP(r);if(e.u){kwMark(p,d.u[0],'ku1');later(()=>kwMark(p,d.u[1],'ku2'),700)}else if(e.fr)frMark(p,e.fr);else{const x=kwMark(p,e.mk,'kev');if(x&&x.animate)x.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:800})}
+      evSet(r,`.eve[data-j="${j}"]`,`證據${j+1}：${tokH(e.u?d.u[0]+' 和 '+d.u[1]:(e.s||e.mk))} → ${tokH(e.m)}`)}})});
+  L.push({t:`證據都找齊了，破案！${d.solve}。`,gap:1400,on:r=>evSet(r,'.evs','破案：'+tokH(d.solve))});
+  if(d.ch)L.push({t:d.ch+'。',gap:1500,on:r=>{const e=r.querySelector('.evb .evs');if(e){e.insertAdjacentHTML('beforeend','<br>'+tokH(d.ch));try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}lfx()}});
+  L.push({t:d.pr?'為什麼可以這樣想呢？我們先用圖，把道理看清楚。':'接著，我們用圖再看一次。',gap:900,on:r=>{if(swap)later(()=>swap(r),1500)}});return L};
+const PR={};
+const kqFirst=(o,pre)=>Object.assign({},o,{on:(r,eq)=>{pre(r);o.on&&o.on(r,eq)}});
+const KQ=(id,name,prob,rows,fig,lines,ask)=>{STEPNAME[id]=name;
+  LSTEP[id]={f:S=>{const pr=PR[id],d=Object.assign({pr:!!pr},KWD[id],DTE[id]);
+    const kl=DTL(d,ask,r=>{if(r.querySelector('.kqf .evb'))kqSwap(r,pr?pr.fig():fig())});
+    let pl=[];if(pr){pl=pr.L.slice();pl[0]=kqFirst(pl[0],r=>{if(r.querySelector('.kqf .evb'))kqSwap(r,pr.fig())});pl.push({t:'道理懂了，接著我們用圖，一步一步算。',gap:900})}
+    const ml=lines.slice();if(ml[0])ml[0]=kqFirst(ml[0],r=>{if(pr||r.querySelector('.kqf .evb'))kqSwap(r,fig())});
+    S.prob(prob);S.stage(kqStage(rows,evBoard(d)));lsRun(S,[{t:prob,gap:900},...kl,...pl,...ml],()=>S.ready())}}};
+/* 一句說明：[唸的話, 畫面算式, 圖的變動, 等多久, 亮第幾行] */
+const X=(t,e,f,g,ri)=>({t,gap:g==null?1100:g,on:(r,eq)=>{f&&f(r);e&&eq(tokH(e));if(ri!=null)kqOn(r,ri)}});
+const XS=a=>a.map(x=>X(...x));
+
+/* ===== 2026-12 看懂題目（4-10 統計圖）：小偵探，題目都來自課本、習作、考卷 ===== */
+var K9=window.K9||{a:'#e8590c',b:'#1c7ed6',g:'#2f9e44',r:'#e03131',p:'#c2255c',v:'#7048e8',ink:'#1d2b3a',gray:'#868e96'};
+{const _sp410=spoken;spoken=function(t){return _sp410(String(t).replace(/「≈」/g,'波浪符號').replace(/≈/g,'波浪符號')).replace(/鼠值/g,'樹值').replace(/(杯|顆|格|人|元)鼠/g,'$1樹')}}
+const POP=e=>{if(e&&e.animate)e.animate([{transform:'scale(1.5)',transformOrigin:'center',transformBox:'fill-box'},{transform:'scale(1)',transformOrigin:'center',transformBox:'fill-box'}],{duration:700})};
+window.ANIM_END=0;
+function animHold(ms){if(window.__fast)return;window.ANIM_END=Math.max(window.ANIM_END||0,performance.now()+ms)}
+function an9(ms,f,done){animHold(ms+200);const n=Math.max(1,Math.round(ms/33));for(let i=1;i<=n;i++)later(()=>{f(i/n);if(i===n&&done)done()},i*33)}
+const ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const SC4=['#4dabf7','#ff8787','#69db7c','#ffd43b'];
+const nf4=v=>Number.isInteger(v)?String(v):String(Math.round(v*10)/10);
+
+/* ---------- 統計圖：長條圖、橫的長條圖、折線圖 ---------- */
+function chFig(o){const W=380,hb=o.type==="hbar",H=o.h||(hb?284:262),S=o.series,nc=o.cats.length,mn=o.min||0,mx=o.max,st=o.step,mi=o.minor||1;
+  const L=hb?(o.lw||86):46,R=W-12,T=o.legend?40:30,B=H-(hb?52:(o.rot?64:40));let s='';
+  const V=v=>hb?L+(v-mn)/(mx-mn)*(R-L):B-(v-mn)/(mx-mn)*(B-T);
+  const band=hb?(B-T)/nc:(R-L)/nc;
+  for(let v=mn,k=0;v<=mx+1e-9;v+=st/mi,k++){const p=V(v),maj=k%mi===0;
+    s+=hb?`<line x1="${f1(p)}" y1="${T}" x2="${f1(p)}" y2="${B}" stroke="${maj?'#ced4da':'#f1f3f5'}" stroke-width="1"/>`:`<line x1="${L}" y1="${f1(p)}" x2="${R}" y2="${f1(p)}" stroke="${maj?'#ced4da':'#f1f3f5'}" stroke-width="1"/>`;
+    s+=hb?`<line class="ctk" data-k="${k}" x1="${f1(p)}" y1="${B}" x2="${f1(p)}" y2="${B+(maj?6:3)}" stroke="${K9.ink}" stroke-width="1.4"/>`:`<line class="ctk" data-k="${k}" x1="${L-(maj?6:3)}" y1="${f1(p)}" x2="${L}" y2="${f1(p)}" stroke="${K9.ink}" stroke-width="1.4"/>`;
+    if(maj)s+=hb?tx(p,B+20,nf4(v),{fs:11.5,col:K9.ink,sw:2}):tx(L-8,p+4,nf4(v),{fs:11.5,col:K9.ink,sw:2,a:'end'})}
+  s+=hb?`<line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="${K9.ink}" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="${K9.ink}" stroke-width="2"/>`:`<line x1="${L}" y1="${T-6}" x2="${L}" y2="${B}" stroke="${K9.ink}" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="${K9.ink}" stroke-width="2"/>`;
+  if(o.brk)s+=`<g class="cbk"><path d="M${L-8} ${B-14} l8 -4 l-8 -4 l8 -4" fill="none" stroke="${K9.ink}" stroke-width="2"/><rect class="cbkh" x="${L-14}" y="${B-30}" width="20" height="22" rx="4" fill="none" stroke="${K9.r}" stroke-width="2.5" opacity="0"/></g>`;
+  s+=tx(hb?R:L-4,T-12,o.unit||'',{fs:12,col:K9.gray,sw:2,a:hb?'end':'start'});
+  o.cats.forEach((c,i)=>{const m=(hb?T:L)+band*(i+.5);s+=hb?tx(L-6,m+4,c,{fs:12,col:K9.ink,sw:2,a:'end'}):(o.rot?`<text x="${f1(m)}" y="${B+14}" font-size="11" font-weight="800" fill="${K9.ink}" text-anchor="end" transform="rotate(-35 ${f1(m)} ${B+14})">${c}</text>`:tx(m,B+18,c,{fs:nc>9?10.5:12,col:K9.ink,sw:2}))});
+  const ns=S.length;
+  S.forEach((se,si)=>{const col=se.col||SC4[si%4];
+    if(o.type==='line'){const P=se.v.map((v,i)=>[L+band*(i+.5),V(v)]);s+=`<polyline class="cl" data-s="${si}" points="${P.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="${col}" stroke-width="3"/>`;
+      P.forEach((p,i)=>{s+=`<circle class="cp" data-s="${si}" data-i="${i}" cx="${f1(p[0])}" cy="${f1(p[1])}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`+tx(p[0],p[1]-10,nf4(se.v[i]),{cls:'cv',data:` data-s="${si}" data-i="${i}"`,fs:11.5,col,sw:3,op:o.vals?1:0})})}
+    else{const bw=band*.7/ns;se.v.forEach((v,i)=>{const c0=(hb?T:L)+band*(i+.15)+si*bw,p=V(v),b0=V(mn);
+      s+=hb?`<rect class="cb" data-s="${si}" data-i="${i}" x="${b0}" y="${f1(c0)}" width="${f1(p-b0)}" height="${f1(bw)}" fill="${col}" stroke="${K9.ink}" stroke-width="1"/>`+tx(p+4,c0+bw/2+4,nf4(v),{cls:'cv',data:` data-s="${si}" data-i="${i}"`,fs:11.5,col:K9.ink,sw:3,a:'start',op:o.vals?1:0})
+        :`<rect class="cb" data-s="${si}" data-i="${i}" x="${f1(c0)}" y="${f1(p)}" width="${f1(bw)}" height="${f1(B-p)}" fill="${col}" stroke="${K9.ink}" stroke-width="1"/>`+tx(c0+bw/2,p-5,nf4(v),{cls:'cv',data:` data-s="${si}" data-i="${i}"`,fs:ns>1?10:11.5,col:K9.ink,sw:3,op:o.vals?1:0})})}});
+  if(o.legend)S.forEach((se,si)=>{const x=W-12-(ns-si)*74;s+=`<rect x="${x}" y="8" width="14" height="12" fill="${se.col||SC4[si%4]}" stroke="${K9.ink}"/>`+tx(x+18,18,se.nm,{fs:12,col:K9.ink,sw:2,a:'start'})});
+  s+=`<g class="cx"></g>`+tx(W/2,H-4,o.title||'',{fs:12,col:K9.gray,sw:2});
+  return svg8(W,H,s,'ch410',` data-t="${o.type}" data-l="${L}" data-r="${R}" data-tt="${T}" data-b="${B}" data-mn="${mn}" data-mx="${mx}" data-band="${f1(band)}" data-ns="${ns}"`)}
+const chS4=r=>sp8(r,'ch410');
+function chP(sv,v){const hb=sv.dataset.t==='hbar',L=+sv.dataset.l,R=+sv.dataset.r,T=+sv.dataset.tt,B=+sv.dataset.b,mn=+sv.dataset.mn,mx=+sv.dataset.mx;return hb?L+(v-mn)/(mx-mn)*(R-L):B-(v-mn)/(mx-mn)*(B-T)}
+function chEl(sv,si,i){return sv.querySelector(`.cb[data-s="${si}"][data-i="${i}"],.cp[data-s="${si}"][data-i="${i}"]`)}
+function chVal(r,si,i){const sv=chS4(r);const t=sv&&sv.querySelector(`.cv[data-s="${si}"][data-i="${i}"]`);if(t){t.setAttribute('opacity',1);t.setAttribute('fill',K9.r);POP(t)}}
+function chVals(r,si){const sv=chS4(r);if(!sv)return;sv.querySelectorAll(`.cv[data-s="${si}"]`).forEach((t,k)=>later(()=>{t.setAttribute('opacity',1);tap8()},k*250));animHold(sv.querySelectorAll(`.cv[data-s="${si}"]`).length*250+300)}
+function chHL(r,si,i,col){const sv=chS4(r);const e=sv&&chEl(sv,si,i);if(!e)return;e.setAttribute('stroke',col||K9.r);e.setAttribute('stroke-width',e.tagName==='circle'?4:3.5);POP(e);tap8()}
+/* 從長條頂端或點，畫虛線到數值軸，讀出數值 */
+function chRead(r,si,i,v,lab){const sv=chS4(r);if(!sv)return;const e=chEl(sv,si,i),hb=sv.dataset.t==='hbar',L=+sv.dataset.l,B=+sv.dataset.b,g=sv.querySelector('.cx');if(!e)return;chHL(r,si,i);
+  let x,y;if(e.tagName==='circle'){x=+e.getAttribute('cx');y=+e.getAttribute('cy')}else if(hb){x=+e.getAttribute('x')+ +e.getAttribute('width');y=+e.getAttribute('y')+ +e.getAttribute('height')/2}else{x=+e.getAttribute('x')+ +e.getAttribute('width')/2;y=+e.getAttribute('y')}
+  const ns='http://www.w3.org/2000/svg',ln=document.createElementNS(ns,'line');ln.setAttribute('stroke',K9.r);ln.setAttribute('stroke-width',2);ln.setAttribute('stroke-dasharray','5 3');g.appendChild(ln);
+  const tl=lab==null?nf4(v):lab;g.insertAdjacentHTML('beforeend',hb?tx(x,B+34,'',{fs:13,col:K9.r,sw:3}):tx(L+4,y-6,'',{fs:13,col:K9.r,sw:3,a:'start'}));const t=g.lastElementChild;
+  an9(1200,k=>{if(hb){ln.setAttribute('x1',f1(x));ln.setAttribute('x2',f1(x));ln.setAttribute('y1',f1(y));ln.setAttribute('y2',f1(y+(B-y)*ez(k)))}else{ln.setAttribute('y1',f1(y));ln.setAttribute('y2',f1(y));ln.setAttribute('x1',f1(x));ln.setAttribute('x2',f1(x-(x-L)*ez(k)))}},()=>{t.textContent=tl;POP(t);tap8()})}
+/* 兩個值之間的差距 */
+function chDiff(r,a,b,lab){const sv=chS4(r);if(!sv)return;const hb=sv.dataset.t==='hbar',g=sv.querySelector('.cx'),pa=chP(sv,a),pb=chP(sv,b),R=+sv.dataset.r,T=+sv.dataset.tt,B=+sv.dataset.b;
+  if(hb){const y=T+4;g.insertAdjacentHTML('beforeend',`<path d="M${f1(pa)} ${y} v-6 H${f1(pb)} v6" fill="none" stroke="${K9.v}" stroke-width="2.5"/><line x1="${f1(pa)}" y1="${y}" x2="${f1(pa)}" y2="${B}" stroke="${K9.v}" stroke-dasharray="3 3"/><line x1="${f1(pb)}" y1="${y}" x2="${f1(pb)}" y2="${B}" stroke="${K9.v}" stroke-dasharray="3 3"/>`+tx((pa+pb)/2,y-10,lab,{fs:13,col:K9.v,sw:3}))}
+  else{const x=R-6;g.insertAdjacentHTML('beforeend',`<line x1="${+sv.dataset.l}" y1="${f1(pa)}" x2="${x}" y2="${f1(pa)}" stroke="${K9.v}" stroke-dasharray="4 3"/><line x1="${+sv.dataset.l}" y1="${f1(pb)}" x2="${x}" y2="${f1(pb)}" stroke="${K9.v}" stroke-dasharray="4 3"/><path d="M${x-6} ${f1(pa)} h6 V${f1(pb)} h-6" fill="none" stroke="${K9.v}" stroke-width="2.5"/>`+tx(x-10,(pa+pb)/2+5,lab,{fs:13,col:K9.v,sw:3,a:'end'}))}tap8()}
+/* 折線圖的一段：上升或下降 */
+function chSeg(r,si,i,lab,col){const sv=chS4(r);if(!sv)return;const a=chEl(sv,si,i),b=chEl(sv,si,i+1),g=sv.querySelector('.cx');if(!a||!b)return;const x1=+a.getAttribute('cx'),y1=+a.getAttribute('cy'),x2=+b.getAttribute('cx'),y2=+b.getAttribute('cy'),c=col||(y2<y1?K9.r:K9.b);
+  const ns='http://www.w3.org/2000/svg',ln=document.createElementNS(ns,'line');ln.setAttribute('stroke',c);ln.setAttribute('stroke-width',7);ln.setAttribute('stroke-linecap','round');ln.setAttribute('opacity',.75);g.appendChild(ln);
+  an9(900,k=>{ln.setAttribute('x1',f1(x1));ln.setAttribute('y1',f1(y1));ln.setAttribute('x2',f1(x1+(x2-x1)*k));ln.setAttribute('y2',f1(y1+(y2-y1)*k))},()=>{if(lab){g.insertAdjacentHTML('beforeend',tx((x1+x2)/2+(y2<y1?-14:14),(y1+y2)/2-8,lab,{fs:12.5,col:c,sw:3}));POP(g.lastElementChild)}tap8()})}
+/* 數線軸上的一大格，數一數有幾小格 */
+function chGrid(r,k0,mi,lab){const sv=chS4(r);if(!sv)return;const T=[...sv.querySelectorAll('.ctk')],g=sv.querySelector('.cx');for(let j=0;j<=mi;j++){const e=T[k0+j];if(!e)continue;later(()=>{e.setAttribute('stroke',K9.r);e.setAttribute('stroke-width',3.5);const x=+e.getAttribute('x1'),y=+e.getAttribute('y1');if(j)g.insertAdjacentHTML('beforeend',tx(sv.dataset.t==='hbar'?x:x-14,sv.dataset.t==='hbar'?y-6:y+4,String(j),{fs:11,col:K9.r,sw:3,a:'end'}));tap8()},j*450)}
+  later(()=>{g.insertAdjacentHTML('beforeend',tx(190,16,lab,{fs:13.5,col:K9.r,sw:3}));POP(g.lastElementChild)},(mi+1)*450);animHold((mi+1)*450+400)}
+function chBrk(r){const sv=chS4(r);const e=sv&&sv.querySelector('.cbkh');if(e){e.setAttribute('opacity',1);POP(e);tap8()}}
+function chClr(r){const sv=chS4(r);if(!sv)return;sv.querySelector('.cx').innerHTML='';sv.querySelectorAll('.cb,.cp').forEach(e=>{e.setAttribute('stroke',e.tagName==='circle'?e.getAttribute('stroke'):K9.ink);e.setAttribute('stroke-width',e.tagName==='circle'?2.5:1)})}
+/* ---------- 圖形統計圖（一個杯子代表100杯） ---------- */
+function picFig(rows,o){const W=380,lh=34,y0=36;let s=tx(W-8,18,`🥤＝${o.big}　▫＝${o.small}`,{fs:13,col:K9.ink,sw:2,a:'end'});
+  rows.forEach((rw,i)=>{const y=y0+i*lh;s+=tx(64,y+6,rw.nm,{fs:13,col:K9.ink,sw:2,a:'end'});let x=74,k=0;
+    for(let j=0;j<Math.floor(rw.v/o.big);j++,k++){s+=`<text class="pci" data-i="${i}" data-k="${k}" data-w="${o.big}" x="${x}" y="${y+10}" font-size="20">🥤</text>`;x+=24}
+    for(let j=0;j<Math.round(rw.v%o.big/o.small);j++,k++){s+=`<rect class="pci" data-i="${i}" data-k="${k}" data-w="${o.small}" x="${x+2}" y="${y-6}" width="12" height="16" rx="2" fill="#ffe8cc" stroke="${K9.a}" stroke-width="1.5"/>`;x+=17}
+    s+=tx(x+12,y+6,'',{cls:'pct',data:` data-i="${i}"`,fs:13,col:K9.r,sw:3,a:'start'})});
+  s+=tx(W/2,y0+rows.length*lh+8,o.title||'',{fs:12,col:K9.gray,sw:2});
+  return svg8(W,y0+rows.length*lh+16,s,'pic410')}
+function picCount(r,i,ms){const sv=sp8(r,'pic410');if(!sv)return;const I=[...sv.querySelectorAll(`.pci[data-i="${i}"]`)],t=sv.querySelector(`.pct[data-i="${i}"]`);let n=0;
+  I.forEach((e,k)=>later(()=>{n+=+e.dataset.w;e.setAttribute('opacity',.45);t.textContent=String(n);tap8()},k*(ms||330)));later(()=>{t.textContent=n+'杯';POP(t)},I.length*(ms||330)+200);animHold(I.length*(ms||330)+500)}
+function picMark(r,i,s){const sv=sp8(r,'pic410');const t=sv&&sv.querySelector(`.pct[data-i="${i}"]`);if(t){t.textContent=s;POP(t)}}
+
+/* ---------- 原理動畫 ---------- */
+const PGRID=(mx,st,mi,end)=>({fig:()=>chFig({type:'bar',cats:['甲','乙'],series:[{v:[st*.6,st*1.4]}],min:0,max:mx,step:st,minor:mi,unit:'人數（人）'}),L:XS([
+ [`看數值軸：從0到${st}是一大格，中間又分成幾小格。`,`0 到 ${st}：一大格`,null,1300],
+ [`我們一格一格數：一共是${mi}小格。`,`一大格分成 ${mi} 小格`,r=>chGrid(r,0,mi,`${st}÷${mi}＝${st/mi}`),1500],
+ [`${st}平分成${mi}小格，一小格就是${st}除以${mi}，等於${st/mi}。`,`一小格＝${st}÷${mi}＝${st/mi}`,null,1400],
+ [end||'所以，讀統計圖之前，先看一小格代表多少，數值才不會讀錯。',null,null,1500]])});
+const PBAR=end=>({fig:()=>chFig({type:'bar',cats:['甲','乙','丙'],series:[{v:[3,7,5]}],min:0,max:8,step:2,minor:2,unit:'人數（人）'}),L:XS([
+ ['長條圖，是用長條的高度，代表數量的多少。','長條越高，數量越多',null,1300],
+ ['乙的長條最高，從長條頂端往左看，對到數值軸的7，所以乙是7人。','乙：7人',r=>chRead(r,0,1,7),1500],
+ ['甲的長條最低，對到3，甲是3人。','甲：3人',r=>chRead(r,0,0,3),1400],
+ ['兩個長條相差多少，就看兩個長條頂端差了幾格：7減3，等於4人。','7－3＝4',r=>chDiff(r,7,3,'差4'),1500],
+ [end||'所以，比多少，就比長條的高低；讀數量，就從長條頂端對到數值軸。',null,null,1500]])});
+const PLINE=end=>({fig:()=>chFig({type:'line',cats:['1','2','3','4','5'],series:[{v:[2,5,6,4,4]}],min:0,max:8,step:2,minor:2,unit:'溫度（度）',vals:true}),L:XS([
+ ['折線圖，是把每一個點連起來，看數量怎麼變化。','點連成線',null,1300],
+ ['線往上，表示增加：從1到2，從2度變成5度，增加3度。','往上：增加',r=>chSeg(r,0,0,'＋3'),1400],
+ ['從2到3也往上，但是比較平：只增加1度。線越陡，變化越多。','越陡：變化越多',r=>chSeg(r,0,1,'＋1'),1500],
+ ['線往下，表示減少：從3到4，減少2度。線是平的，表示沒有變。','往下：減少　平的：不變',r=>{chSeg(r,0,2,'－2');later(()=>chSeg(r,0,3,'不變',K9.g),1100)},1600],
+ [end||'所以，看折線圖，要看線往上、往下，還有陡不陡。',null,null,1500]])});
+const PBRK=end=>({fig:()=>chFig({type:'line',cats:['5','6','7','8'],series:[{v:[114,120,126,131]}],min:110,max:135,step:5,minor:1,brk:true,unit:'身高（公分）',vals:true}),L:XS([
+ ['身高都在110公分以上。如果數值軸從0開始畫，線會擠在最上面，看不出變化。','0到110：用不到',null,1500],
+ ['所以把用不到的0到110省略，畫成這個波浪的符號。','≈：省略的符號',r=>chBrk(r),1500],
+ ['省略以後，一格是5公分，線的變化就看得很清楚。','一格＝5公分',r=>chSeg(r,0,0,'＋6'),1500],
+ [end||'省略符號，就是把用不到的數值省略，讓統計圖更容易看出變化。',null,null,1500]])});
+const PPIC=end=>({fig:()=>picFig([{nm:'甲',v:230},{nm:'乙',v:150}],{big:100,small:10,title:'一個杯子代表100杯'}),L:XS([
+ ['圖形統計圖，要先看圖例：一個杯子代表100杯，一個小方塊代表10杯。','🥤＝100杯　▫＝10杯',null,1400],
+ ['數甲：100、200，再加10、20、30，一共230杯。','甲：100＋100＋10＋10＋10＝230',r=>picCount(r,0,450),1600],
+ ['數乙：100，再加10、20、30、40、50，一共150杯。','乙：150杯',r=>picCount(r,1,450),1600],
+ [end||'所以，看圖形統計圖，先看一個圖形代表多少，再一個一個數。',null,null,1500]])});
+const PTWO=end=>({fig:()=>chFig({type:'bar',cats:['甲','乙'],series:[{nm:'男生',v:[6,4]},{nm:'女生',v:[5,7]}],min:0,max:8,step:2,minor:2,unit:'人數（人）',legend:true,vals:true}),L:XS([
+ ['複雜的統計圖，一張圖裡有兩種資料。先看右上角的圖例：藍色是男生，紅色是女生。','看圖例：藍＝男生　紅＝女生',null,1500],
+ ['甲班男生6人，女生5人。','甲：男6　女5',r=>{chHL(r,0,0);chHL(r,1,0)},1300],
+ ['乙班男生4人，女生7人，女生比男生多3人。','乙：7－4＝3',r=>{chHL(r,0,1);chHL(r,1,1);chDiff(r,7,4,'差3')},1500],
+ [end||'所以，看兩種資料的統計圖，一定要先看圖例，分清楚哪個顏色是什麼。',null,null,1500]])});
+
+/* ---------- 25題的圖 ---------- */
+const G410={
+ tea:()=>picFig([{nm:'清香',v:470},{nm:'茶道',v:430},{nm:'綠葉',v:520},{nm:'茶香',v:550},{nm:'甘泉',v:640}],{big:100,small:10,title:'上星期5家茶舖飲料銷售數量統計圖'}),
+ fruit:()=>chFig({type:'bar',cats:['蘋果','葡萄','西瓜','香蕉'],series:[{v:[2,9,7,7]}],min:0,max:10,step:1,unit:'人數（人）',title:'四年5班最喜歡水果的人數長條圖'}),
+ rain:()=>chFig({type:'bar',cats:['1','2','3','4','5','6','7','8','9','10','11','12'],series:[{v:[30,40,60,90,330,120,90,190,180,600,480,560]}],min:0,max:700,step:100,unit:'降雨量（毫米）',title:'宜蘭各月分降雨量長條圖（月）'}),
+ snack:()=>chFig({type:'hbar',cats:['烤玉米','香酥雞','竹筒飯','刈包','蔥油餅','鴨頭'],series:[{v:[45,53,46,28,30,37]}],min:0,max:60,step:10,minor:5,unit:'人數（人）',title:'夜市小吃喜歡的人數長條圖',lw:70}),
+ battery:()=>chFig({type:'bar',cats:['甲','乙','丙','丁','戊','己'],series:[{v:[27,12,21,18,33,45]}],min:0,max:50,step:10,minor:2,unit:'回收量（公斤）',title:'四年級各班電池回收量長條圖（班級）'}),
+ carbon:()=>chFig({type:'hbar',cats:['資源回收','隨手關燈','吃光飯菜','自備餐具'],series:[{v:[32,74,31,60]}],min:0,max:80,step:10,minor:5,unit:'人數（人）',title:'減碳小撇步完成情形長條圖',lw:70}),
+ club:()=>chFig({type:'bar',cats:['棋藝','桌球','魔術','積木','其他'],series:[{v:[13,8,16,22,10]}],min:0,max:25,step:5,minor:5,unit:'人數（人）',title:'四年級社團活動人數長條圖'}),
+ school:()=>chFig({type:'bar',cats:['大眾運輸','走路','騎腳踏車','家人接送'],series:[{v:[4,8,2,10]}],min:0,max:10,step:1,unit:'人數（人）',title:'四年甲班學生上學方式長條圖',rot:false}),
+ temp:()=>chFig({type:'line',cats:['7','8','9','10','11','12','13','14','15','16'],series:[{v:[11,12,15,16,15,17,19,18,16,15]}],min:0,max:25,step:5,minor:1,unit:'氣溫（度）',title:'1月5日7時～16時氣溫統計圖（時）'}),
+ height:()=>chFig({type:'line',cats:['5','6','7','8','9','10'],series:[{v:[114,120,126,131,137,143]}],min:110,max:145,step:5,brk:true,unit:'身高（公分）',title:'承恩每年身高折線圖（歲）'}),
+ baby:()=>chFig({type:'line',cats:['102','103','104','105','106','107','108','109'],series:[{v:[199,211,213,208,194,181,177,165]}],min:160,max:215,step:5,brk:true,unit:'人數（千人）',title:'民國102年～109年新生兒人數折線圖（年）'}),
+ hot:()=>chFig({type:'line',cats:['1','2','3','4','5','6','7','8','9','10'],series:[{v:[15,18,21,23,27,26,25,20,17,13]}],min:0,max:30,step:5,minor:1,unit:'氣溫（度）',title:'1月1日～10日每日最高溫折線圖（日）'}),
+ store:()=>chFig({type:'line',cats:['1','2','3','4','5','6','7','8'],series:[{v:[489,546,597,685,743,813,950,990]}],min:400,max:1000,step:100,minor:2,brk:true,unit:'收入（萬元）',title:'某百貨公司第1年～第8年收入折線圖（年）'}),
+ season:()=>chFig({type:'line',cats:['第一季','第二季','第三季','第四季'],series:[{v:[28,52,58,46]}],min:0,max:60,step:10,minor:2,unit:'業績（萬元）',title:'菁英公司去年四季銷售業績折線圖'}),
+ penghu:()=>chFig({type:'bar',cats:['遊客中心','西嶼西臺','小門地質館','七美','北寮'],series:[{nm:'108年',v:[11,5,40,37,53]},{nm:'109年',v:[8,4,33,33,52]}],min:0,max:60,step:10,unit:'人次（萬人次）',legend:true,rot:true,title:'澎湖部分景點觀光人次長條圖'}),
+ grade:()=>chFig({type:'bar',cats:['一','二','三','四','五','六'],series:[{nm:'男生',v:[110,108,117,105,109,103]},{nm:'女生',v:[100,111,101,104,108,100]}],min:90,max:120,step:5,brk:true,unit:'人數（人）',legend:true,title:'快樂國小各年級男、女生人數長條圖（年級）'}),
+ score:()=>chFig({type:'bar',cats:['國語','數學','英語','自然','社會'],series:[{nm:'小宇',v:[92,100,80,88,85]},{nm:'小婕',v:[96,88,79,88,84]}],min:70,max:100,step:5,brk:true,unit:'分數（分）',legend:true,title:'小宇和小婕各科成績長條圖'}),
+ money:()=>chFig({type:'line',cats:['1','2','3','4','5','6'],series:[{nm:'收入',v:[85000,76000,108000,60000,65000,90000],col:'#1c7ed6'},{nm:'支出',v:[70000,52000,56000,72000,76000,70000],col:'#e03131'}],min:50000,max:110000,step:10000,brk:true,unit:'金額（元）',legend:true,title:'小廷家上半年收入與支出折線圖（月）'})};
+
+/* ---------- 25題：問句與證據 ---------- */
+const KWD={
+ k01:{q:'哪一家茶舖的銷售量最多？共賣出幾杯',say:'哪一家茶舖的銷售量最多？共賣出幾杯？',kw:['最多','幾杯'],m:'要找最多的那一家，再數出幾杯'},
+ k02:{q:'銷售量最多和最少的相差幾杯',say:'銷售量最多和最少的相差幾杯？',kw:['最多和最少','相差幾杯'],m:'要找最多和最少，再相減'},
+ k03:{q:'哪一種水果最多人喜歡？有幾人',say:'哪一種水果最多人喜歡？有幾人？',kw:['最多人喜歡','幾人'],m:'要找最高的長條，再讀出人數'},
+ k04:{q:'哪兩種水果喜歡的人數一樣多',say:'哪兩種水果喜歡的人數一樣多？',kw:['一樣多'],m:'要找高度一樣的兩個長條'},
+ k05:{q:'哪幾個月的降雨量多於400毫米',say:'哪幾個月的降雨量多於400毫米？',kw:['多於400毫米'],m:'要找比400高的長條，可能不只一個'},
+ k06:{q:'數值軸的每一小格表示幾人',say:'數值軸的每一小格表示幾人？',kw:['每一小格'],m:'要算一小格代表多少人'},
+ k07:{q:'喜歡烤玉米的有多少人',say:'喜歡烤玉米的有多少人？',kw:['烤玉米','多少人'],m:'要從烤玉米的長條讀出人數'},
+ k08:{q:'哪幾個班級的回收量低於20公斤',say:'哪幾個班級的回收量低於20公斤？',kw:['低於20公斤'],m:'要找比20矮的長條'},
+ k09:{q:'完成人數最多和最少的相差幾人',say:'完成人數最多和最少的相差幾人？',kw:['最多和最少','相差幾人'],m:'要找最長和最短的長條，再相減'},
+ k10:{q:'人數最多和最少的社團相差幾人',say:'人數最多和最少的社團相差幾人？',kw:['最多和最少','相差幾人'],m:'要找最高和最低的長條，再相減'},
+ k11:{q:'「走路」的長條要畫到第幾格',say:'走路的長條要畫到第幾格？',kw:['走路','第幾格'],m:'要先知道一格代表幾人，再決定長條畫多高'},
+ k12:{q:'上午9時的氣溫是幾度',say:'上午9時的氣溫是幾度？',kw:['上午9時','幾度'],m:'要從9時的點，讀出氣溫'},
+ k13:{q:'哪一個時刻的氣溫最高？是幾度',say:'哪一個時刻的氣溫最高？是幾度？',kw:['最高','幾度'],m:'要找最高的點'},
+ k14:{q:'在哪兩個時刻之間，氣溫上升最多',say:'在哪兩個時刻之間，氣溫上升最多？',kw:['上升最多'],m:'要找往上最陡的那一段'},
+ k15:{q:'圖中的「≈」表示什麼意思',say:'圖中的波浪符號表示什麼意思？',kw:['≈'],m:'要說出這個符號的意思'},
+ k16:{q:'從5歲到10歲，承恩的身高增加幾公分',say:'從5歲到10歲，承恩的身高增加幾公分？',kw:['從5歲到10歲','增加幾公分'],m:'要用10歲減5歲的身高'},
+ k17:{q:'民國幾年的新生兒人數最多',say:'民國幾年的新生兒人數最多？',kw:['最多'],m:'要找最高的點'},
+ k18:{q:'新生兒人數從民國幾年到幾年逐年下降',say:'新生兒人數從民國幾年到幾年逐年下降？',kw:['逐年下降'],m:'要找一直往下的那一段'},
+ k19:{q:'從（　　）日到（　　）日，每日最高溫持續上升',say:'從幾日到幾日，每日最高溫持續上升？',kw:['持續上升'],m:'要找一直往上的那一段'},
+ k20:{q:'連續兩年之間百貨公司的收入增加最多？增加多少萬元',say:'連續兩年之間，百貨公司的收入哪兩年增加最多？增加多少萬元？',kw:['連續兩年','增加最多'],m:'要找往上最陡的一段，再相減'},
+ k21:{q:'銷售業績最高和最低的相差幾萬元',say:'銷售業績最高和最低的相差幾萬元？',kw:['最高和最低','相差幾萬元'],m:'要找最高點和最低點，再相減'},
+ k22:{q:'這兩年哪一個景點的觀光人次差距最大？相差多少萬人次',say:'這兩年哪一個景點的觀光人次差距最大？相差多少萬人次？',kw:['差距最大','相差多少'],m:'要比較每個景點兩個長條的差距'},
+ k23:{q:'哪一個年級的男、女生人數相差最多',say:'哪一個年級的男生和女生人數相差最多？',kw:['相差最多'],m:'要比較每個年級兩個長條的差距'},
+ k24:{q:'哪一科兩人的成績相差最多？相差幾分',say:'哪一科兩人的成績相差最多？相差幾分？',kw:['相差最多','幾分'],m:'要比較每一科兩個長條的差距'},
+ k25:{q:'哪幾個月的支出比收入多',say:'哪幾個月的支出比收入多？',kw:['支出比收入多'],m:'要找紅色的支出線，在藍色的收入線上面的月分'}};
+const DTE={
+ k01:{ev:[{mk:'5家茶舖',m:'有5家茶舖可以比'},{mk:'銷售數量統計圖',m:'一個杯子代表100杯，一個小方塊代表10杯'}],solve:'甘泉的圖形最多：6個杯子、4個小方塊，600＋40＝640杯'},
+ k02:{ev:[{mk:'5家茶舖',m:'5家的杯數：470、430、520、550、640'},{mk:'最多和最少',m:'最多是甘泉640杯，最少是茶道430杯'}],solve:'640－430＝210杯'},
+ k03:{ev:[{mk:'最喜歡水果的人數',m:'長條越高，人數越多'}],solve:'葡萄的長條最高，對到數值軸的9，有9人'},
+ k04:{ev:[{mk:'最喜歡水果的人數',m:'找一樣高的長條'}],solve:'西瓜和香蕉的長條一樣高，都是7人'},
+ k05:{ev:[{mk:'各月分降雨量',m:'一大格是100毫米'},{mk:'400毫米',m:'在400畫一條線，比線高的就是多於400'}],solve:'10月600、11月480、12月560，都多於400毫米'},
+ k06:{ev:[{mk:'夜市小吃',m:'數值軸從0到10是一大格'},{mk:'每一小格',m:'一大格分成5小格'}],solve:'10÷5＝2，每一小格表示2人'},
+ k07:{ev:[{mk:'烤玉米',m:'看烤玉米的長條'},{mk:'多少人',s:'每一小格2人',m:'長條停在44和46中間'}],solve:'44和46的中間是45，喜歡烤玉米的有45人'},
+ k08:{ev:[{mk:'回收量',m:'一大格10公斤，一小格5公斤'},{mk:'低於20公斤',m:'在20畫一條線，比線矮的就是低於20'}],solve:'乙班12公斤、丁班18公斤，低於20公斤'},
+ k09:{ev:[{mk:'完成人數',m:'一大格10人，一小格2人'},{mk:'最多和最少',m:'最長是隨手關燈74人，最短是吃光飯菜31人'}],solve:'74－31＝43人'},
+ k10:{ev:[{mk:'社團',m:'一大格5人，一小格1人'},{mk:'最多和最少',m:'最高是積木22人，最低是桌球8人'}],solve:'22－8＝14人'},
+ k11:{ev:[{mk:'走路8人',m:'走路有8人'},{mk:'一格表示1人',m:'數值軸一格是1人'}],solve:'8÷1＝8，長條要畫到第8格'},
+ k12:{ev:[{mk:'上午9時',m:'橫軸找到9時的點'},{mk:'氣溫統計圖',m:'縱軸一格是1度'}],solve:'9時的點，對到縱軸的15，氣溫是15度'},
+ k13:{ev:[{mk:'氣溫最高',s:'最高',m:'找折線最高的點'}],solve:'13時的點最高，是19度'},
+ k14:{ev:[{mk:'上升最多',m:'往上最陡的那一段'}],solve:'8時到9時，從12度升到15度，上升3度最多'},
+ k15:{ev:[{mk:'≈',m:'縱軸從110開始，0到110沒有畫出來'}],solve:'「≈」是省略的符號，表示0到110公分省略不畫'},
+ k16:{ev:[{mk:'從5歲到10歲',m:'5歲114公分，10歲143公分'},{mk:'增加幾公分',m:'用10歲減5歲'}],solve:'143－114＝29公分'},
+ k17:{ev:[{mk:'新生兒人數',m:'找折線最高的點'}],solve:'民國104年最多，是213千人'},
+ k18:{ev:[{mk:'逐年下降',m:'每一年都比前一年少，線一直往下'}],solve:'從民國104年到109年，線一直往下，逐年下降'},
+ k19:{ev:[{mk:'持續上升',m:'每一天都比前一天高，線一直往上'}],solve:'從1日到5日，線一直往上：15、18、21、23、27度'},
+ k20:{ev:[{mk:'連續兩年',m:'每兩年之間的一段'},{mk:'增加最多',m:'往上最陡的一段'}],solve:'第6年到第7年：950－813＝137萬元，增加最多'},
+ k21:{ev:[{mk:'銷售業績',m:'找最高和最低的點'},{mk:'最高和最低',m:'第三季58萬元最高，第一季28萬元最低'}],solve:'58－28＝30萬元'},
+ k22:{ev:[{mk:'這兩年',m:'看圖例：藍色108年，紅色109年'},{mk:'差距最大',m:'每個景點兩個長條相減'}],solve:'小門地質館：40－33＝7萬人次，差距最大'},
+ k23:{ev:[{mk:'男、女生',m:'看圖例：藍色男生，紅色女生'},{mk:'相差最多',m:'每個年級兩個長條相減'}],solve:'三年級：117－101＝16人，相差最多'},
+ k24:{ev:[{mk:'兩人',m:'看圖例：藍色小宇，紅色小婕'},{mk:'相差最多',m:'每一科兩個長條相減'}],solve:'數學：100－88＝12分，相差最多'},
+ k25:{ev:[{mk:'支出',m:'看圖例：藍色是收入，紅色是支出'},{mk:'比收入多',m:'紅色的點在藍色的點上面'}],solve:'4月和5月，支出比收入多'}};
+
+/* ---------- 25題 ---------- */
+const P=KQ;
+PR.k01=PPIC('所以，看茶舖的圖，也是先看一個杯子代表100杯。');
+P('k01','1 圖形統計圖','下面是上星期5家茶舖飲料銷售數量統計圖。哪一家茶舖的銷售量最多？共賣出幾杯？',
+ ['🥤＝100杯　▫＝10杯','圖形最多：甘泉','6個🥤＝600','4個▫＝40','答案：甘泉，640杯'],G410.tea,XS([
+ ['先看圖例：一個杯子代表100杯，一個小方塊代表10杯。','🥤＝100杯　▫＝10杯',null,1300,0],
+ ['甘泉的圖形最多。','甘泉：圖形最多',null,1100,1],
+ ['數一數甘泉：100、200、300、400、500、600，再加10、20、30、40。','600＋40＝640（杯）',r=>picCount(r,4,380),1700,2],
+ ['所以甘泉茶舖最多，共賣出640杯。',null,null,1500,4]]),1);
+P('k02','2 最多和最少相差','下面是上星期5家茶舖飲料銷售數量統計圖。銷售量最多和最少的相差幾杯？',
+ ['最多：甘泉640杯','最少：茶道430杯','640－430＝210','答案：210杯'],G410.tea,XS([
+ ['最多的是甘泉，數出來是640杯。','甘泉：640杯',r=>picCount(r,4,300),1500,0],
+ ['最少的是茶道：4個杯子、3個小方塊，是430杯。','茶道：430杯',r=>picCount(r,1,300),1500,1],
+ ['相差：640減430，等於210杯。','640－430＝210（杯）',null,1500,2]]),1);
+PR.k03=PBAR('所以，水果的長條圖也一樣：最高的長條，就是最多人喜歡。');
+P('k03','3 最多人喜歡','下圖是四年5班票選最喜歡水果的人數長條圖。哪一種水果最多人喜歡？有幾人？',
+ ['長條越高，人數越多','葡萄的長條最高','對到數值軸的9','答案：葡萄，9人'],G410.fruit,XS([
+ ['長條越高，人數越多。','長條越高，人數越多',null,1200,0],
+ ['葡萄的長條最高。','葡萄最高',r=>chHL(r,0,1),1200,1],
+ ['從葡萄長條的頂端往左看，對到數值軸的9。','葡萄：9人',r=>chRead(r,0,1,9),1500,2],
+ ['所以最多人喜歡葡萄，有9人。',null,null,1500,3]]),1);
+P('k04','4 一樣多','下圖是四年5班票選最喜歡水果的人數長條圖。哪兩種水果喜歡的人數一樣多？',
+ ['找一樣高的長條','西瓜：7人','香蕉：7人','答案：西瓜和香蕉'],G410.fruit,XS([
+ ['一樣多，長條就一樣高。','一樣多 ＝ 一樣高',null,1200,0],
+ ['西瓜的長條頂端，對到7。','西瓜：7人',r=>chRead(r,0,2,7),1500,1],
+ ['香蕉的長條頂端，也對到7。','香蕉：7人',r=>chRead(r,0,3,7),1500,2],
+ ['所以西瓜和香蕉，喜歡的人數一樣多，都是7人。',null,null,1500,3]]),1);
+PR.k05=PBAR('所以，多於400毫米，就是長條比400的線還要高。');
+P('k05','5 多於400','下面是民國109年宜蘭各月分降雨量長條圖。哪幾個月的降雨量多於400毫米？',
+ ['在400畫一條線','10月：600','11月：480','12月：560','答案：10月、11月、12月'],G410.rain,XS([
+ ['數值軸一大格是100毫米。在400的地方，畫一條橫線。','400毫米',r=>chDiff(r,400,400,''),1400,0],
+ ['比這條線高的長條，就是多於400毫米：10月、11月、12月。','',r=>{chRead(r,0,9,600);later(()=>chRead(r,0,10,480),900);later(()=>chRead(r,0,11,560),1800)},1800,1],
+ ['10月600毫米，11月480毫米，12月560毫米，都多於400。','600、480、560 ＞ 400',null,1400,3],
+ ['所以答案是10月、11月和12月。',null,null,1500,4]]),1);
+PR.k06=PGRID(15,10,5,'所以，夜市小吃的長條圖，一大格10人分成5小格，一小格就是2人。');
+P('k06','6 一小格表示幾人','下面是夜市路邊問卷調查最喜歡吃的夜市小吃人數長條圖。數值軸的每一小格表示幾人？',
+ ['一大格：10人','一大格分成5小格','10÷5＝2','答案：2人'],G410.snack,XS([
+ ['數值軸從0到10，是一大格。','一大格＝10人',null,1200,0],
+ ['數一數，一大格分成5小格。','5小格',r=>chGrid(r,0,5,'10÷5＝2'),1800,1],
+ ['10人平分成5小格，一小格是10除以5，等於2人。','10÷5＝2（人）',null,1400,2],
+ ['所以每一小格表示2人。',null,null,1500,3]]),1);
+P('k07','7 在兩格中間','下面是夜市路邊問卷調查最喜歡吃的夜市小吃人數長條圖。喜歡烤玉米的有多少人？',
+ ['每一小格表示2人','長條停在44和46中間','44和46的中間是45','答案：45人'],G410.snack,XS([
+ ['每一小格表示2人。','一小格＝2人',null,1100,0],
+ ['烤玉米的長條，停在44和46的中間。','',r=>chRead(r,0,0,45,'45'),1600,1],
+ ['44和46的中間，是45。','44 → 45 → 46',null,1300,2],
+ ['所以喜歡烤玉米的有45人。',null,null,1500,3]]),1);
+PR.k08=PBAR('所以，比20公斤少，就是長條比20矮。');
+P('k08','8 低於20公斤','下面是森林國小去年四年級每個班級的電池回收數量長條圖。哪幾個班級的回收量低於20公斤？',
+ ['在20畫一條線','乙班：12公斤','丁班：18公斤','答案：乙班、丁班'],G410.battery,XS([
+ ['在20公斤的地方，畫一條橫線。','20公斤',r=>chDiff(r,20,20,''),1300,0],
+ ['比這條線矮的長條，就是低於20公斤。乙班12公斤，丁班18公斤。','乙：12　丁：18',r=>{chRead(r,0,1,12);later(()=>chRead(r,0,3,18),1000)},1800,1],
+ ['所以乙班和丁班，回收量低於20公斤。',null,null,1500,3]]),1);
+PR.k09=PGRID(15,10,5,'所以，這張圖一小格是2人，讀數量要先算好一小格。');
+P('k09','9 最多和最少相差','下面是學校調查四年級學生昨天完成「減碳小撇步」情形的長條圖。完成人數最多和最少的相差幾人？',
+ ['一小格：2人','最多：隨手關燈74人','最少：吃光飯菜31人','74－31＝43','答案：43人'],G410.carbon,XS([
+ ['一大格10人，分成5小格，一小格是2人。','一小格＝2人',null,1200,0],
+ ['最長的是隨手關燈，74人。','隨手關燈：74人',r=>chRead(r,0,1,74),1500,1],
+ ['最短的是吃光飯菜，31人。','吃光飯菜：31人',r=>chRead(r,0,2,31),1500,2],
+ ['相差：74減31，等於43人。','74－31＝43（人）',r=>chDiff(r,74,31,'差43'),1500,3]]),1);
+P('k10','10 社團人數','下面是康康國小四年級社團活動人數長條圖。人數最多和最少的社團相差幾人？',
+ ['一小格：1人','最多：積木社22人','最少：桌球社8人','22－8＝14','答案：14人'],G410.club,XS([
+ ['一大格5人，分成5小格，一小格是1人。','一小格＝1人',null,1200,0],
+ ['最高的是積木社，22人。','積木社：22人',r=>chRead(r,0,3,22),1500,1],
+ ['最低的是桌球社，8人。','桌球社：8人',r=>chRead(r,0,1,8),1500,2],
+ ['相差：22減8，等於14人。','22－8＝14（人）',r=>chDiff(r,22,8,'差14'),1500,3]]),1);
+PR.k11=PGRID(15,10,10,'所以，一格代表1人，走路8人就畫到第8格。');
+P('k11','11 畫長條圖','開心國小四年甲班學生上學方式：大眾運輸4人，走路8人，騎腳踏車2人，家人接送10人。要畫成長條圖，數值軸一格表示1人，「走路」的長條要畫到第幾格？',
+ ['一格表示1人','走路8人','8÷1＝8','答案：第8格'],G410.school,XS([
+ ['數值軸一格表示1人。','一格＝1人',null,1200,0],
+ ['走路有8人，8除以1，等於8，所以要畫8格高。','走路：8人 → 8格',r=>chRead(r,0,1,8),1600,1],
+ ['長條的頂端，剛好對到數值軸的8。','',r=>chHL(r,0,1),1300,2],
+ ['所以走路的長條要畫到第8格。',null,null,1500,3]]),1);
+P('k12','12 讀出氣溫','下面是小華記錄1月5日7時～16時的氣溫統計圖。上午9時的氣溫是幾度？',
+ ['橫軸找9時','縱軸一格是1度','9時的點對到15','答案：15度'],G410.temp,XS([
+ ['橫軸是時刻，先找到9時。','9時',r=>chHL(r,0,2),1200,0],
+ ['縱軸一大格5度，分成5小格，一小格是1度。','一小格＝1度',null,1300,1],
+ ['從9時的點往左看，對到15。','9時：15度',r=>chRead(r,0,2,15),1500,2],
+ ['所以上午9時的氣溫是15度。',null,null,1500,3]]),1);
+PR.k13=PLINE('所以，看氣溫的折線圖，最高的點就是氣溫最高。');
+P('k13','13 氣溫最高','下面是小華記錄1月5日7時～16時的氣溫統計圖。哪一個時刻的氣溫最高？是幾度？',
+ ['找最高的點','13時的點最高','對到19','答案：13時，19度'],G410.temp,XS([
+ ['氣溫最高，就是折線最高的點。','找最高的點',null,1200,0],
+ ['13時的點最高。','13時',r=>chHL(r,0,6),1200,1],
+ ['往左看，對到19。','13時：19度',r=>chRead(r,0,6,19),1500,2],
+ ['所以13時的氣溫最高，是19度。',null,null,1500,3]]),1);
+PR.k14=PLINE('所以，上升最多，就是往上最陡的那一段。');
+P('k14','14 上升最多','下面是小華記錄1月5日7時～16時的氣溫統計圖。在哪兩個時刻之間，氣溫上升最多？',
+ ['往上最陡的一段','8時12度 → 9時15度','15－12＝3','答案：8時到9時'],G410.temp,XS([
+ ['上升最多，要找往上最陡的那一段。','最陡的上升',null,1200,0],
+ ['8時到9時：從12度升到15度，上升3度。','15－12＝3',r=>chSeg(r,0,1,'＋3'),1500,1],
+ ['12時到13時：從17度升到19度，只上升2度。','19－17＝2',r=>chSeg(r,0,5,'＋2'),1500],
+ ['所以8時到9時之間，氣溫上升最多。',null,null,1500,3]]),1);
+PR.k15=PBRK('所以，承恩身高圖上的波浪符號，就是把0到110公分省略。');
+P('k15','15 省略的符號','承恩把自己每年健康檢查的身高記錄繪製成折線圖。圖中的「≈」表示什麼意思？',
+ ['縱軸從110開始','0到110沒有畫','≈：省略的符號','答案：0到110公分省略'],G410.height,XS([
+ ['看縱軸：不是從0開始，而是從110開始。','縱軸：110～145',null,1300,0],
+ ['0到110的部分，用波浪的符號代替，沒有畫出來。','≈',r=>chBrk(r),1500,1],
+ ['這個符號叫做省略符號，因為身高都在110公分以上，0到110用不到。','省略：用不到的部分',null,1500,2],
+ ['所以「≈」表示0到110公分省略不畫。',null,null,1500,3]]),1);
+P('k16','16 增加幾公分','承恩把自己每年健康檢查的身高記錄繪製成折線圖。從5歲到10歲，承恩的身高增加幾公分？',
+ ['5歲：114公分','10歲：143公分','143－114＝29','答案：29公分'],G410.height,XS([
+ ['5歲的點，對到114公分。','5歲：114',r=>chRead(r,0,0,114),1500,0],
+ ['10歲的點，對到143公分。','10歲：143',r=>chRead(r,0,5,143),1500,1],
+ ['增加：143減114，等於29公分。','143－114＝29（公分）',r=>chDiff(r,143,114,'增加29'),1500,2],
+ ['所以承恩的身高增加29公分。',null,null,1500,3]]),1);
+P('k17','17 人數最多','下面是民國102年到109年臺灣新生兒人數折線圖。民國幾年的新生兒人數最多？',
+ ['找最高的點','民國104年最高','213千人','答案：民國104年'],G410.baby,XS([
+ ['人數最多，就是折線最高的點。','找最高的點',null,1200,0],
+ ['民國104年的點最高。','104年',r=>chHL(r,0,2),1200,1],
+ ['往左看，大約是213千人。','104年：213千人',r=>chRead(r,0,2,213),1500,2],
+ ['所以民國104年的新生兒人數最多。',null,null,1500,3]]),1);
+PR.k18=PLINE('所以，逐年下降，就是線一年一年一直往下。');
+P('k18','18 逐年下降','下面是民國102年到109年臺灣新生兒人數折線圖。新生兒人數從民國幾年到幾年逐年下降？',
+ ['逐年下降：一直往下','104年以後，線一直往下','104 → 109','答案：從104年到109年'],G410.baby,XS([
+ ['逐年下降，就是每一年都比前一年少，線一直往下。','線一直往下',null,1300,0],
+ ['102年到104年，線往上。','102→104：上升',r=>{chSeg(r,0,0,'',K9.b);later(()=>chSeg(r,0,1,'',K9.b),900)},1500],
+ ['104年以後：105、106、107、108、109年，線一直往下。','104→109：一直下降',r=>[2,3,4,5,6].forEach((i,k)=>later(()=>chSeg(r,0,i,'',K9.r),k*700)),1900,1],
+ ['所以從民國104年到109年，新生兒人數逐年下降。',null,null,1500,3]]),1);
+P('k19','19 持續上升','下面是臺中地區1月1日～10日的每日最高溫折線圖。從（　　）日到（　　）日，每日最高溫持續上升？',
+ ['持續上升：一直往上','1日15度 → 5日27度','5日以後往下','答案：從1日到5日'],G410.hot,XS([
+ ['持續上升，就是每一天都比前一天高，線一直往上。','線一直往上',null,1300,0],
+ ['1日到5日：15、18、21、23、27度，線一直往上。','15 → 18 → 21 → 23 → 27',r=>[0,1,2,3].forEach((i,k)=>later(()=>chSeg(r,0,i,'',K9.b),k*700)),1800,1],
+ ['5日以後，線開始往下。','5日以後：下降',r=>chSeg(r,0,4,'',K9.r),1300,2],
+ ['所以從1日到5日，每日最高溫持續上升。',null,null,1500,3]]),1);
+PR.k20=PBRK('所以，百貨公司的收入都在400萬元以上，0到400就省略。');
+P('k20','20 增加最多','下面是某百貨公司從第1年到第8年的每年收入折線圖。連續兩年之間百貨公司的收入增加最多？增加多少萬元？',
+ ['找往上最陡的一段','第6年813 → 第7年950','950－813＝137','答案：第6年到第7年，137萬元'],G410.store,XS([
+ ['增加最多，要找往上最陡的那一段。','最陡的一段',null,1200,0],
+ ['第6年到第7年最陡：從813萬元，到950萬元。','813 → 950',r=>{chSeg(r,0,5,'');chRead(r,0,5,813);later(()=>chRead(r,0,6,950),1100)},1900,1],
+ ['增加：950減813，等於137萬元。','950－813＝137（萬元）',null,1400,2],
+ ['所以第6年到第7年增加最多，增加137萬元。',null,null,1500,3]]),1);
+P('k21','21 最高和最低','下面是菁英公司去年四季的銷售業績折線圖。銷售業績最高和最低的相差幾萬元？',
+ ['最高：第三季58萬元','最低：第一季28萬元','58－28＝30','答案：30萬元'],G410.season,XS([
+ ['最高的點是第三季，58萬元。','第三季：58',r=>chRead(r,0,2,58),1500,0],
+ ['最低的點是第一季，28萬元。','第一季：28',r=>chRead(r,0,0,28),1500,1],
+ ['相差：58減28，等於30萬元。','58－28＝30（萬元）',r=>chDiff(r,58,28,'差30'),1500,2],
+ ['所以相差30萬元。',null,null,1500,3]]),1);
+PR.k22=PTWO('所以，澎湖景點的圖，也要先看圖例，分清楚108年和109年。');
+P('k22','22 兩年的差距','下面是民國108年和109年澎湖部分景點觀光人次長條圖。這兩年哪一個景點的觀光人次差距最大？相差多少萬人次？',
+ ['看圖例：藍108年，紅109年','小門地質館：40－33＝7','七美：37－33＝4','其他都比較小','答案：小門地質館，7萬人次'],G410.penghu,XS([
+ ['先看圖例：藍色是108年，紅色是109年。','藍＝108年　紅＝109年',null,1300,0],
+ ['每個景點的兩個長條，比一比差多少。小門地質館：40減33，等於7萬人次。','40－33＝7',r=>{chVal(r,0,2);chVal(r,1,2);chDiff(r,40,33,'差7')},1600,1],
+ ['七美：37減33，等於4萬人次。其他景點都只差1到3萬人次。','37－33＝4',r=>{chVal(r,0,3);chVal(r,1,3)},1500,2],
+ ['所以小門地質館的差距最大，相差7萬人次。',null,null,1500,4]]),1);
+PR.k23=PTWO('所以，男生、女生的人數圖，也要先看圖例。');
+P('k23','23 男女生相差最多','下面是快樂國小各年級男、女生人數長條圖。哪一個年級的男、女生人數相差最多？',
+ ['看圖例：藍男生，紅女生','三年級：117－101＝16','其他年級都比較小','答案：三年級'],G410.grade,XS([
+ ['先看圖例：藍色是男生，紅色是女生。縱軸從90開始，下面省略了。','藍＝男生　紅＝女生',r=>chBrk(r),1500,0],
+ ['每個年級兩個長條比一比：三年級男生117人，女生101人，相差16人。','117－101＝16',r=>{chVal(r,0,2);chVal(r,1,2);chDiff(r,117,101,'差16')},1700,1],
+ ['一年級相差10人，其他年級都相差1到3人。','',r=>{chVal(r,0,0);chVal(r,1,0)},1400,2],
+ ['所以三年級的男、女生人數相差最多。',null,null,1500,3]]),1);
+PR.k24=PTWO('所以，兩個人的成績圖，也要先看圖例，分清楚小宇和小婕。');
+P('k24','24 成績相差最多','下面是小宇和小婕各科成績長條圖。哪一科兩人的成績相差最多？相差幾分？',
+ ['看圖例：藍小宇，紅小婕','數學：100－88＝12','國語：96－92＝4','答案：數學，12分'],G410.score,XS([
+ ['先看圖例：藍色是小宇，紅色是小婕。','藍＝小宇　紅＝小婕',null,1300,0],
+ ['數學：小宇100分，小婕88分，相差12分。','100－88＝12',r=>{chVal(r,0,1);chVal(r,1,1);chDiff(r,100,88,'差12')},1600,1],
+ ['國語相差4分，自然一樣，其他都只差1分。','96－92＝4',r=>{chVal(r,0,0);chVal(r,1,0)},1400,2],
+ ['所以數學相差最多，相差12分。',null,null,1500,3]]),1);
+PR.k25=PTWO('所以，收入和支出的折線圖，也要先看圖例：藍色收入，紅色支出。');
+P('k25','25 支出比收入多','下面是小廷家上半年收入與支出的折線圖。哪幾個月的支出比收入多？',
+ ['看圖例：藍收入，紅支出','紅點在藍點上面','4月、5月','答案：4月和5月'],G410.money,XS([
+ ['先看圖例：藍色是收入，紅色是支出。','藍＝收入　紅＝支出',null,1300,0],
+ ['支出比收入多，就是紅色的點，在藍色的點上面。','紅在藍上面',null,1300,1],
+ ['4月：支出72000元，收入60000元；5月：支出76000元，收入65000元。','',r=>{chHL(r,1,3);chHL(r,1,4);chVal(r,1,3);chVal(r,1,4);chVal(r,0,3);chVal(r,0,4)},1700,2],
+ ['所以4月和5月，支出比收入多。',null,null,1500,3]]),1);
+LES_SET.kw=['k01','k02','k03','k04','k05','k06','k07','k08','k09','k10','k11','k12','k13','k14','k15','k16','k17','k18','k19','k20','k21','k22','k23','k24','k25'];
+LES_NAME.kw='看懂題目';
+function clsKw410(st){const ids=LES_SET.kw,steps=lessonSteps('kw'),names=ids.map(id=>STEPNAME[id]||'');st.innerHTML='<div class="lesbox"></div>';lessonStart($('.lesbox',st),{cls:true,watch:true,steps,chaps:ids.map((id,i)=>({at:i,name:STEPNAME[id]})),names})}
+
+/* ---------- 關鍵字（16張，都來自課本、考卷） ---------- */
+TKW.length=0;TKW.push(
+ {k:'代表',g:'先看圖例',c:'o',m:'圖形統計圖：先看一個圖形代表多少，再一個一個數。',e:'一個杯子代表100杯，6個杯子是幾杯？',p:'100×6'},
+ {k:'每一小格',g:'一大格÷小格數',c:'o',m:'一大格10人分成5小格，一小格是10÷5＝2人。',e:'數值軸的每一小格表示幾人？',p:'10÷5＝2'},
+ {k:'最多',g:'最高',c:'o',m:'長條圖找最高的長條；折線圖找最高的點。',e:'哪一種水果最多人喜歡？',p:'最高'},
+ {k:'最少',g:'最低',c:'o',m:'長條圖找最矮的長條；折線圖找最低的點。',e:'哪一個班級回收量最少？',p:'最低'},
+ {k:'相差',g:'大－小',c:'o',m:'兩個數量相差多少，用大的減小的。',e:'最多和最少的相差幾人？',p:'74－31'},
+ {k:'一樣多',g:'一樣高',c:'t',m:'人數一樣多，長條就一樣高。',e:'哪兩種水果喜歡的人數一樣多？',p:'7＝7'},
+ {k:'多於、高於',g:'比線高',c:'t',m:'多於400：在400畫一條線，比線高的都是。',e:'哪幾個月的降雨量多於400毫米？',p:'＞400'},
+ {k:'低於、少於',g:'比線矮',c:'t',m:'低於20：在20畫一條線，比線矮的都是。',e:'哪幾個班級的回收量低於20公斤？',p:'＜20'},
+ {k:'上升',g:'線往上',c:'t',m:'折線往上，表示增加；越陡，增加越多。',e:'在哪兩個時刻之間，氣溫上升最多？',p:'↗'},
+ {k:'下降',g:'線往下',c:'t',m:'折線往下，表示減少。',e:'氣溫從幾時開始下降？',p:'↘'},
+ {k:'逐年、持續',g:'一直',c:'t',m:'逐年下降、持續上升：每一段都要往同一個方向，一直往下或一直往上。',e:'從民國幾年到幾年逐年下降？',p:'↘↘↘'},
+ {k:'≈',g:'省略',c:'p',m:'波浪符號是省略符號：把用不到的數值省略不畫。',e:'圖中的「≈」表示什麼意思？',p:'0～110省略'},
+ {k:'圖例',g:'看顏色',c:'p',m:'一張圖有兩種資料時，先看圖例，分清楚哪個顏色代表什麼。',e:'藍色是108年，紅色是109年。',p:'藍／紅'},
+ {k:'差距最大',g:'兩條比一比',c:'p',m:'每一組的兩個長條相減，找差最多的。',e:'哪一個年級男、女生人數相差最多？',p:'117－101'},
+ {k:'比…多',g:'在上面',c:'p',m:'兩條折線：支出比收入多，就是支出的點在收入的點上面。',e:'哪幾個月的支出比收入多？',p:'紅在藍上'},
+ {k:'標題、單位',g:'先看清楚',c:'p',m:'讀統計圖之前，先看標題、橫軸、縱軸和單位。',e:'縱軸表示什麼？單位是什麼？',p:'人、公分、萬元'});
+
+renderClass=function(){clsUnpause();$$('#clsTabs .btn').forEach((b,i)=>b.classList.toggle('sel',i===CLS.scene));try{lessonStop()}catch(e){}TTS.stop();
+  const st=$('#clsStage');st.classList.remove('free');
+  if(CLS.scene===0)clsLesson(st);else if(CLS.scene===1)clsBar(st);else if(CLS.scene===2)clsLine(st);else if(CLS.scene===3)clsKw410(st);else clsTkw(st)};
+
+/* ===== 2026-12 看懂題目 4-10 END ===== */
 init();
 
 /* ================= 點數、角色、獎勵商店（三個數學遊戲共用同一份點數） ================= */
@@ -3020,7 +3440,7 @@ if(GEN==='A'){
       const it=items[st.i],t=typeof it==='string'?it:it.t,on=typeof it==='string'?null:it.on,g=(typeof it!=='string'&&it&&it.gap!=null)?it.gap:gap;
       if(st.called<st.i){st.called=st.i;on&&on()}
       const txt=spoken(t||''),ep=st.ep;
-      const done=()=>{if(gen!==TTS.gen||ep!==st.ep)return;if(SP2.paused){st.waiting=true;return}st.i++;later(()=>{if(gen===TTS.gen&&ep===st.ep)next()},g)};
+      const done=()=>{if(gen!==TTS.gen||ep!==st.ep)return;if(SP2.paused){st.waiting=true;return}st.i++;later(()=>{if(gen===TTS.gen&&ep===st.ep)next()},Math.max(g,(window.ANIM_END||0)-performance.now()+250))};
       if(!S.voice||!TTS.ok||!txt.trim()){later(done,txt.trim()?(S.voice?TTS.est(txt)*0.5:Math.max(350,TTS.est(txt)*0.4)):150);return}
       TTS.one(txt,gen,done);
     };
