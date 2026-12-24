@@ -2131,5 +2131,176 @@ function init(){
 }
 init();
 </script>
+<!-- ===== 2026-12 名師教室：Google 錄好的語音（audio-math）＋首頁名師教室大按鈕 ===== -->
+<style id="gvMathCss">
+#home .mstBig{display:flex;justify-content:center;margin:calc(var(--u,10px)*.35) auto calc(var(--u,10px)*.15);width:100%;flex:0 0 auto}
+#home .mstBig #dkClass{width:min(94%,30em);min-height:auto;display:flex;flex-direction:row;gap:.45em;justify-content:center;align-items:center;
+ font-size:calc(var(--u,10px)*1.35);font-weight:900;line-height:1.15;padding:.32em .8em;border-radius:.9em;
+ background:linear-gradient(#ffe066,#fcc419);color:#5c3c00;border:0;box-shadow:0 .18em 0 #e8a200;animation:mstPulse 1.6s ease-in-out infinite}
+#home .mstBig #dkClass span{font-size:1.2em;line-height:1}
+#home .mstBig #dkClass small{font-size:.62em;font-weight:700;opacity:.85;margin-left:.3em}
+#home.hasMst #roof,#home.hasMst .pyr-top{display:none}
+@keyframes mstPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+</style>
+<script>
+(function(){
+  var NAME='coin-counting-claude',BASE=0.51; /* 錄音預設播快一點（約1.4倍） */
+  var GV={dir:'https://cishieh04-star.github.io/audio-math/audio/'+NAME+'/',man:null,bad:{},el:null,on:false,paused:false,cb:null,
+    key:function(s){var x=0x811c9dc5;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)},
+    load:function(){if(GV.man)return;GV.man={};try{fetch(GV.dir+'manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.keys){j.keys.forEach(function(k){GV.man[k]=1});if(!TTS.ok)TTS.ok=true}}).catch(function(){})}catch(e){}},
+    /* 名師教室裡，清單（manifest）還沒更新到的新句子：先試著找錄音，找不到馬上改用手機聲音 */
+    tryAny:function(t){try{var c=document.getElementById('class');if(!(c&&c.classList.contains('on')))return false;var k=GV.key(String(t));return !GV.bad[k]}catch(e){return false}},
+    has:function(t){var k=GV.key(String(t));return !!(GV.man&&GV.man[k]&&!GV.bad[k])},
+    rate:function(){var r=1;try{r=(S.rate*(TTS.mult||1))/BASE}catch(e){}return Math.max(.5,Math.min(2,r||1))},
+    unlock:function(){try{if(!GV.el){GV.el=new Audio();GV.el.preload='auto'}var a=GV.el;if(GV.on)return;a.muted=true;a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';var p=a.play();if(p&&p.then)p.then(function(){if(!GV.on){a.pause();a.muted=false}}).catch(function(){a.muted=false});else a.muted=false}catch(e){}},
+    /* fire=true：像原本 cancel 一樣，結束回呼照樣通知（遊戲自己會判斷要不要接著唸） */
+    stop:function(fire){GV.on=false;GV.paused=false;var a=GV.el;if(a){try{a.onended=a.onerror=a.onplaying=a.onloadedmetadata=null;a.pause()}catch(e){}}var cb=GV.cb;GV.cb=null;if(fire&&cb)cb()}
+  };
+  window.GVmath=GV;
+  if(typeof TTS==='undefined'||!TTS.one)return;
+  /* 手機聲音的破音字：質唸ㄓˊ（只改唸的，不改畫面上的字） */
+  var fix=function(s){return String(s).replace(/質/g,'直')};
+  var one0=TTS.one;
+  TTS.one=function(text,gen,done){
+    if(gen!==TTS.gen)return;
+    var t=String(text);
+    if(!GV.has(t)&&!GV.tryAny(t))return one0.call(TTS,fix(t),gen,done);
+    GV.stop(false);
+    var k=GV.key(t),fin=false,started=false,tm=null,tw=null;
+    var end=function(){if(fin)return;fin=true;clearTimeout(tm);clearTimeout(tw);if(GV.cb===end)GV.cb=null;GV.on=false;done&&done()};
+    var fall=function(){if(fin)return;fin=true;clearTimeout(tm);clearTimeout(tw);GV.bad[k]=1;if(GV.cb===end)GV.cb=null;GV.stop(false);if(gen===TTS.gen)one0.call(TTS,fix(t),gen,done)};
+    if(!GV.el)GV.el=new Audio();
+    var a=GV.el;GV.on=true;GV.paused=false;GV.cb=end;a.muted=false;
+    a.onplaying=function(){started=true};
+    a.onloadedmetadata=function(){var d=a.duration;if(d&&isFinite(d)){clearTimeout(tm);tm=setTimeout(function(){if(!GV.paused)end()},(d/.5)*1000+4000)}};
+    a.onended=end;a.onerror=fall;
+    a.src=GV.dir+k+'.mp3';
+    var r=GV.rate();try{a.defaultPlaybackRate=r}catch(e){}a.playbackRate=r;
+    try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+    try{var p=a.play();if(p&&p.catch)p.catch(fall)}catch(e){fall();return}
+    tw=setTimeout(function(){if(!started&&!fin&&!GV.paused)fall()},6000);
+  };
+  var stop0=TTS.stop;
+  TTS.stop=function(){GV.stop(true);return stop0.apply(TTS,arguments)};
+  try{
+    var ss=window.speechSynthesis;
+    if(ss){
+      var c0=ss.cancel,p0=ss.pause,r0=ss.resume;
+      ss.cancel=function(){GV.stop(true);try{return c0.apply(ss,arguments)}catch(e){}};
+      ss.pause=function(){if(GV.on&&GV.el){GV.paused=true;try{GV.el.pause()}catch(e){}}try{return p0.apply(ss,arguments)}catch(e){}};
+      ss.resume=function(){if(GV.on&&GV.paused&&GV.el){GV.paused=false;try{var p=GV.el.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}try{return r0.apply(ss,arguments)}catch(e){}};
+      ['speaking','pending'].forEach(function(nm){try{var pd=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ss),nm)||Object.getOwnPropertyDescriptor(ss,nm);Object.defineProperty(ss,nm,{configurable:true,get:function(){if(nm==='speaking'&&GV.on&&!GV.paused)return true;try{return pd&&pd.get?pd.get.call(ss):(pd?pd.value:false)}catch(e){return false}}})}catch(e){}});
+    }
+  }catch(e){}
+  GV.load();
+  /* 換速度時：錄音直接改播放速度，不從頭再唸、畫面也不重來 */
+  var live=function(){if(GV.on&&GV.el){try{var r=GV.rate();GV.el.defaultPlaybackRate=r;GV.el.playbackRate=r}catch(x){}}};
+  document.addEventListener('click',function(){setTimeout(live,60)},true);
+  setTimeout(function(){try{
+    if(typeof spSet==='function'&&typeof SP!=='undefined'){var sp0=spSet;
+      window.spSet=function(k){if(GV.on&&!GV.paused&&SP.cur&&!SP.paused){SP.paused=true;try{sp0(k)}finally{SP.paused=false;try{spSync()}catch(x){}}live();return}return sp0.apply(this,arguments)}}
+  }catch(x){}},0);
+  var un=function(){GV.unlock();document.removeEventListener('pointerdown',un,true);document.removeEventListener('touchend',un,true);document.removeEventListener('click',un,true)};
+  document.addEventListener('pointerdown',un,true);document.addEventListener('touchend',un,true);document.addEventListener('click',un,true);
+
+  /* 首頁：名師教室放在最上面，變成大按鈕 */
+  try{
+    var home=document.getElementById('home'),b=document.getElementById('dkClass');
+    if(home&&b){
+      var w=document.createElement('div');w.className='mstBig';
+      var bar=home.querySelector(':scope>.bar');
+      if(bar&&bar.nextSibling)home.insertBefore(w,bar.nextSibling);else home.insertBefore(w,home.firstChild);
+      w.appendChild(b);
+      b.innerHTML='<span>👩‍🏫</span><b>名師教室</b><small>先聽老師講</small>';home.classList.add('hasMst');
+    }
+  }catch(e){}
+
+  /* 從目錄頁的「名師教室」進來（網址有 class=1）：點封面後直接進名師教室 */
+  var wire=function(){try{
+    if(/[?&]class=1\b/.test(location.search)&&typeof SC!=='undefined'&&SC.cover){
+      var h=SC.cover.querySelector('.hint');if(h)h.textContent='點一下，進入名師教室';
+      var c1=SC.cover.onclick;
+      SC.cover.onclick=function(e){if(e&&e.target&&e.target.closest&&e.target.closest('.vbtn'))return;
+        try{c1&&c1.call(this,e)}catch(x){}
+        try{TTS.stop()}catch(x){}
+        openClass()};
+    }
+  }catch(e){}};
+  if(document.readyState==='complete')setTimeout(wire,0);else window.addEventListener('load',function(){setTimeout(wire,0)});
+})();
+</script>
+<script>
+/* 過關遊戲的 Google 語音：題目的數字每次都不一樣，所以把句子拆成「片段」和「數字」分別錄好，播放時接起來。
+   一句話裡只要有一段沒有錄音，整句就改用手機的聲音（不會一句話兩種聲音）。 */
+(function(){
+  var GV=window.GVmath;if(!GV||typeof TTS==='undefined'||!TTS.one)return;
+  var L={dir:'https://cishieh04-star.github.io/audio-math/audio/lv/',man:null,buf:{},url:null};
+  var N='[零〇一二兩三四五六七八九十百千萬億]';
+  var NUM=new RegExp('(?:第)?'+N+'+(?:(?:點|分之)'+N+'+)*(?![角邊位面分])','g');
+  var PUN=/([^，。？！、：；,.?!:;（）()「」『』…—～~\s]+)([，。？！、：；,.?!:;（）()「」『』…—～~\s]*)/g;
+  var ok=function(s){return /[\u4e00-\u9fffA-Za-z0-9]/.test(s)};
+  /* 很大的數、小數、分數：拆成固定的幾種小塊（例如 三千、四百、五十六萬），才錄得完 */
+  var PIECE=/[一二三四五六七八九兩]千|[一二三四五六七八九兩]百|零|[一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九兩〇]/g;
+  function bigInt(t){if(!/[千萬億]/.test(t))return [t];var out=[],m,re=/([^萬億]*)([萬億]?)/g;
+    while((m=re.exec(t))&&m[0]){var g=m[1],u=m[2],ps=g.match(PIECE)||[];if(!ps.length){if(u&&out.length)out[out.length-1]+=u;continue}ps[ps.length-1]+=u;out=out.concat(ps)}return out}
+  function refine(t){
+    if(!new RegExp('^(?:第)?'+N).test(t))return [t];
+    var k=t.indexOf('分之');if(k>0){var f=refine(t.slice(0,k));f[f.length-1]+='分之';return f.concat(refine(t.slice(k+2)))}
+    k=t.indexOf('點');if(k>0){var a=t.slice(0,k),d=t.slice(k+1),r=refine(a);if(d.length<=2)return r.concat(['點'+d]);r[r.length-1]+='點';return r.concat(d.split(''))}
+    return bigInt(t)}
+  /* 句子 → [{t:片段文字, g:接在後面的停頓毫秒}] */
+  function split(s){
+    var out=[],m;s=String(s);PUN.lastIndex=0;
+    while((m=PUN.exec(s))){
+      var cl=m[1],p=m[2],toks=[],pos=0,n;NUM.lastIndex=0;
+      while((n=NUM.exec(cl))){var t=n[0];if(t==='一'||t==='兩'||t==='第')continue;
+        if(n.index>pos)toks.push(cl.slice(pos,n.index));toks.push(t);pos=n.index+t.length}
+      if(pos<cl.length)toks.push(cl.slice(pos));
+      toks=toks.filter(ok);if(!toks.length)continue;
+      var tk=[];toks.forEach(function(t){var r=refine(t);r.forEach(function(x,i){tk.push({t:x,z:i<r.length-1})})});
+      tk.forEach(function(o,i){out.push({t:o.t,g:o.z?0:i<tk.length-1?40:(/[。？！?!]/.test(p)?380:/[，、：；,:;…—]/.test(p)?230:p?120:0)})});
+    }
+    return out;
+  }
+  L.split=split;window.LVV=L;
+  try{fetch(L.dir+'manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.keys){L.man={};j.keys.forEach(function(k){L.man[k]=1});if(!TTS.ok)TTS.ok=true}}).catch(function(){})}catch(e){}
+  function plan(t){if(!L.man)return null;var ps=split(t);if(!ps.length)return null;for(var i=0;i<ps.length;i++){ps[i].k=GV.key(ps[i].t);if(!L.man[ps[i].k])return null}return ps}
+  L.can=function(t){return !!plan(t)};
+  var CTX=null;
+  function decode(ab){return new Promise(function(res,rej){try{if(!CTX){var C=window.OfflineAudioContext||window.webkitOfflineAudioContext;CTX=new C(1,1,24000)}var p=CTX.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}})}
+  function trim(b){var d=b.getChannelData(0),n=d.length,th=0.012,a=0,z=n-1;while(a<n&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;var pad=Math.round(b.sampleRate*0.012);a=Math.max(0,a-pad);z=Math.min(n,z+pad);return {sr:b.sampleRate,d:d.slice(a,z)}}
+  function get(k){if(!L.buf[k])L.buf[k]=fetch(L.dir+k+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(decode).then(trim).catch(function(e){delete L.buf[k];throw e});return L.buf[k]}
+  function wav(parts,ps){var sr=parts[0].sr,tot=0,i;for(i=0;i<parts.length;i++)tot+=parts[i].d.length+Math.round(sr*ps[i].g/1000);
+    var buf=new ArrayBuffer(44+tot*2),v=new DataView(buf),w=function(o,s){for(var j=0;j<s.length;j++)v.setUint8(o+j,s.charCodeAt(j))};
+    w(0,'RIFF');v.setUint32(4,36+tot*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,tot*2,true);
+    var o=44;for(i=0;i<parts.length;i++){var d=parts[i].d;for(var j=0;j<d.length;j++){var x=Math.max(-1,Math.min(1,d[j]));v.setInt16(o,x<0?x*0x8000:x*0x7fff,true);o+=2}o+=Math.round(sr*ps[i].g/1000)*2}
+    return new Blob([buf],{type:'audio/wav'})}
+  var prev=TTS.one;
+  TTS.one=function(text,gen,done){
+    if(gen!==TTS.gen)return;var t=String(text);
+    var ps=(GV.has(t)||!window.Promise||!window.Blob)?null:plan(t);
+    if(!ps)return prev.call(TTS,text,gen,done);
+    GV.stop(false);
+    var fin=false,started=false,tm=null,tw=null;
+    var end=function(){if(fin)return;fin=true;clearTimeout(tm);clearTimeout(tw);if(GV.cb===end)GV.cb=null;GV.on=false;done&&done()};
+    var fall=function(){if(fin)return;fin=true;clearTimeout(tm);clearTimeout(tw);if(GV.cb===end)GV.cb=null;GV.stop(false);if(gen===TTS.gen)prev.call(TTS,text,gen,done)};
+    if(!GV.el)GV.el=new Audio();
+    var a=GV.el;GV.on=true;GV.paused=false;GV.cb=end;
+    tw=setTimeout(function(){if(!started&&!fin&&!GV.paused)fall()},7000);
+    Promise.all(ps.map(function(p){return get(p.k)})).then(function(parts){
+      if(fin||GV.cb!==end)return;
+      if(L.url){try{URL.revokeObjectURL(L.url)}catch(e){}}
+      L.url=URL.createObjectURL(wav(parts,ps));
+      a.muted=false;a.onplaying=function(){started=true};
+      a.onloadedmetadata=function(){var d=a.duration;if(d&&isFinite(d)){clearTimeout(tm);tm=setTimeout(function(){if(!GV.paused)end()},(d/.5)*1000+4000)}};
+      a.onended=end;a.onerror=fall;a.src=L.url;
+      var r=GV.rate();try{a.defaultPlaybackRate=r}catch(e){}a.playbackRate=r;
+      try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+      if(GV.paused)return;
+      try{var pr=a.play();if(pr&&pr.catch)pr.catch(fall)}catch(e){fall()}
+    },fall);
+  };
+})();
+</script>
 </body>
 </html>
